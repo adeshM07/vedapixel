@@ -18,6 +18,7 @@ const EXPECTED = {
   "SITE.social.instagram": "2f94e336b27d1997e6d7088dbe48b07b1e588ae86fa6e51a30d7dbf58f6a323e"
 };
 
+/** @type {Record<string, string>} */
 const actual = {
   "FORM_ENDPOINTS.contact": FORM_ENDPOINTS.contact,
   "FORM_ENDPOINTS.career": FORM_ENDPOINTS.career,
@@ -42,6 +43,7 @@ const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
 if (!html.includes(GA_ID)) { failed++; console.error("index.html no longer contains the GA id"); }
 
 // No endpoint literal may live outside src/config/site.js.
+/** @param {string} d @returns {string[]} */
 const walk = (d) => readdirSync(d).flatMap((n) => { const p = join(d, n); return statSync(p).isDirectory() ? walk(p) : [p]; });
 const srcDir = new URL("../src", import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1");
 for (const f of walk(srcDir).filter((f) => /\.(jsx?|css)$/.test(f) && !f.endsWith("site.js"))) {
