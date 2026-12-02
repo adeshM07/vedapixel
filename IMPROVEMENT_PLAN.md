@@ -722,7 +722,8 @@ Sentry (errors + release health), web-vitals reporting to analytics, uptime chec
 | ⏸ Deferred (needs decision / out of safe path) | Footer `<footer>` + observer (B5), newsletter box (B4), team section (B7/B8, left untouched on request), form success messaging (B2), hero media/iframe, Tailwind to devDependencies, `engines` | see §0.5 |
 | ✅ **Phase 1 complete.** | per-phase exit criteria |
 | ✅ Phase 2: TypeScript + Vitest + `@/` alias + `cn()`; design tokens (WCAG-tested); `ui/` Button/Container/Heading/Card; 404 catch-all route | lint 0, typecheck, 16 tests, 30 captures identical |
-| ⏭ Phase 3 (needs sign-off per step): layout route + lazy routes, `/services/:slug`, split god components, data layer | per-phase exit criteria |
+| ✅ Phase 3 (safe part): lazy routes; `/services/:slug` (+ legacy `/serviceInfo`); content extracted to `src/content/` (service detail, FAQs, services, industries, marquees); `ServiceInfoPage` 1,531 → 357 lines | content deep-equal / 18 page views identical |
+| ⏸ Phase 3 (needs client sign-off, conflicts with §0.5): new Hero + iframe removal; contact forms rewrite (RHF/zod, new endpoint); Body split (team section frozen); merge marquees; new header/footer with real landmarks; blog/about content; full TS conversion | decisions pending |
 | ⏭ | Phase 2+: tokens, TypeScript, `ui/` library, router/feature migration, a11y, SEO, tests/CI | per-phase exit criteria |
 
 Known and intentionally untouched: home-page console errors originate in the third-party Framer export (`public/framerFace.html`) and are identical on the original `main`.
