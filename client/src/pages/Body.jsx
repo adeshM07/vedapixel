@@ -12,6 +12,12 @@ import susmita from "../assets/adesh.png";
 import shruti from "../assets/adesh.png";
 import { Link } from "react-router-dom";
 import SectionWrapper from "../components/common/SectionWrapper";
+import { steps } from "../content/process";
+import { heroWords } from "../content/home";
+import { useSmoothVisibility } from "../hooks/useSmoothVisibility";
+import { useRotatingWord } from "../hooks/useRotatingWord";
+import { useActiveProcessStep } from "../hooks/useActiveProcessStep";
+import { useProcessStepHighlight } from "../hooks/useProcessStepHighlight";
 
 const Body = () => {
   const [showBody, setShowBody] = useState(false);
@@ -21,91 +27,12 @@ const Body = () => {
   const [isMobile, setIsMobile] = useState(() =>
     typeof window !== "undefined" ? window.innerWidth < 768 : false,
   );
-  const [currentWord, setCurrentWord] = useState("streamline operations");
   const [isDisabled, setIsDisabled] = useState(false);
 
   const aboutRef = useRef(null);
   const servicesRef = useRef(null);
   const processRef = useRef(null);
   const teamRef = useRef(null);
-
-  const steps = [
-    {
-      id: 1,
-      title: "Requirement Analysis",
-      desc: "We begin by understanding your goals and defining the core functionalities to ensure they align perfectly with your business objectives.",
-    },
-    {
-      id: 2,
-      title: "UI/UX Design",
-      desc: "Our designers craft stunning, intuitive interfaces that are simple to navigate and visually impactful.",
-    },
-    {
-      id: 3,
-      title: "Development Phase",
-      desc: "We develop robust, full-featured solutions with clean code and seamless integrations.",
-    },
-    {
-      id: 4,
-      title: "Quality Testing",
-      desc: "Every component is thoroughly tested to ensure high performance, security, and scalability across all devices.",
-    },
-    {
-      id: 5,
-      title: "Deployment & Launch",
-      desc: "We handle the entire deployment process — making your site or app live on Play Store and App Store.",
-    },
-    {
-      id: 6,
-      title: "Support & Maintenance",
-      desc: "Our dedicated team provides round-the-clock maintenance, updates, and ongoing support to keep your project running smoothly.",
-    },
-    {
-      id: 7,
-      title: "Improve & Scale",
-      desc: "We continue improving with new features and enhancements to support your business growth.",
-    },
-  ];
-
-  const useSmoothVisibility = (min = 100, max = 500, buffer = 60) => {
-    const ref = useRef(null);
-    const [visible, setVisible] = useState(false);
-    const scrollTimeout = useRef(null);
-    const ticking = useRef(false);
-
-    useEffect(() => {
-      const handleScroll = () => {
-        if (!ref.current) return;
-        if (ticking.current) return;
-
-        ticking.current = true;
-        requestAnimationFrame(() => {
-          const top = ref.current.getBoundingClientRect().top;
-
-          // Add a small buffer to prevent flicker
-          if (top >= min - buffer && top <= max + buffer) {
-            if (!visible) setVisible(true);
-          } else {
-            if (visible) setVisible(false);
-          }
-
-          ticking.current = false;
-        });
-      };
-
-      // Debounce listener for performance
-      const handleDebouncedScroll = () => {
-        clearTimeout(scrollTimeout.current);
-        scrollTimeout.current = setTimeout(handleScroll, 5);
-      };
-
-      window.addEventListener("scroll", handleDebouncedScroll);
-      handleScroll(); // initial call
-      return () => window.removeEventListener("scroll", handleDebouncedScroll);
-    }, [min, max, buffer, visible]);
-
-    return [ref, visible];
-  };
 
   const [aimTitleRef, aimVisible] = useSmoothVisibility(120, 600);
   const [servicesTitleRef, servicesVisible] = useSmoothVisibility(120, 600);
@@ -150,36 +77,6 @@ const Body = () => {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // ✅ Show sidebar nav after section enters viewport
-  // useEffect(() => {
-  //   const bodySection = document.querySelector(".body-content");
-  //   if (!bodySection) return;
-
-  //   const handleObserverUpdate = ([entry]) => {
-  //     const width = window.innerWidth;
-  //     let visible = false;
-
-  //     if (width >= 1024) {
-  //       // 💻 Laptop/Desktop → keep nav visible slightly longer (for "Our Process")
-  //       visible = entry.intersectionRatio > 0.15;
-  //     } else if (width >= 768 && width < 1024) {
-  //       // 📱 Tablet → extend range too
-  //       visible = entry.intersectionRatio > 0.4;
-  //     } else {
-  //       // 📲 Mobile → hidden anyway
-  //       visible = false;
-  //     }
-
-  //     setShowBody(visible);
-  //   };
-
-  //   const observer = new IntersectionObserver(handleObserverUpdate, {
-  //     threshold: Array.from({ length: 21 }, (_, i) => i * 0.05),
-  //   });
-
-  //   observer.observe(bodySection);
-  //   return () => observer.disconnect();
-  // }, []);
   // ✅ Show sidebar nav after section enters viewport
   // ✅ Hybrid: reliable + context-aware nav visibility
   useEffect(() => {
@@ -285,51 +182,8 @@ const Body = () => {
     );
   };
 
-  useEffect(() => {
-    const words = [
-      "streamline operations",
-      "drive sustainable growth",
-      "boost accessibility",
-    ];
-
-    let index = 0;
-    const interval = setInterval(() => {
-      index = (index + 1) % words.length;
-      setCurrentWord(words[index]);
-    }, 1400);
-
-    return () => clearInterval(interval);
-  }, []);
-  const [activeStep, setActiveStep] = useState(null);
-
-  useEffect(() => {
-    if (!isMobile) return;
-
-    const stepElements = document.querySelectorAll(".process-step");
-
-    const handleScroll = () => {
-      let closestIndex = null;
-      let closestDistance = Infinity;
-
-      stepElements.forEach((el, i) => {
-        const rect = el.getBoundingClientRect();
-        const distanceToCenter = Math.abs(
-          rect.top + rect.height / 2 - window.innerHeight / 2,
-        );
-        if (distanceToCenter < closestDistance) {
-          closestDistance = distanceToCenter;
-          closestIndex = i;
-        }
-      });
-
-      setActiveStep(closestIndex);
-    };
-
-    window.addEventListener("scroll", handleScroll);
-    handleScroll();
-
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, [isMobile]);
+  const currentWord = useRotatingWord(heroWords, 1400);
+  const activeStep = useActiveProcessStep(isMobile);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -355,81 +209,7 @@ const Body = () => {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  useEffect(() => {
-    const stepElements = document.querySelectorAll(".process-step");
-
-    const handleScroll = () => {
-      let closestStep = null;
-      let closestDistance = Infinity;
-
-      // Step 1: find the step closest to viewport center
-      stepElements.forEach((el) => {
-        const rect = el.getBoundingClientRect();
-        const distanceToCenter = Math.abs(
-          rect.top + rect.height / 2 - window.innerHeight / 2,
-        );
-        if (distanceToCenter < closestDistance) {
-          closestDistance = distanceToCenter;
-          closestStep = el;
-        }
-      });
-
-      // Step 2: reset all titles & borders
-      stepElements.forEach((el) => {
-        const title = el.querySelector(".process-title");
-        const box = el.querySelector("div.flex.border-2");
-        if (title) {
-          title.style.color = "#C8C1C1";
-          title.style.transition = "color 0.4s ease";
-        }
-        if (box) {
-          // reset all sides to white
-          box.style.borderTopColor = "#101820";
-          box.style.borderBottomColor = "#101820";
-          box.style.borderLeftColor = "#101820";
-          box.style.borderRightColor = "#101820";
-          box.style.transition = "border-color 0.4s ease";
-        }
-      });
-
-      // Step 3: highlight the active one (title + inner border)
-      if (closestStep) {
-        const activeTitle = closestStep.querySelector(".process-title");
-        const activeBox = closestStep.querySelector("div.flex.border-2");
-
-        // detect if this step is on left or right
-        const isLeft = closestStep.classList.contains("md:justify-end");
-
-        if (activeTitle) {
-          activeTitle.style.color = "#BBABEB";
-          activeTitle.style.transition = "color 0.4s ease";
-        }
-
-        if (activeBox) {
-          // Keep all sides white but color only the center side purple
-          activeBox.style.borderTopColor = "#101820";
-          activeBox.style.borderBottomColor = "#101820";
-
-          if (isLeft) {
-            // box is on left → right border is the inner side
-            activeBox.style.borderRightColor = "#101820";
-            activeBox.style.borderLeftColor = "#BBABEB";
-          } else {
-            // box is on right → left border is the inner side
-            activeBox.style.borderLeftColor = "#101820";
-            activeBox.style.borderRightColor = "#BBABEB";
-          }
-
-          activeBox.style.transition = "border-color 0.4s ease";
-        }
-      }
-    };
-
-    window.addEventListener("scroll", handleScroll);
-    handleScroll();
-
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  useProcessStepHighlight();
 
   return (
     <>
