@@ -711,9 +711,16 @@ Sentry (errors + release health), web-vitals reporting to analytics, uptime chec
 | ✅ | Remove 4 unused deps; resync lockfile (`npm ci` works, React 18.3.1) | clean `npm ci` + build |
 | ✅ | Centralise endpoints/GA id/contact links in `src/config/site.js`, values identical | hash guard `verify:frozen`; bundle contains same values; routes identical |
 | ✅ | Marquee list `key` warnings fixed | dev run 0 warnings; routes identical |
-| ⏭ Next | Media audit (read-only), then delete only provably unused files | reference search incl. `framerFace.html` |
-| ⏭ | Fixes needing a decision: footer `<footer>`/observer (B5), newsletter (B4), JSON-LD placeholders (B6) | client input |
-| ⏭ | Phase 1 remainder: tooling (Prettier/EditorConfig/ESLint rules), README, `.gitignore` for `.env*`, `<head>` SEO tags | per-change runbook |
+| ✅ | Remove ~56 MB of unreferenced media from `public/` (hero media kept) | no failed requests; same media requested; routes identical |
+| ✅ | Convert 11 large PNGs to WebP (15.4 MB → 1.9 MB); team assets untouched | composited PSNR 41–65 dB; heights identical; pixel diff within noise floor |
+| ✅ | JSON-LD: real phone/email from the site, fake address fields removed (B6) | both blocks parse; no placeholders |
+| ✅ | Live OG/Twitter/theme-color tags; dead commented head removed; `/blogs` in sitemap | build; routes identical |
+| ✅ | `.gitignore` for `.env*`, `.editorconfig`, Prettier config, real README, `.nvmrc` | n/a (config/docs) |
+| ✅ | ESLint made accurate (`eslint-plugin-react`, no capital-letter escape) and all real findings fixed: **0 problems** (was 53) | clean `npm ci`, lint, build, 30 captures identical |
+| ✅ | Font path fix in `index.css`; `class`→`className` in Menu | built CSS has 0 unresolved font urls; routes identical |
+| ✅ | Remove `@types/react*`; CI workflow (`npm ci`, lint, verify:frozen, build) | clean `npm ci` + checks |
+| ⏸ Deferred (needs decision / out of safe path) | Footer `<footer>` + observer (B5), newsletter box (B4), team section (B7/B8, left untouched on request), form success messaging (B2), hero media/iframe, Tailwind to devDependencies, `engines` | see §0.5 |
+| ⏭ **Phase 1 is complete.** Next: Phase 2 (tokens, TypeScript, `ui/` primitives, router skeleton) | per-phase exit criteria |
 | ⏭ | Phase 2+: tokens, TypeScript, `ui/` library, router/feature migration, a11y, SEO, tests/CI | per-phase exit criteria |
 
 Known and intentionally untouched: home-page console errors originate in the third-party Framer export (`public/framerFace.html`) and are identical on the original `main`.
