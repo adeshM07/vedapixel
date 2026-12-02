@@ -1,5 +1,11 @@
 import { useEffect, useRef, useState } from "react";
-import { FORM_ENDPOINTS } from "../config/site";
+import { submitCareer, submitCollaborate } from "../services/forms";
+import {
+  isCareerFormFilled,
+  isContactFormFilled,
+  missingCareerFields,
+  missingContactFields,
+} from "../lib/formValidation";
 import "../CSS/Body.css";
 import "../CSS/Contact.css";
 import banner from "../assets/contact-banner.webp";
@@ -13,8 +19,6 @@ import { Helmet } from "react-helmet-async";
 
 const ContactPage = () => {
   const [windowWidth, setWindowWidth] = useState(window.innerWidth);
-  const [, setCollabErrors] = useState({});
-  const [, setCareerErrors] = useState({});
 
   useEffect(() => {
     const handleResize = () => setWindowWidth(window.innerWidth);
@@ -40,48 +44,24 @@ const ContactPage = () => {
     message: "",
     resume: null,
   });
-  const [collabFilled, setCollabFilled] = useState(false);
-  const [careerFilled, setCareerFilled] = useState(false);
 
   // ✅ Handle input changes
   const handleCollabChange = (e) => {
     setCollabForm({ ...collabForm, [e.target.name]: e.target.value });
-    setCollabErrors((prev) => ({ ...prev, [e.target.name]: false }));
   };
 
   const handleCareerChange = (e) => {
     setCareerForm({ ...careerForm, [e.target.name]: e.target.value });
-    setCareerErrors((prev) => ({ ...prev, [e.target.name]: false }));
   };
-  // ✅ Check if all fields are filled (Collaborate)
-  // ✅ Check if required fields are filled (Company optional)
-  useEffect(() => {
-    const { name, email, contact, idea } = collabForm; // company excluded
-    const allFilled =
-      name.trim() !== "" &&
-      email.trim() !== "" &&
-      contact.trim() !== "" &&
-      idea.trim() !== "";
-    setCollabFilled(allFilled);
-  }, [collabForm]);
-
-  // ✅ Check if all fields are filled (Career)
-  useEffect(() => {
-    const allFilled = Object.values(careerForm).every((v) =>
-      typeof v === "string" ? v.trim() !== "" : v !== null,
-    );
-    setCareerFilled(allFilled);
-  }, [careerForm]);
+  const collabFilled = isContactFormFilled(collabForm);
+  const careerFilled = isCareerFormFilled(careerForm);
 
   const location = useLocation();
   const [service, setService] = useState();
   useEffect(() => {
     if (location.state && location.state.status) {
       const { status } = location.state;
-      console.log("Status", status);
       setService(status);
-    } else {
-      console.warn("No service received in state");
     }
   }, [location.state]);
 
@@ -105,7 +85,6 @@ const ContactPage = () => {
   // Refs for mobile headings
   const collabTitleRef = useRef(null);
   const careerTitleRef = useRef(null);
-  const [, setErrors] = useState({});
   const [collabTitleVisible, setCollabTitleVisible] = useState(false);
   const [careerTitleVisible, setCareerTitleVisible] = useState(false);
 
@@ -279,104 +258,19 @@ const ContactPage = () => {
     );
   };
 
-  const validateCollab = () => {
-    const e = {};
-    const missing = [];
-
-    if (!collabForm.name.trim()) {
-      e.name = true;
-      missing.push("Name");
-    }
-
-    if (!collabForm.email.trim()) {
-      e.email = true;
-      missing.push("Email");
-    }
-
-    // PhoneInput always has +91 → real number check
-    if (collabForm.contact.length <= 3) {
-      e.contact = true;
-      missing.push("Contact Number");
-    }
-
-    if (!collabForm.idea.trim()) {
-      e.idea = true;
-      missing.push("Project Idea");
-    }
-    setErrors(e);
-    setCollabErrors(e);
-
-    return {
-      isValid: missing.length === 0,
-      missingFields: missing,
-    };
-  };
-
-  const validateCareer = () => {
-    const e = {};
-    const missing = [];
-
-    if (!careerForm.name.trim()) {
-      e.name = true;
-      missing.push("Name");
-    }
-
-    if (!careerForm.email.trim()) {
-      e.email = true;
-      missing.push("Email");
-    }
-
-    // PhoneInput always has +91
-    if (careerForm.contact.length <= 3) {
-      e.contact = true;
-      missing.push("Contact Number");
-    }
-
-    if (!careerForm.message.trim()) {
-      e.message = true;
-      missing.push("Message");
-    }
-
-    if (!careerForm.resume) {
-      e.resume = true;
-      missing.push("Resume");
-    }
-
-    setCareerErrors(e);
-
-    return {
-      isValid: missing.length === 0,
-      missingFields: missing,
-    };
-  };
-
   // ===== SEND COLLABORATE FORM =====
   const submitCollabForm = async () => {
-    const { isValid, missingFields } = validateCollab();
+    const missingFields = missingContactFields(collabForm);
 
-    if (!isValid) {
+    if (missingFields.length > 0) {
       toast.error(`Please fill: ${missingFields.join(", ")}`, {
         duration: 3000,
       });
       return;
     }
 
-    const formData = new FormData();
-    formData.append("formType", "collaborate");
-    formData.append("name", collabForm.name);
-    formData.append("company", collabForm.company); // optional
-    formData.append("email", collabForm.email);
-    formData.append("contact", collabForm.contact);
-    formData.append("idea", collabForm.idea);
-
     try {
-      await fetch(
-        FORM_ENDPOINTS.contact,
-        {
-          method: "POST",
-          body: formData,
-        },
-      );
+      await submitCollaborate(collabForm);
 
       alert("Collaborate form submitted successfully!");
 
@@ -393,44 +287,19 @@ const ContactPage = () => {
     }
   };
 
-  // const url =
-  //   "https://script.google.com/macros/s/AKfycbzulucg71YRIFDoSx9itCqAUrNAocjdP9gCL1afynij84Kf17HtnjpDAW4EQkv7aioWHg/exec";
-
+  // ===== SEND CAREER FORM =====
   const submitCareerForm = async (e) => {
     e.preventDefault();
 
-    const { isValid, missingFields } = validateCareer();
+    const missingFields = missingCareerFields(careerForm);
 
-    if (!isValid) {
+    if (missingFields.length > 0) {
       toast.error(`Please fill: ${missingFields.join(", ")}`);
       return;
     }
 
     try {
-      // Convert file to base64
-      const fileBase64 = await new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = () => resolve(reader.result.split(",")[1]); // Get base64 part only
-        reader.onerror = reject;
-        reader.readAsDataURL(careerForm.resume);
-      });
-
-      const formData = new FormData();
-      formData.append("name", careerForm.name);
-      formData.append("email", careerForm.email);
-      formData.append("contact", careerForm.contact);
-      formData.append("message", careerForm.message);
-      formData.append("resume", fileBase64);
-      formData.append("resumeName", careerForm.resume.name);
-      formData.append("resumeType", careerForm.resume.type);
-
-      await fetch(
-        FORM_ENDPOINTS.career,
-        {
-          method: "POST",
-          body: formData,
-        },
-      );
+      await submitCareer(careerForm);
 
       toast.success("Career form submitted successfully!");
 
@@ -446,6 +315,7 @@ const ContactPage = () => {
       toast.error("Error submitting career form!");
     }
   };
+
 
   return (
     <>

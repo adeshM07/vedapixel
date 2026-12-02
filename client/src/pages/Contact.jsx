@@ -1,4 +1,5 @@
-import { FORM_ENDPOINTS } from "../config/site";
+import { submitHomeContact } from "../services/forms";
+import { isContactFormFilled, missingContactFields } from "../lib/formValidation";
 // import "../CSS/Contact.css";
 import "../CSS/Body.css";
 import PhoneInput from "react-phone-input-2";
@@ -16,31 +17,17 @@ const Contact = () => {
   });
 
   const handleSubmit = async () => {
-    const { isValid, missingFields } = validateFields();
+    const missingFields = missingContactFields(formData);
 
-    if (!isValid) {
+    if (missingFields.length > 0) {
       toast.error(`Please fill: ${missingFields.join(", ")}`, {
         duration: 3000,
       });
       return;
     }
 
-    const formBody = new FormData();
-    formBody.append("name", formData.name);
-    formBody.append("company", formData.company);
-    formBody.append("email", formData.email);
-    formBody.append("contact", formData.contact);
-    formBody.append("idea", formData.idea);
-
     try {
-      await fetch(
-        FORM_ENDPOINTS.contact,
-        {
-          method: "POST",
-          mode: "no-cors",
-          body: formBody,
-        }
-      );
+      await submitHomeContact(formData);
 
       alert("Form submitted successfully!");
 
@@ -65,63 +52,12 @@ const Contact = () => {
     return () => window.removeEventListener("resize", handleResize);
   }, []);
 
-  const [isFilled, setIsFilled] = useState(false);
+  const isFilled = isContactFormFilled(formData);
 
-  const [, setErrors] = useState({});
-
-  // 🧩 Update on change
   const handleChange = (e) => {
     const { name, value } = e.target;
-
     setFormData({ ...formData, [name]: value });
-
-    // ✅ remove red border as soon as the field has value
-    setErrors((prev) => ({ ...prev, [name]: false }));
   };
-  const validateFields = () => {
-    const e = {};
-    const missing = [];
-
-    if (!formData.name.trim()) {
-      e.name = true;
-      missing.push("Name");
-    }
-
-    if (!formData.email.trim()) {
-      e.email = true;
-      missing.push("Email");
-    }
-
-    // PhoneInput always has +91 → check length
-    console.log(formData.contact, "number");
-    if (formData.contact.length <= 3) {
-      e.contact = true;
-      missing.push("Contact Number");
-    }
-
-    if (!formData.idea.trim()) {
-      e.idea = true;
-      missing.push("Project Idea");
-    }
-
-    setErrors(e);
-
-    return {
-      isValid: missing.length === 0,
-      missingFields: missing,
-    };
-  };
-
-  useEffect(() => {
-    const { name, email, contact, idea } = formData;
-    const allFilled =
-      name.trim() !== "" &&
-      email.trim() !== "" &&
-      contact.trim() !== "" &&
-      idea.trim() !== "";
-
-    setIsFilled(allFilled);
-  }, [formData]);
 
   return (
     <>
@@ -247,9 +183,6 @@ const Contact = () => {
                       ...prev,
                       contact: value,
                     }));
-
-                    // remove error when user types
-                    setErrors((prev) => ({ ...prev, contact: false }));
                   }}
                   countryCodeEditable={false}
                   enableSearch={false}
