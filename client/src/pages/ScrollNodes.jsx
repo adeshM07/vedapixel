@@ -1,29 +1,10 @@
 import { useState } from "react";
 import "../CSS/Body.css";
+import { marqueeRowD as items } from "../content/marquee";
 
 const ScrollNodes = ({ direction = "left", baseSpeed = 75 }) => {
   const [speed, setSpeed] = useState(baseSpeed);
 
-  const items = [
-    "Confidential Agreement",
-    "Free Consultation",
-    "Transparent Pricing",
-    "Flexible Engagement",
-    "Quick Onboarding",
-    "Code Ownership",
-    "Confidential Agreement",
-    "Free Consultation",
-    "Transparent Pricing",
-    "Flexible Engagement",
-    "Quick Onboarding",
-    "Code Ownership",
-    "Confidential Agreement",
-    "Free Consultation",
-    "Transparent Pricing",
-    "Flexible Engagement",
-    "Quick Onboarding",
-    "Code Ownership",
-  ];
 
   // ✅ Duplicate twice (for perfect looping)
   const loopItems = [...items, ...items];

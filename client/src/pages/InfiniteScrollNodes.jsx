@@ -1,6 +1,7 @@
 import { useState } from "react";
 import "../CSS/Body.css";
 import { Link } from "react-router-dom";
+import { marqueeRowA as items } from "../content/marquee";
 
 const InfiniteScrollNodes = ({ direction = "left", baseSpeed = 35 }) => {
   const [speed, setSpeed] = useState(baseSpeed);
@@ -22,131 +23,6 @@ const InfiniteScrollNodes = ({ direction = "left", baseSpeed = 35 }) => {
 
   // ];
 
-  const items = [
-    {
-      title: "Web Design",
-      link: "web"
-    },
-    {
-      title: "Web Development",
-      link: "Web"
-    },
-    {
-      title: "Mobile Applications",
-      link: "mobile"
-    },
-    {
-      title: "Game Development",
-      link: "game"
-    },
-    {
-      title: "AR/VR",
-      link: "arvr"
-    },
-    {
-      title: "ERP Solutions",
-      link: "erp"
-    },
-    {
-      title: "Chatbot Development",
-      link: "chatbot"
-    },
-    {
-      title: "Artificial Intelligence",
-      link: "ai"
-    },
-    {
-      title: "Cloud Computing",
-      link: "cloud"
-    },
-
-    {
-      title: "CRM Development",
-      link: "crm"
-    },
-    {
-      title: "Machine Learning",
-      link: "ai"
-    },
-    {
-      title: "Devops Services",
-      link: "cloud"
-    },
-    {
-      title: "Maintenance & Support",
-      link: "maintenance"
-    },
-    {
-      title: "Blockchain Development",
-      link: "blockchain"
-    },
-    {
-      title: "Iot Development",
-      link: "iot"
-    },
-    {
-      title: "Web Design",
-      link: "web"
-    },
-    {
-      title: "Web Development",
-      link: "Web"
-    },
-    {
-      title: "Mobile Applications",
-      link: "mobile"
-    },
-    {
-      title: "Game Development",
-      link: "game"
-    },
-    {
-      title: "AR/VR",
-      link: "arvr"
-    },
-    {
-      title: "ERP Solutions",
-      link: "erp"
-    },
-    {
-      title: "Chatbot Development",
-      link: "chatbot"
-    },
-    {
-      title: "Artificial Intelligence",
-      link: "ai"
-    },
-    {
-      title: "Cloud Computing",
-      link: "cloud"
-    },
-
-    {
-      title: "CRM Development",
-      link: "crm"
-    },
-    {
-      title: "Machine Learning",
-      link: "ai"
-    },
-    {
-      title: "Devops Services",
-      link: "cloud"
-    },
-    {
-      title: "Maintenance & Support",
-      link: "maintenance"
-    },
-    {
-      title: "Blockchain Development",
-      link: "blockchain"
-    },
-    {
-      title: "Iot Development",
-      link: "iot"
-    },
-
-  ];
 
   // ✅ Duplicate twice (for perfect looping)
   const loopItems = [...items, ...items];
