@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import "../CSS/Body.css";
 
 const ScrollNodes = ({ direction = "left", baseSpeed = 75 }) => {

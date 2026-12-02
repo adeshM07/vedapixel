@@ -1,4 +1,3 @@
-import React from "react";
 import { motion } from "framer-motion";
 import "../CSS/Industries.css";
 import pic1 from "../assets/realEstate.png";
@@ -12,7 +11,6 @@ import pic8 from "../assets/logistics.png";
 import pic9 from "../assets/sports.png";
 import pic10 from "../assets/media.png";
 import pic11 from "../assets/onDemandServices.png";
-import SectionWrapper from "../components/common/SectionWrapper";
 
 const Industries = () => {
   const industries = [

@@ -1,4 +1,3 @@
-import React, { useEffect } from "react";
 import { SITE } from "../config/site";
 
 const WhatsAppFloat = () => {

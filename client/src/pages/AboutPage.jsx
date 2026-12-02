@@ -1,7 +1,5 @@
-import React from "react";
 import "../CSS/About.css";
 import { motion } from "framer-motion";
-import { useEffect } from "react";
 import aboutImg from "../assets/aboutEntireSectionImg.webp";
 import SectionWrapper from "../components/common/SectionWrapper";
 import { Helmet } from "react-helmet-async";
@@ -80,14 +78,6 @@ const AboutPage = () => {
       scale: 1,
       y: 0,
       transition: { duration: 1, ease: "easeOut", delay: 0.8 },
-    },
-  };
-
-  const layoutVariant = {
-    hidden: { opacity: 0.25 },
-    visible: {
-      opacity: 1,
-      transition: { duration: 0.8, ease: "easeInOut" },
     },
   };
 

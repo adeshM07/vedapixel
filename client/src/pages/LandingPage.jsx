@@ -1,9 +1,5 @@
 // pages/LandingPage.jsx
 
-import React from "react";
-import Menu from "./Menu";
-import Body from "./Body";
-import Contact from "./Contact";
 import Footer from "./Footer";
 import ContactPage from "./ContactPage";
 import MainSection from "./MainSection";

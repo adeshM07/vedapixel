@@ -1,24 +1,18 @@
-import React from "react";
 // import pic1 from "../assets/appDevelopment.png";
-import { motion, useAnimation } from "framer-motion";
+import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
-import { useInView } from "react-intersection-observer";
 import pic1 from "../assets/appDevelopment.png";
 import pic2 from "../assets/website.png";
 import pic3 from "../assets/gaming.png";
-import pic4 from "../assets/arvr.png";
 import pic5 from "../assets/erp.png";
 import pic6 from "../assets/chatbot.png";
 import pic7 from "../assets/alml.png";
 import pic8 from "../assets/crm.png";
-import pic9 from "../assets/cloud.png";
 import pic10 from "../assets/maintenance.png";
 import pic11 from "../assets/blockchain.png";
-import pic12 from "../assets/iot.png";
 import { Helmet } from "react-helmet-async";
 
 const Services = () => {
-  const controls = useAnimation();
   // const [ref, inView] = useInView({
   //   triggerOnce: true, // animate only once when seen
   //   threshold: 0.35, // triggers when 35% visible
@@ -69,26 +63,6 @@ const Services = () => {
   //   }
   // }, [inView, controls]);
 
-  const cardVariants = {
-    hidden: {
-      opacity: 0,
-      y: 40,
-      rotateX: 10,
-      scale: 0.97,
-      filter: "blur(2px)",
-    },
-    visible: {
-      opacity: 1,
-      y: 0,
-      rotateX: 0,
-      scale: 1,
-      filter: "blur(0px)",
-      transition: {
-        duration: 0.8,
-        ease: [0.25, 0.1, 0.25, 1], // smooth cubic-bezier
-      },
-    },
-  };
   const services = [
     {
       title: "Mobile Application Development",

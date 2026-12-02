@@ -1,5 +1,5 @@
 // pages/Base.jsx
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import Face from "./Face";
 import LandingPage from "./LandingPage";
 import { useScroll, motion, AnimatePresence } from "framer-motion";
@@ -7,7 +7,6 @@ import { useLocation } from "react-router-dom";
 import Menu from "./Menu";
 import { useRef } from "react";
 import { animate } from "framer-motion";
-import ServiceInfoPage from "./ServiceInfoPage";
 import WhatsAppFloat from "./WhatsAppFloat";
 
 const Base = () => {

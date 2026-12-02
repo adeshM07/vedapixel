@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { FORM_ENDPOINTS } from "../config/site";
 import "../CSS/Body.css";
 import "../CSS/Contact.css";
@@ -13,8 +13,8 @@ import { Helmet } from "react-helmet-async";
 
 const ContactPage = () => {
   const [windowWidth, setWindowWidth] = useState(window.innerWidth);
-  const [collabErrors, setCollabErrors] = useState({});
-  const [careerErrors, setCareerErrors] = useState({});
+  const [, setCollabErrors] = useState({});
+  const [, setCareerErrors] = useState({});
 
   useEffect(() => {
     const handleResize = () => setWindowWidth(window.innerWidth);
@@ -26,10 +26,6 @@ const ContactPage = () => {
   const [isMobile, setIsMobile] = useState(
     typeof window !== "undefined" ? window.innerWidth < 768 : false,
   );
-  const [isTab, setIsTab] = useState(
-    typeof window !== "undefined" ? window.innerWidth < 1536 : false,
-  );
-
   const [collabForm, setCollabForm] = useState({
     name: "",
     company: "",
@@ -57,20 +53,6 @@ const ContactPage = () => {
     setCareerForm({ ...careerForm, [e.target.name]: e.target.value });
     setCareerErrors((prev) => ({ ...prev, [e.target.name]: false }));
   };
-  const handleCareerFile = (e) => {
-    const file = e.target.files[0];
-    if (!file) return;
-
-    setCareerForm({ ...careerForm, resume: file });
-
-    // ✅ Attach file to hidden form input
-    // if (careerFileRef.current) {
-    //   careerFileRef.current.files = e.target.files;
-    // }
-
-    setCareerErrors((prev) => ({ ...prev, resume: false }));
-  };
-
   // ✅ Check if all fields are filled (Collaborate)
   // ✅ Check if required fields are filled (Company optional)
   useEffect(() => {
@@ -123,7 +105,7 @@ const ContactPage = () => {
   // Refs for mobile headings
   const collabTitleRef = useRef(null);
   const careerTitleRef = useRef(null);
-  const [errors, setErrors] = useState({});
+  const [, setErrors] = useState({});
   const [collabTitleVisible, setCollabTitleVisible] = useState(false);
   const [careerTitleVisible, setCareerTitleVisible] = useState(false);
 
@@ -644,7 +626,7 @@ const ContactPage = () => {
                         <PhoneInput
                           country={"in"} // 🇮🇳 Default country
                           value={collabForm.contact}
-                          onChange={(value, country) => {
+                          onChange={(value) => {
                             setCollabForm({
                               ...collabForm,
                               contact: value,
@@ -849,7 +831,7 @@ const ContactPage = () => {
                         <PhoneInput
                           country={"in"} // 🇮🇳 Default to India
                           value={careerForm.contact}
-                          onChange={(value, country) => {
+                          onChange={(value) => {
                             setCareerForm({
                               ...careerForm,
                               contact: value,

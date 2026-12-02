@@ -1,13 +1,10 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import logo from "../assets/vedaPixelLogo.png";
 import { Link, useLocation } from "react-router-dom";
 import { useRef } from "react";
 import { motion, AnimatePresence, useAnimation } from "framer-motion";
 import "../CSS/Menu.css";
-import email from "../assets/email.png";
-import phone from "../assets/phone.png";
 
-import SectionWrapper from "../components/common/SectionWrapper";
 
 const Menu = () => {
   const popupRef = useRef(null);
@@ -22,7 +19,6 @@ const Menu = () => {
 
   const isServicesActive = location.pathname.startsWith("/service");
   const isAboutActive = location.pathname.startsWith("/about");
-  const isContactActive = location.pathname.startsWith("/contact");
   const isHomeActive = location.pathname === "/";
 
   useEffect(() => {

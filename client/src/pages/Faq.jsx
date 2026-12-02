@@ -1,4 +1,3 @@
-import React from "react";
 import "../CSS/ServiceInfoPage.css";
 import { useState } from "react";
 import { Helmet } from "react-helmet-async";

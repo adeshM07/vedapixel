@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import { useEffect } from "react";
 import "../CSS/ServiceInfoPage.css";
 import { Link } from "react-router-dom";
 import { motion, useAnimation } from "framer-motion";
@@ -24,7 +24,7 @@ const ServiceInfoPage = () => {
         repeat: Infinity,
       },
     });
-  }, []);
+  }, [controls]);
 
   useEffect(() => {
     const checkScreenSize = () => setIsMobile(window.innerWidth < 1024);

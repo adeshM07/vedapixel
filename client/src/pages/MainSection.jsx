@@ -1,7 +1,5 @@
-import React from "react";
 import Body from "./Body";
 import Contact from "./Contact";
-import AboutPage from "./AboutPage";
 import { motion } from "framer-motion";
 import Industries from "./Industries";
 import ScrollNodes from "./ScrollNodes";

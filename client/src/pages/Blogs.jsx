@@ -1,4 +1,3 @@
-import React from "react";
 import banner from "../assets/blog1Banner.webp";
 import banner2 from "../assets/blog2Banner.webp";
 import banner3 from "../assets/blog3Banner.webp";

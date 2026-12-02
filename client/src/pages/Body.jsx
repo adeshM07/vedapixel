@@ -1,5 +1,5 @@
 // pages/Body.jsx
-import React, { useEffect, useState, useRef } from "react";
+import { useEffect, useState, useRef } from "react";
 import "../CSS/Body.css";
 import { motion, AnimatePresence } from "framer-motion";
 import InfiniteScrollNodes from "./InfiniteScrollNodes";
@@ -16,7 +16,7 @@ import SectionWrapper from "../components/common/SectionWrapper";
 const Body = () => {
   const [showBody, setShowBody] = useState(false);
   const [activeSection, setActiveSection] = useState("about");
-  const [navOpacity, setNavOpacity] = useState(1);
+  const [, setNavOpacity] = useState(1);
   const [showTeamPopup, setShowTeamPopup] = useState(false);
   const [isMobile, setIsMobile] = useState(() =>
     typeof window !== "undefined" ? window.innerWidth < 768 : false,
@@ -120,7 +120,6 @@ const Body = () => {
     ];
 
     const handleScroll = () => {
-      const scrollY = window.scrollY;
       const viewportHeight = window.innerHeight;
 
       let maxVisibleHeight = 0;

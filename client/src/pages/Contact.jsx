@@ -1,8 +1,6 @@
-import React from "react";
 import { FORM_ENDPOINTS } from "../config/site";
 // import "../CSS/Contact.css";
 import "../CSS/Body.css";
-import { motion } from "framer-motion";
 import PhoneInput from "react-phone-input-2";
 import "react-phone-input-2/lib/style.css";
 import { useState, useEffect } from "react";
@@ -69,7 +67,7 @@ const Contact = () => {
 
   const [isFilled, setIsFilled] = useState(false);
 
-  const [errors, setErrors] = useState({});
+  const [, setErrors] = useState({});
 
   // 🧩 Update on change
   const handleChange = (e) => {
@@ -244,7 +242,7 @@ const Contact = () => {
                 <PhoneInput
                   country={"in"}
                   value={formData.contact}
-                  onChange={(value, country) => {
+                  onChange={(value) => {
                     setFormData((prev) => ({
                       ...prev,
                       contact: value,

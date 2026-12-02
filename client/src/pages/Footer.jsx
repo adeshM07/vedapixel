@@ -1,13 +1,9 @@
-import React from "react";
 import { SITE } from "../config/site";
 import logo from "../assets/vedaPixelLogo.png";
 import "../CSS/Footer.css";
 import icon from "../assets/send.png";
 // import linkedin from "../assets/linkedin.png";
 // import Instagram from "../assets/instagram.png";
-import emaill from "../assets/email.png";
-import phone from "../assets/phone.png";
-import whatsapp from "../assets/whatsapp.png";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import sent from "../assets/sent.png";
@@ -15,7 +11,6 @@ import { useState } from "react";
 import {
   Phone,
   Mail,
-  MapPin,
   Copyright,
   Instagram,
   Linkedin,
@@ -23,7 +18,7 @@ import {
 
 const Footer = () => {
   const [email, setEmail] = useState("");
-  const [isMobile, setIsMobile] = useState(() =>
+  const [isMobile] = useState(() =>
     typeof window !== "undefined" ? window.innerWidth < 768 : false,
   );
   // Animation variants
