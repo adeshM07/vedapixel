@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import "../CSS/ServiceInfoPage.css";
-import { Link } from "react-router-dom";
+import { Link, Navigate, useParams } from "react-router-dom";
 import { motion, useAnimation } from "framer-motion";
 import { useState } from "react";
 import { useLocation } from "react-router-dom";
@@ -39,16 +39,10 @@ const ServiceInfoPage = () => {
     }
   };
   const location = useLocation();
-  const [service, setService] = useState();
-  useEffect(() => {
-    if (location.state && location.state.askedService) {
-      const { askedService } = location.state;
-      console.log("Service key received:", askedService);
-      setService(askedService);
-    } else {
-      console.warn("No service received in state");
-    }
-  }, [location.state]);
+  // The URL is the source of truth (/services/:slug); router state is kept only so the
+  // legacy /serviceInfo links keep working.
+  const { slug } = useParams();
+  const service = (slug || location.state?.askedService)?.toLowerCase();
 
   const [openIndex, setOpenIndex] = useState(null);
   let serviceInfo = {
@@ -1217,12 +1211,8 @@ const ServiceInfoPage = () => {
     },
   };
 
-  if (!service || !serviceInfo[service]) {
-    return (
-      <div className="min-h-screen flex items-center justify-center text-white text-[2rem]">
-        Loading...
-      </div>
-    );
+  if (!service || !Object.hasOwn(serviceInfo, service)) {
+    return <Navigate to="/services" replace />;
   }
 
   return (

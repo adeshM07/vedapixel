@@ -166,9 +166,7 @@ const InfiniteScrollNodes = ({ direction = "left", baseSpeed = 35 }) => {
       >
         {loopItems.reverse().map((text, index) => (
 
-          <Link key={index} to='/serviceInfo' state={{
-                askedService: text.link,
-              }}>
+          <Link key={index} to={`/services/${text.link}`}>
             <div
               className="
               

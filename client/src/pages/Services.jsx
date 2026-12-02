@@ -177,8 +177,7 @@ const Services = () => {
               className="w-full  sm:w-[80%]  md:w-[40vw] xl:lg:w-[25vw] xl:h-[230px] 2xl:w-[360px] 2xl:h-[230px]"
             >
               <Link
-                to="/serviceInfo"
-                state={{ askedService: service.link }}
+                to={`/services/${service.link}`}
                 className="block h-full"
               >
                 <motion.div

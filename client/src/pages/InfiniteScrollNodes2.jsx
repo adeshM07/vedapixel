@@ -146,9 +146,7 @@ const InfiniteScrollNodes2 = ({ direction = "left", baseSpeed = 35 }) => {
 
       >
         {loopItems.map((text, index) => (
-          <Link key={index} to='/serviceInfo' state={{
-            askedService: text.link,
-          }}>
+          <Link key={index} to={`/services/${text.link}`}>
             <div
               className="
               infinite-scroll-node

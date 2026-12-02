@@ -44,6 +44,7 @@ const LandingPage = () => {
             <Route path="/about" element={<AboutPage />} />
             <Route path="/services" element={<Services />} />
             <Route path="/serviceInfo" element={<ServiceInfoPage />} />
+            <Route path="/services/:slug" element={<ServiceInfoPage />} />
             <Route path="/faqs" element={<Faq />} />
             <Route path="/blogs" element={<Blogs />} />
             <Route path="*" element={<NotFound />} />
