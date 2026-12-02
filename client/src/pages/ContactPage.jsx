@@ -586,7 +586,10 @@ const ContactPage = () => {
                     Find Your Way Forward, we're here to support.
                   </p>
 
-                  <form className="w-full flex flex-col gap-[clamp(18px,3vw,28px)] h-auto">
+                  <form
+                    className="w-full flex flex-col gap-[clamp(18px,3vw,28px)] h-auto"
+                    onSubmit={(e) => e.preventDefault()}
+                  >
                     <div
                       className="flex flex-col md:flex-row flex-wrap justify-between  2xl:gap-x-[1.4rem]
                 xl:gap-x-[1.2rem]

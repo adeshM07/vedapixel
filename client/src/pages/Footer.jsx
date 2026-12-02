@@ -114,7 +114,7 @@ const Footer = () => {
                     <a
                       href="tel:+919036354261"
                       onClick={() => {
-                        window.gtag("event", "click_call", {
+                        window.gtag?.("event", "click_call", {
                           event_category: "Contact",
                           event_label: "Phone Click",
                         });

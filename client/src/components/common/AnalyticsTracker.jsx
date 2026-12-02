@@ -5,7 +5,7 @@ const AnalyticsTracker = () => {
   const location = useLocation();
 
   useEffect(() => {
-    window.gtag("config", "G-J570EW280N", {
+    window.gtag?.("config", "G-J570EW280N", {
       page_path: location.pathname,
     });
   }, [location]);
