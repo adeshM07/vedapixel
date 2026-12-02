@@ -723,7 +723,9 @@ Sentry (errors + release health), web-vitals reporting to analytics, uptime chec
 | ✅ **Phase 1 complete.** | per-phase exit criteria |
 | ✅ Phase 2: TypeScript + Vitest + `@/` alias + `cn()`; design tokens (WCAG-tested); `ui/` Button/Container/Heading/Card; 404 catch-all route | lint 0, typecheck, 16 tests, 30 captures identical |
 | ✅ Phase 3 (safe part): lazy routes; `/services/:slug` (+ legacy `/serviceInfo`); content extracted to `src/content/` (service detail, FAQs, services, industries, marquees); `ServiceInfoPage` 1,531 → 357 lines | content deep-equal / 18 page views identical |
-| ⏸ Phase 3 (needs client sign-off, conflicts with §0.5): new Hero + iframe removal; contact forms rewrite (RHF/zod, new endpoint); Body split (team section frozen); merge marquees; new header/footer with real landmarks; blog/about content; full TS conversion | decisions pending |
+| ✅ Code-cleanup pass (no design/responsive change): forms split into `services/forms` + `lib/formValidation` (+ real error on HTTP failure for /contactus forms); `Body.jsx` data/hooks extracted (team untouched); dead footer observer removed; `src/pages` reorganised into `pages/`, `layout/`, `features/home/` (build output byte-identical); unused docx removed; 40 blocks of commented-out code removed | mocked-network form tests; scroll-state, 18-view DOM and 30-capture comparisons; build hashes |
+| ⏸ Deliberately deferred by the owner: responsive / `isMobile` unification, `CSS/` folder, footer `<footer>` element, newsletter box, team section, hero GIF/iframe | revisit when the responsive pass starts |
+| ⏸ Not done (needs design or architecture decisions): new Hero, header/footer rebuild, merging the marquees, blog/about content, full TypeScript conversion | decisions pending |
 | ⏭ | Phase 2+: tokens, TypeScript, `ui/` library, router/feature migration, a11y, SEO, tests/CI | per-phase exit criteria |
 
 Known and intentionally untouched: home-page console errors originate in the third-party Framer export (`public/framerFace.html`) and are identical on the original `main`.
