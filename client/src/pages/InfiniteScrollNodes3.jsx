@@ -146,11 +146,10 @@ const InfiniteScrollNodes3 = ({ direction = "left", baseSpeed = 35 }) => {
 
       >
         {loopItems.map((text, index) => (
-          <Link to='/serviceInfo' state={{
+          <Link key={index} to='/serviceInfo' state={{
                 askedService: text.link,
               }}>
           <div
-            key={index}
             className="
               infinite-scroll-node
               flex items-center justify-center
