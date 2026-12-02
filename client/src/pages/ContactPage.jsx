@@ -337,7 +337,6 @@ const ContactPage = () => {
               className="text-white w-[15vw]  flex flex-col gap-[10px]"
               style={{
                 position: "fixed",
-                // left: "132px",
                 top: "180px",
                 zIndex: 50,
               }}
@@ -826,7 +825,6 @@ const ContactPage = () => {
   w-full h-[clamp(100px,5vh,160px)] resize-none`}
                     ></textarea>
                     <button
-                      // onClick={submitCareerForm}
                       type="submit"
                       className={`${
                         careerFilled ? "active-btn" : "rotating-btn"

@@ -92,7 +92,6 @@ const Base = () => {
 
       <div ref={landingRef} className="relative z-20 w-full">
         <LandingPage />
-        {/* <ServiceInfoPage></ServiceInfoPage> */}
       </div>
       {showWhatsapp && <WhatsAppFloat></WhatsAppFloat>}
     </div>

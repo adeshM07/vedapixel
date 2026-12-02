@@ -1,6 +1,5 @@
 import { submitHomeContact } from "../../services/forms";
 import { isContactFormFilled, missingContactFields } from "../../lib/formValidation";
-// import "../../CSS/Contact.css";
 import "../../CSS/Body.css";
 import PhoneInput from "react-phone-input-2";
 import "react-phone-input-2/lib/style.css";

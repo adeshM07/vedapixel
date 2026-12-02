@@ -8,5 +8,3 @@ const SectionWrapper = ({children}) => {
 }
 
 export default SectionWrapper
-
-//  <MapPin className="w-5 h-5 text-primary mt-1 shrink-0" />

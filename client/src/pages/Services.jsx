@@ -1,14 +1,9 @@
-// import pic1 from "../assets/appDevelopment.png";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { services } from "../content/services";
 
 const Services = () => {
-  // const [ref, inView] = useInView({
-  //   triggerOnce: true, // animate only once when seen
-  //   threshold: 0.35, // triggers when 35% visible
-  // });
 
   const container = {
     hidden: {},
@@ -49,11 +44,6 @@ const Services = () => {
     },
   };
 
-  // React.useEffect(() => {
-  //   if (inView) {
-  //     controls.start("visible");
-  //   }
-  // }, [inView, controls]);
 
   return (
     <>
@@ -65,7 +55,6 @@ const Services = () => {
           name="description"
           content="Explore Vedapixel’s services including web development, mobile app development, SEO, branding and digital solutions tailored for business growth."
         />
-        {/* <link rel="canonical" href="https://vedapixel.com/services" /> */}
       </Helmet>
       <div className=" flex flex-col gap-5 mt-30 md:mt-45 lg:mt-[192px] px-4 md:px-15 lg:px-15 xl:px-30 2xl:px-40">
         <p className="font-garotaSans font-normal   w-full  text-4xl md:text-[3rem] lg:text-[3rem]  text-white">

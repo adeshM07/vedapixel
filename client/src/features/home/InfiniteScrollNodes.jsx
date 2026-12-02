@@ -6,22 +6,7 @@ import { marqueeRowA as items } from "../../content/marquee";
 const InfiniteScrollNodes = ({ direction = "left", baseSpeed = 35 }) => {
   const [speed, setSpeed] = useState(baseSpeed);
 
-  // const items = [
-  //   "Web Design",
-  //   "Web Development",
-  //   "Mobile Applications",
-  //   "Game Development",
-  //   "AR/VR",
-  //   "ERP Solutions",
-  //   "Chatbot Development",
-  //   "Artificial Intelligence",
-  //   "CRM Development",
-  //   "Cloud Computing",
-  //   "Maintenance & Support",
-  //   "Blockchain Development",
-  //   "IoT Development",
 
-  // ];
 
 
   // ✅ Duplicate twice (for perfect looping)

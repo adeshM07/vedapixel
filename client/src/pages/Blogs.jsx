@@ -8,9 +8,6 @@ import banner6 from "../assets/blog6Banner.webp";
 import { Search } from "lucide-react";
 
 const Blogs = () => {
-  // let blogsContent = [
-  //     {blogTitle:"Why Every Business in 2026 Needs a Professional Website (Not Just Instagram)",blogBanner:""}
-  // ]
   return (
     <div className="mt-30 md:mt-45 lg:mt-[192px] px-4 md:px-15 lg:px-15 xl:px-30 2xl:px-40  w-full flex flex-col gap-20">
       <div className="w-full flex justify-end">

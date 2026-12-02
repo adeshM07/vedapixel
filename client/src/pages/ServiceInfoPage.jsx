@@ -102,19 +102,6 @@ const ServiceInfoPage = () => {
             </motion.div>
           </div>
         </div>
-        {/* <div className="h-[20vh] w-[90vw]  md:w-[73vw] relative inline-block"> */}
-        {/* <button
-            className="rotating-btn w-[90vw] md:w-[73vw] mt-[60px] md:mt-[40px]  font-garota  text-[1.5rem] text-[#C8C1C1] 
-             py-3 rounded-md transition-all duration-300 hover:scale-[1.02]"
-            style={{
-              border: "1.5px solid transparent",
-              background:
-                "linear-gradient(#101820, #101820) padding-box, linear-gradient(90deg, #BBABEB, #6A6185) border-box",
-              borderRadius: "8px",
-            }}
-          >
-            {serviceInfo[service]?.buttonText}
-          </button> */}
         <Link to="/contactus" className="w-full">
           <button
             className=" rotating-btn
@@ -136,7 +123,6 @@ const ServiceInfoPage = () => {
           </button>
         </Link>
 
-        {/* </div> */}
         <div className=" w-full mt-[100px]   flex flex-col gap-[0.8rem]">
           <p className="font-garotaSans font-normal  text-nowrap text-start text-[2.5rem] md:text-[3rem] lg:text-[3rem] xl:text-[3rem] w-full lg:w-full xl:w-full  text-white">
             Our Expertise
@@ -172,71 +158,6 @@ const ServiceInfoPage = () => {
             </div>
           </div>
         </div>
-        {/* <div className="relative mt-[150px] md:mt-[100px] w-full">
-          <p className="text-[2rem] md:text-[4rem] font-garotaSans  bg-gradient-to-b font-bold  from-[#C7B9F6] to-[#6A6185] bg-clip-text text-transparent leading-[1] absolute -top-5 md:-top-11 left-0 z-20 ">
-            Why choose VedaPixel ?
-          </p>
-          <div
-            className=" [@media(min-width:300px)_and_(max-width:450px)]:min-h-[22vh] min-h-[23.5vh]  flex place-items-center px-2 md:px-14 md:max-h-[42vh] lg:min-h-[21vh] xl:min-h-[40vh] [@media(min-width:2550px)]:min-h-[20vh] border-2 rounded-b-[50px] rounded-tr-[50px] md:rounded-b-[80px] md:rounded-tr-[80px]"
-            style={{
-              background:
-                "linear-gradient(139.47deg, rgba(47, 54, 64, 0.8) -45.69%, rgba(16, 24, 32, 0.8) 54.7%)",
-              backdropFilter: "blur(12px) saturate(180%)",
-              WebkitBackdropFilter: "blur(12px) saturate(180%)",
-              border: "2px solid rgba(255, 255, 255, 0.15)",
-              boxShadow: "0 8px 32px 0 rgba(0, 0, 0, 0.37)",
-            }}
-          >
-            <ul className="list-disc md:mt-5 list-inside space-y-2">
-              {serviceInfo[service]?.whyUs.map((value, index) => (
-                <li
-                  key={index}
-                  className=" font-poppins font-normal [@media(min-width:300px)_and_(max-width:450px)]:text-[11px] text-[0.6rem] md:text-[1rem] lg:text-[1.2rem] xl:text-[1.3rem] 2xl:text-[1.5rem] text-[#C8C1C1] "
-                >
-                  {value}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div> */}
-        {/* <div className="relative mt-[150px] md:mt-[100px] w-full">
-
-          <div
-            id="whyVedapixel"
-            className="relative isolate overflow-hidden
-    [@media(min-width:300px)_and_(max-width:450px)]:min-h-[22vh]
-    min-h-[23.5vh] flex place-items-center px-2 md:px-14
-    md:max-h-[42vh] lg:min-h-[21vh] xl:min-h-[336px] 2xl:min-h-[386px]
-    [@media(min-width:2550px)]:min-h-[20vh]
-    rounded-b-[50px] rounded-tr-[50px]
-    md:rounded-b-[80px] md:rounded-tr-[80px]"
-          >
-
-            <div
-              className="absolute inset-0 pointer-events-none z-30
-      rounded-b-[50px] rounded-tr-[50px]
-      md:rounded-b-[80px] md:rounded-tr-[80px]
-       border-white/40"
-            />
-
-          
-            <ul className="relative z-20 list-disc md:mt-5 list-inside space-y-2">
-              {serviceInfo[service]?.whyUs.map((value, index) => (
-                <li
-                  key={index}
-                  className="font-poppins font-normal
-          [@media(min-width:300px)_and_(max-width:450px)]:text-[11px]
-          text-[0.6rem] md:text-[1rem] lg:text-[1.2rem]
-          xl:text-[1.3rem] 2xl:text-[1.5rem]
-          text-[#C8C1C1]"
-                >
-                  {value}
-                </li>
-              ))}
-            </ul>
-
-          </div>
-        </div> */}
 
         <div className="flex flex-col mt-[100px] w-full gap-[0.8rem]">
           <p className="text-[2rem] md:text-[3rem] text-[#F8F9FA] font-garotaSans font-normal">

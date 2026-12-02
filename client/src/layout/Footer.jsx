@@ -2,8 +2,6 @@ import { SITE } from "../config/site";
 import logo from "../assets/vedaPixelLogo.png";
 import "../CSS/Footer.css";
 import icon from "../assets/send.png";
-// import linkedin from "../assets/linkedin.png";
-// import Instagram from "../assets/instagram.png";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import sent from "../assets/sent.png";
@@ -84,11 +82,6 @@ const Footer = () => {
               <div className="mt-4 flex flex-col gap-3">
                 <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4">
                   <div className="flex items-center gap-2 cursor-pointer">
-                    {/* <img
-                    src={emaill}
-                    alt="email"
-                    className="h-[16px] md:h-[14px] sm:h-[20px]"
-                  /> */}
                     <Mail size={18} className="text-[#BBABEB]" />
                     <a
                       href={SITE.emailHref}
@@ -99,11 +92,6 @@ const Footer = () => {
                   </div>
                   <div className="hidden sm:block text-white">|</div>
                   <div className="flex items-center gap-2 cursor-pointer">
-                    {/* <img
-                    src={phone}
-                    alt="phone"
-                    className="h-[16px] md:h-[14px] sm:h-[20px]"
-                  /> */}
 
                   {/* for gat */}
                     <Phone size={18} className="text-[#BBABEB]" />
@@ -154,9 +142,6 @@ const Footer = () => {
                   FAQs
                 </p>
               </Link>
-              {/* <p className="footer-nav-links text-[#C8C1C1] text-[clamp(0.9rem,2vw,1.1rem)] md:text-[14px] 2xl:text-[clamp(0.9rem,2vw,1.1rem)] hover:text-[#b19cd9] transition">
-                Our Team
-              </p> */}
               <Link
                 to="/contactus"
                 state={{
@@ -178,11 +163,6 @@ const Footer = () => {
                 <div className=" flex flex-col gap-3">
                   <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4">
                     <div className="flex items-center gap-2 cursor-pointer">
-                      {/* <img
-                    src={emaill}
-                    alt="email"
-                    className="h-[16px] md:h-[14px] sm:h-[20px]"
-                  /> */}
                       <Mail size={18} className="text-[#BBABEB]" />
 
                       <a
@@ -194,11 +174,6 @@ const Footer = () => {
                     </div>
                     <div className="hidden sm:block text-white">|</div>
                     <div className="flex items-center gap-2 cursor-pointer">
-                      {/* <img
-                    src={phone}
-                    alt="phone"
-                    className="h-[16px] md:h-[14px] sm:h-[20px]"
-                  /> */}
                       <Phone size={18} className="text-[#BBABEB]" />
                       <a
                         href={SITE.phoneHref}
@@ -255,36 +230,15 @@ const Footer = () => {
                     target="_blank"
                     href={SITE.social.linkedin}
                   >
-                    {/* <motion.img
-                      src={linkedin}
-                      alt="LinkedIn"
-                      className="w-[25px] sm:w-[30px] md:w-[22px]  2xl:w-[2vw] cursor-pointer"
-                      whileHover={{ scale: 1.2, y: -3 }}
-                    /> */}
                     <Linkedin size={30} className="text-[#BBABEB]" />
                   </a>
                   <a
                     target="_blank"
                     href={SITE.social.instagram}
                   >
-                    {/* <motion.img
-                      src={Instagram}
-                      alt="Instagram"
-                      className="w-[25px] sm:w-[30px] md:w-[22px] ] 2xl:w-[2vw] cursor-pointer"
-                      whileHover={{ scale: 1.2, y: -3 }}
-                    /> */}
                     <Instagram size={30} className="text-[#BBABEB]" />
                   </a>
-                  {/* <a target="_blank" href="https://wa.me/919036354263">
-                    <motion.img
-                      src={whatsapp}
-                      alt="whatsapp"
-                      className="w-[25px] sm:w-[30px] md:w-[22px]  2xl:w-[2vw] cursor-pointer"
-                      whileHover={{ scale: 1.2, y: -3 }}
-                    />
-                  </a> */}
 
-                  {/* <i class="fa-brands fa-whatsapp fa-lg"></i> */}
                 </div>
               </div>
             </motion.div>

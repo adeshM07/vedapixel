@@ -30,7 +30,6 @@ const LandingPage = () => {
   return (
     <>
       <div>
-        {/* <Menu /> */}
 
         {/* ✅ Scroll reset only for internal pages */}
         <ScrollToTop />

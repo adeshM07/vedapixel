@@ -76,7 +76,6 @@ const Menu = () => {
 
   return (
     <>
-      {/* <SectionWrapper> */}
         <div
           className="px-4 md:px-15 lg:px-15 xl:px-30 2xl:px-40 menu-sticky  py-10  place-items-center sticky top-0 z-10 
         flex justify-between items-center 
@@ -245,28 +244,10 @@ const Menu = () => {
                   </p>
                 </Link>
 
-                {/* <div className="flex items-center gap-2 mt-3">
-                <img src={email} alt="email" className="h-[16px] sm:h-[20px]" />
-                <span className="text-[#E4E3E3] text-[clamp(0.8rem,2vw,1rem)]">
-                  info@vedapixel.com
-                </span>
-              </div>
-              <div className="flex items-center gap-2">
-                <img src={phone} alt="phone" className="h-[16px] sm:h-[20px]" />
-                <span className="text-[#E4E3E3] text-[clamp(0.8rem,2vw,1rem)]">
-                  +91 9036354261
-                </span>
-              </div>
-
-              <p className="text-[#F8F9FA]/80 text-[12px] mt-auto">
-                &copy; 2025 VedaPixel Tech Solution Pvt. Ltd. All Rights
-                Reserved.
-              </p> */}
               </motion.div>
             )}
           </AnimatePresence>
         </div>
-      {/* </SectionWrapper> */}
     </>
   );
 };
