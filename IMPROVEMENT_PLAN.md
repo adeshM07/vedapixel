@@ -685,6 +685,39 @@ Sentry (errors + release health), web-vitals reporting to analytics, uptime chec
 
 > Estimates are for **one senior developer full-time** (add reviewer time). Two developers compress Phases 2-4 by ~35%. Every phase ends with a **production deploy** and a short **client demo**.
 
+### 12.0 Runbook for EVERY change (this wins over any phase step below)
+
+**Where a phase step below conflicts with this runbook or §0.5, the runbook and §0.5 win.** In particular: no hero replacement, no history rewrite, no endpoint/credential value changes, no removal of the Vercel rewrite, no `client/` flattening unless the client approves them as separate projects.
+
+1. **Branch** off `main` (`refactor/<phase>-<topic>`); one topic per branch/PR.
+2. **Prove before deleting:** repo-wide search + import-resolution check + build. For `public/` files also search HTML/CSS/JS strings (including `framerFace.html`) for the file name.
+3. **Change** the smallest unit that can be verified on its own.
+4. **Verify (all must pass):** `npm run verify:frozen` · `npm run build` · `npm run lint` (count must not increase) · rendered-page comparison against the last baseline on all routes × 5 widths (console errors, text, height, external hosts identical; only intended differences allowed).
+5. **Commit** with a descriptive message (identity: the repo author; no tool attribution), one commit per topic.
+6. **Preview + sign-off:** push the branch, check the Vercel preview on a real phone; client approval for any visible change.
+7. **Merge → production → watch** (errors, form submissions, analytics) before starting the next step.
+8. **Rollback:** revert the single commit/PR, or use Vercel's instant rollback to the previous deployment.
+
+**Baseline tooling in use:** Playwright (installed outside the repo) captures 6 routes × 5 widths; the reports record console errors, text length, page height and external hosts; the previous report is the comparison target.
+
+**Status (branch `refactor/phase-0-1-stabilise`, local, not pushed):**
+
+| Done | Step | Verified by |
+|---|---|---|
+| ✅ | Fix `/faqs` crash (missing `Helmet` import) | `/faqs` blank → renders; all other routes identical |
+| ✅ | Collaborate form: Enter no longer reloads page | build/lint; same request path |
+| ✅ | `window.gtag?.()` guards (ad-blocker safe) | build/lint |
+| ✅ | Remove 14 unreferenced dead files (~12k lines) | 0 unresolved imports; routes identical |
+| ✅ | Remove 4 unused deps; resync lockfile (`npm ci` works, React 18.3.1) | clean `npm ci` + build |
+| ✅ | Centralise endpoints/GA id/contact links in `src/config/site.js`, values identical | hash guard `verify:frozen`; bundle contains same values; routes identical |
+| ✅ | Marquee list `key` warnings fixed | dev run 0 warnings; routes identical |
+| ⏭ Next | Media audit (read-only), then delete only provably unused files | reference search incl. `framerFace.html` |
+| ⏭ | Fixes needing a decision: footer `<footer>`/observer (B5), newsletter (B4), JSON-LD placeholders (B6) | client input |
+| ⏭ | Phase 1 remainder: tooling (Prettier/EditorConfig/ESLint rules), README, `.gitignore` for `.env*`, `<head>` SEO tags | per-change runbook |
+| ⏭ | Phase 2+: tokens, TypeScript, `ui/` library, router/feature migration, a11y, SEO, tests/CI | per-phase exit criteria |
+
+Known and intentionally untouched: home-page console errors originate in the third-party Framer export (`public/framerFace.html`) and are identical on the original `main`.
+
 ### Phase 0: Baseline & safety net (Week 0, ~3 days)
 **Goal:** know where we are and make regressions visible *before* touching anything.
 1. Tag `v0-baseline`; create branch protection + CI skeleton (install/build only).
