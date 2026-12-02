@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
+import { FORM_ENDPOINTS } from "../config/site";
 import "../CSS/Body.css";
 import "../CSS/Contact.css";
 import banner from "../assets/contact-banner.png";
@@ -388,7 +389,7 @@ const ContactPage = () => {
 
     try {
       await fetch(
-        "https://script.google.com/macros/s/AKfycbz3tUTCcuf5qTDG6aY3R064C_KhcSSJ-gRcwuU-DT94eG3o42uel64EZF7hsknE_-9j/exec",
+        FORM_ENDPOINTS.contact,
         {
           method: "POST",
           body: formData,
@@ -442,7 +443,7 @@ const ContactPage = () => {
       formData.append("resumeType", careerForm.resume.type);
 
       await fetch(
-        "https://script.google.com/macros/s/AKfycbz-W0RzmpUWhBEDkqz80AYM26nMnuAyoD2JSE0RYtvj3xkVFROcuHzSWAvcWwGRD5xV/exec",
+        FORM_ENDPOINTS.career,
         {
           method: "POST",
           body: formData,

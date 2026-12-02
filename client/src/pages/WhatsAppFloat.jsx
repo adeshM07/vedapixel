@@ -1,9 +1,10 @@
 import React, { useEffect } from "react";
+import { SITE } from "../config/site";
 
 const WhatsAppFloat = () => {
   return (
     <a
-      href="https://wa.me/919036354263" // replace with your number
+      href={SITE.whatsappUrl} // replace with your number
       target="_blank"
       rel="noopener noreferrer"
       className="fixed bottom-10 right-5 z-[9999]"

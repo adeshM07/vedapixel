@@ -1,4 +1,5 @@
 import React from "react";
+import { SITE } from "../config/site";
 import logo from "../assets/vedaPixelLogo.png";
 import "../CSS/Footer.css";
 import icon from "../assets/send.png";
@@ -95,10 +96,10 @@ const Footer = () => {
                   /> */}
                     <Mail size={18} className="text-[#BBABEB]" />
                     <a
-                      href="mailto:info@vedapixel.com"
+                      href={SITE.emailHref}
                       className="text-[#E4E3E3] text-[clamp(0.8rem,2vw,1rem)] md:text-[clamp(0.8rem,1.2vw,1rem)] 2xl:text-[clamp(0.8rem,2vw,1rem)]"
                     >
-                      info@vedapixel.com
+                      {SITE.email}
                     </a>
                   </div>
                   <div className="hidden sm:block text-white">|</div>
@@ -112,7 +113,7 @@ const Footer = () => {
                   {/* for gat */}
                     <Phone size={18} className="text-[#BBABEB]" />
                     <a
-                      href="tel:+919036354261"
+                      href={SITE.phoneHref}
                       onClick={() => {
                         window.gtag?.("event", "click_call", {
                           event_category: "Contact",
@@ -121,7 +122,7 @@ const Footer = () => {
                       }}
                       className="text-[#E4E3E3] text-[clamp(0.8rem,2vw,1rem)] no-underline md:text-[clamp(0.8rem,1.2vw,1rem)] 2xl:text-[clamp(0.8rem,2vw,1rem)]"
                     >
-                      +91 9036354261
+                      {SITE.phoneDisplay}
                     </a>
                   </div>
                 </div>
@@ -190,10 +191,10 @@ const Footer = () => {
                       <Mail size={18} className="text-[#BBABEB]" />
 
                       <a
-                        href="mailto:info@vedapixel.com"
+                        href={SITE.emailHref}
                         className="text-[#E4E3E3] text-[clamp(0.8rem,2vw,1rem)] md:text-[clamp(0.8rem,1.2vw,1rem)] 2xl:text-[clamp(0.8rem,2vw,1rem)]"
                       >
-                        info@vedapixel.com
+                        {SITE.email}
                       </a>
                     </div>
                     <div className="hidden sm:block text-white">|</div>
@@ -205,10 +206,10 @@ const Footer = () => {
                   /> */}
                       <Phone size={18} className="text-[#BBABEB]" />
                       <a
-                        href="tel:+919036354261"
+                        href={SITE.phoneHref}
                         className="text-[#E4E3E3] text-[clamp(0.8rem,2vw,1rem)] no-underline md:text-[clamp(0.8rem,1.2vw,1rem)] 2xl:text-[clamp(0.8rem,2vw,1rem)]"
                       >
-                        +91 9036354261
+                        {SITE.phoneDisplay}
                       </a>
                     </div>
                   </div>
@@ -257,7 +258,7 @@ const Footer = () => {
                 <div className="flex gap-4">
                   <a
                     target="_blank"
-                    href="https://www.linkedin.com/company/vedapixel-tech-solutions-private-limited/"
+                    href={SITE.social.linkedin}
                   >
                     {/* <motion.img
                       src={linkedin}
@@ -269,7 +270,7 @@ const Footer = () => {
                   </a>
                   <a
                     target="_blank"
-                    href="https://www.instagram.com/vedapixel/?igsh=MTBxbHdra2FzbWFzbg%3D%3D&utm_source=qr#"
+                    href={SITE.social.instagram}
                   >
                     {/* <motion.img
                       src={Instagram}

@@ -1,4 +1,5 @@
 import React from "react";
+import { FORM_ENDPOINTS } from "../config/site";
 // import "../CSS/Contact.css";
 import "../CSS/Body.css";
 import { motion } from "framer-motion";
@@ -35,7 +36,7 @@ const Contact = () => {
 
     try {
       await fetch(
-        "https://script.google.com/macros/s/AKfycbz3tUTCcuf5qTDG6aY3R064C_KhcSSJ-gRcwuU-DT94eG3o42uel64EZF7hsknE_-9j/exec",
+        FORM_ENDPOINTS.contact,
         {
           method: "POST",
           mode: "no-cors",
