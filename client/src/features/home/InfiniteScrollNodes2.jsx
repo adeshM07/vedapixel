@@ -1,27 +1,11 @@
 import { useState } from "react";
-import "../CSS/Body.css";
+import "../../CSS/Body.css";
 import { Link } from "react-router-dom";
-import { marqueeRowA as items } from "../content/marquee";
+import { marqueeRowB as items } from "../../content/marquee";
 
-const InfiniteScrollNodes = ({ direction = "left", baseSpeed = 35 }) => {
+const InfiniteScrollNodes2 = ({ direction = "left", baseSpeed = 35 }) => {
   const [speed, setSpeed] = useState(baseSpeed);
 
-  // const items = [
-  //   "Web Design",
-  //   "Web Development",
-  //   "Mobile Applications",
-  //   "Game Development",
-  //   "AR/VR",
-  //   "ERP Solutions",
-  //   "Chatbot Development",
-  //   "Artificial Intelligence",
-  //   "CRM Development",
-  //   "Cloud Computing",
-  //   "Maintenance & Support",
-  //   "Blockchain Development",
-  //   "IoT Development",
-
-  // ];
 
 
   // ✅ Duplicate twice (for perfect looping)
@@ -30,7 +14,7 @@ const InfiniteScrollNodes = ({ direction = "left", baseSpeed = 35 }) => {
   return (
     <div className="relative [@media(min-width:300px)_and_(max-width:430px)]:h-fit w-full h-[70px] overflow-hidden flex items-center justify-center">
       <div
-        className={`scroll-track   flex gap-[14px] whitespace-nowrap ${direction === "left" ? "scroll-left" : "scroll-right"
+        className={`scroll-track flex gap-[14px] whitespace-nowrap ${direction === "left" ? "scroll-left" : "scroll-right"
           }`}
         style={{
           animationDuration: `${baseSpeed}s`,
@@ -40,12 +24,10 @@ const InfiniteScrollNodes = ({ direction = "left", baseSpeed = 35 }) => {
         onMouseLeave={() => setSpeed(baseSpeed)}
 
       >
-        {loopItems.reverse().map((text, index) => (
-
+        {loopItems.map((text, index) => (
           <Link key={index} to={`/services/${text.link}`}>
             <div
               className="
-              
               infinite-scroll-node
               flex items-center justify-center
               text-white font-medium select-none
@@ -55,9 +37,8 @@ const InfiniteScrollNodes = ({ direction = "left", baseSpeed = 35 }) => {
               h-[6vh] sm:h-[6vh] md:h-[40px] lg:h-[68px]
               w-[40vw] sm:w-[60vw] md:w-[220px] lg:w-[287px]
               text-[14px] sm:text-[16px] md:text-[18px] lg:text-[24px]
-              hover:bg-gradient-to-r  hover:from-[#BBABEB] hover:to-[#6A6185]
-              transition-all duration-1000 ease-in-out
-              active:bg-gradient-to-r active:from-[#BBABEB] active:to-[#6A6185]
+              hover:bg-gradient-to-r hover:from-[#BBABEB] hover:to-[#6A6185]
+              transition-all duration-300 ease-in-out
             "
             >
               {text.title}
@@ -69,4 +50,4 @@ const InfiniteScrollNodes = ({ direction = "left", baseSpeed = 35 }) => {
   );
 };
 
-export default InfiniteScrollNodes;
+export default InfiniteScrollNodes2;

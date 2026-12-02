@@ -1,6 +1,6 @@
 // pages/Base.jsx
 import { useEffect, useState } from "react";
-import Face from "./Face";
+import Face from "../features/home/Face";
 import LandingPage from "./LandingPage";
 import { useScroll, motion, AnimatePresence } from "framer-motion";
 import { useLocation } from "react-router-dom";

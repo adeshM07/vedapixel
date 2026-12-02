@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import "../CSS/Face.css";
+import "../../CSS/Face.css";
 import { motion, useTransform } from "framer-motion";
 
 const Face = ({ scrollProgress }) => {

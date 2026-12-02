@@ -8,20 +8,20 @@ import "../CSS/Contact.css";
 import "react-phone-input-2/lib/style.css";
 import "../CSS/About.css";
 import "../CSS/ServiceInfoPage.css";
-import MainSection from "./MainSection";
+import MainSection from "../pages/MainSection";
 import ScrollToTop from "./ScrollToTop";
 import { lazy, Suspense } from "react";
 import { Routes, Route } from "react-router-dom";
 import AnalyticsTracker from "../components/common/AnalyticsTracker";
 
 // Home stays eager (first paint); every other route is split into its own chunk.
-const ContactPage = lazy(() => import("./ContactPage"));
-const AboutPage = lazy(() => import("./AboutPage"));
-const Services = lazy(() => import("./Services"));
-const ServiceInfoPage = lazy(() => import("./ServiceInfoPage"));
-const Blogs = lazy(() => import("./Blogs"));
-const Faq = lazy(() => import("./Faq"));
-const NotFound = lazy(() => import("./NotFound"));
+const ContactPage = lazy(() => import("../pages/ContactPage"));
+const AboutPage = lazy(() => import("../pages/AboutPage"));
+const Services = lazy(() => import("../pages/Services"));
+const ServiceInfoPage = lazy(() => import("../pages/ServiceInfoPage"));
+const Blogs = lazy(() => import("../pages/Blogs"));
+const Faq = lazy(() => import("../pages/Faq"));
+const NotFound = lazy(() => import("../pages/NotFound"));
 
 // Reserve space while a route chunk loads so the footer does not jump.
 const RouteFallback = () => <div className="min-h-[100vh]" aria-hidden="true" />;

@@ -1,8 +1,8 @@
-import Body from "./Body";
-import Contact from "./Contact";
+import Body from "../features/home/Body";
+import Contact from "../features/home/Contact";
 import { motion } from "framer-motion";
-import Industries from "./Industries";
-import ScrollNodes from "./ScrollNodes";
+import Industries from "../features/home/Industries";
+import ScrollNodes from "../features/home/ScrollNodes";
 
 const MainSection = () => {
   return (

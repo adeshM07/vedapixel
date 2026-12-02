@@ -1,23 +1,23 @@
 // pages/Body.jsx
 import { useEffect, useState, useRef } from "react";
-import "../CSS/Body.css";
+import "../../CSS/Body.css";
 import { motion, AnimatePresence } from "framer-motion";
 import InfiniteScrollNodes from "./InfiniteScrollNodes";
 import InfiniteScrollNodes2 from "./InfiniteScrollNodes2";
 import { Helmet } from "react-helmet-async";
 import InfiniteScrollNodes3 from "./InfiniteScrollNodes3";
-import profileImg from "../assets/profileImg.png";
-import adesh from "../assets/adesh.png";
-import susmita from "../assets/adesh.png";
-import shruti from "../assets/adesh.png";
+import profileImg from "../../assets/profileImg.png";
+import adesh from "../../assets/adesh.png";
+import susmita from "../../assets/adesh.png";
+import shruti from "../../assets/adesh.png";
 import { Link } from "react-router-dom";
-import SectionWrapper from "../components/common/SectionWrapper";
-import { steps } from "../content/process";
-import { heroWords } from "../content/home";
-import { useSmoothVisibility } from "../hooks/useSmoothVisibility";
-import { useRotatingWord } from "../hooks/useRotatingWord";
-import { useActiveProcessStep } from "../hooks/useActiveProcessStep";
-import { useProcessStepHighlight } from "../hooks/useProcessStepHighlight";
+import SectionWrapper from "../../components/common/SectionWrapper";
+import { steps } from "../../content/process";
+import { heroWords } from "../../content/home";
+import { useSmoothVisibility } from "../../hooks/useSmoothVisibility";
+import { useRotatingWord } from "../../hooks/useRotatingWord";
+import { useActiveProcessStep } from "../../hooks/useActiveProcessStep";
+import { useProcessStepHighlight } from "../../hooks/useProcessStepHighlight";
 
 const Body = () => {
   const [showBody, setShowBody] = useState(false);

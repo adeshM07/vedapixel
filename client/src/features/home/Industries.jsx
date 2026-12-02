@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
-import "../CSS/Industries.css";
-import { industries } from "../content/industries";
+import "../../CSS/Industries.css";
+import { industries } from "../../content/industries";
 
 const Industries = () => {
 

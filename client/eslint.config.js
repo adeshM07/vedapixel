@@ -51,9 +51,9 @@ export default defineConfig([
     },
   },
   {
-    // The team section in Body.jsx is intentionally left untouched for now
+    // The team section in features/home/Body.jsx is intentionally left untouched for now
     // (unused avatar imports / disabled-state setter). Exempt exactly those names.
-    files: ['src/pages/Body.jsx'],
+    files: ['src/features/home/Body.jsx'],
     rules: {
       'no-unused-vars': [
         'error',

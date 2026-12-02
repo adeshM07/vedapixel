@@ -1,4 +1,4 @@
-import Base from "./pages/Base";
+import Base from "./layout/Base";
 import { Toaster } from "react-hot-toast";
 
 const App = () => {

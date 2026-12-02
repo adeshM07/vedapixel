@@ -36,8 +36,16 @@ npm run verify:frozen   # fails if a credential/endpoint/contact value changed
 ```
 src/
   main.jsx, App.jsx        entry, providers, toaster
-  pages/                   routed pages AND shared pieces (Menu, Footer, Face, ...)
+  pages/                   one file per route (+ NotFound)
+  layout/                  app shell: Base, LandingPage (routes), Menu, Footer, WhatsAppFloat, ScrollToTop
+  features/home/           home-page sections: Body, Face (hero), Contact, Industries, marquees
+  components/ui/           typed design-system primitives (Button, Card, Container, Heading)
   components/common/       small shared components
+  content/                 page copy and data (services, FAQs, process, marquees, ...)
+  hooks/                   reusable React hooks
+  services/                network calls (form submissions)
+  lib/                     pure helpers (cn, validation, contrast)
+  styles/tokens.css        design tokens (colours, radius, z-index, motion)
   config/site.js           endpoints, GA id, contact/social links (single source)
   CSS/                     per-component stylesheets (legacy)
   assets/                  imported images/fonts
