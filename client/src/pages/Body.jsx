@@ -7,9 +7,9 @@ import InfiniteScrollNodes2 from "./InfiniteScrollNodes2";
 import { Helmet } from "react-helmet-async";
 import InfiniteScrollNodes3 from "./InfiniteScrollNodes3";
 import profileImg from "../assets/profileImg.png";
-import adesh from "../assets/adesh.webp";
-import susmita from "../assets/adesh.webp";
-import shruti from "../assets/adesh.webp";
+import adesh from "../assets/adesh.png";
+import susmita from "../assets/adesh.png";
+import shruti from "../assets/adesh.png";
 import { Link } from "react-router-dom";
 import SectionWrapper from "../components/common/SectionWrapper";
 
