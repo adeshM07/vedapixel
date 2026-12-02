@@ -2,7 +2,7 @@ import React from "react";
 import "../CSS/About.css";
 import { motion } from "framer-motion";
 import { useEffect } from "react";
-import aboutImg from "../assets/aboutEntireSectionImg.png";
+import aboutImg from "../assets/aboutEntireSectionImg.webp";
 import SectionWrapper from "../components/common/SectionWrapper";
 import { Helmet } from "react-helmet-async";
 

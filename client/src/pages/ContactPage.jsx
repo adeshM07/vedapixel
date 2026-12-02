@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { FORM_ENDPOINTS } from "../config/site";
 import "../CSS/Body.css";
 import "../CSS/Contact.css";
-import banner from "../assets/contact-banner.png";
+import banner from "../assets/contact-banner.webp";
 import upIcon from "../assets/up-loading.png";
 import { useLocation } from "react-router-dom";
 import PhoneInput from "react-phone-input-2";

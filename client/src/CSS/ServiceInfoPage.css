@@ -28,6 +28,6 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: url("../assets/whyVedapixelBG.png") center/cover no-repeat;
+  background: url("../assets/whyVedapixelBG.webp") center/cover no-repeat;
   z-index: 0;
 }

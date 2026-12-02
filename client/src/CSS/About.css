@@ -9,7 +9,7 @@
   position: absolute;
   width: 52vw;
   height: 120vh;
-  background: url("../assets/aboutbg.png") no-repeat center center;
+  background: url("../assets/aboutbg.webp") no-repeat center center;
   background-size: cover;
   /* opacity: 0.35; */
   /* filter: brightness() ; */
@@ -54,7 +54,7 @@
     position: absolute;
     width: 100vw;
     height: 45vh;
-    background: url("../assets/aboutbg.png") no-repeat;
+    background: url("../assets/aboutbg.webp") no-repeat;
     background-size: cover;
     /* opacity: 0.35; */
     /* filter: brightness(0.8) contrast(1.1); */
@@ -83,7 +83,7 @@
     position: absolute;
     width: 90vw;
     height: 65vh;
-    background: url("../assets/aboutbg.png") no-repeat;
+    background: url("../assets/aboutbg.webp") no-repeat;
     background-size: cover;
     /* opacity: 0.35; */
     /* filter: brightness(0.8) contrast(1.1); */
@@ -112,7 +112,7 @@
     position: absolute;
     width: 91vw;
     height: 46vh;
-    background: url("../assets/aboutbg.png") no-repeat;
+    background: url("../assets/aboutbg.webp") no-repeat;
     background-size: cover;
     /* opacity: 0.35; */
     /* filter: brightness(0.8) contrast(1.1); */
@@ -141,7 +141,7 @@
     width: 81vw;
     height: 122vh;
     /* scale: 0.9; */
-    background: url("../assets/aboutbg.png") no-repeat center center;
+    background: url("../assets/aboutbg.webp") no-repeat center center;
     background-size: contain;
     /* opacity: 0.35; */
     /* filter: brightness(0.8) contrast(1.1); */
@@ -164,7 +164,7 @@
     position: absolute;
     width: 63vw;
     height: 110vh;
-    background: url("../assets/aboutbg.png") no-repeat center center;
+    background: url("../assets/aboutbg.webp") no-repeat center center;
     background-size: cover;
     /* opacity: 0.35; */
     /* filter: brightness(0.8) contrast(1.1); */
