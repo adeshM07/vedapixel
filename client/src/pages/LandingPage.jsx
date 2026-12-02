@@ -9,6 +9,7 @@ import Services from "./Services";
 import ServiceInfoPage from "./ServiceInfoPage";
 import Blogs from "./Blogs";
 import Faq from "./Faq";
+import NotFound from "./NotFound";
 import { Routes, Route } from "react-router-dom";
 import AnalyticsTracker from "../components/common/AnalyticsTracker";
 
@@ -31,6 +32,7 @@ const LandingPage = () => {
             <Route path="/serviceInfo" element={<ServiceInfoPage />} />
             <Route path="/faqs" element={<Faq />} />
             <Route path="/blogs" element={<Blogs />} />
+            <Route path="*" element={<NotFound />} />
           </Routes>
         </div>
 

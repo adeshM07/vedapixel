@@ -720,7 +720,9 @@ Sentry (errors + release health), web-vitals reporting to analytics, uptime chec
 | ✅ | Font path fix in `index.css`; `class`→`className` in Menu | built CSS has 0 unresolved font urls; routes identical |
 | ✅ | Remove `@types/react*`; CI workflow (`npm ci`, lint, verify:frozen, build) | clean `npm ci` + checks |
 | ⏸ Deferred (needs decision / out of safe path) | Footer `<footer>` + observer (B5), newsletter box (B4), team section (B7/B8, left untouched on request), form success messaging (B2), hero media/iframe, Tailwind to devDependencies, `engines` | see §0.5 |
-| ⏭ **Phase 1 is complete.** Next: Phase 2 (tokens, TypeScript, `ui/` primitives, router skeleton) | per-phase exit criteria |
+| ✅ **Phase 1 complete.** | per-phase exit criteria |
+| ✅ Phase 2: TypeScript + Vitest + `@/` alias + `cn()`; design tokens (WCAG-tested); `ui/` Button/Container/Heading/Card; 404 catch-all route | lint 0, typecheck, 16 tests, 30 captures identical |
+| ⏭ Phase 3 (needs sign-off per step): layout route + lazy routes, `/services/:slug`, split god components, data layer | per-phase exit criteria |
 | ⏭ | Phase 2+: tokens, TypeScript, `ui/` library, router/feature migration, a11y, SEO, tests/CI | per-phase exit criteria |
 
 Known and intentionally untouched: home-page console errors originate in the third-party Framer export (`public/framerFace.html`) and are identical on the original `main`.
