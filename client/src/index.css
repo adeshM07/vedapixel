@@ -1,4 +1,7 @@
 @import "tailwindcss";
+/* Test files contain sample class strings; never generate CSS from them. */
+@source not "./**/*.test.{ts,tsx}";
+@source not "./test";
 
 /* Remove mobile focus glow / border */
 input,

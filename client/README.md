@@ -14,6 +14,8 @@ npm run dev       # dev server (exposed on your network, see package.json)
 npm run build     # production build into dist/
 npm run preview   # serve the production build locally
 npm run lint      # ESLint
+npm run typecheck # TypeScript (new code is .ts/.tsx; existing .jsx is not type-checked yet)
+npm test           # Vitest unit/component tests
 npm run verify:frozen   # fails if a credential/endpoint/contact value changed
 ```
 

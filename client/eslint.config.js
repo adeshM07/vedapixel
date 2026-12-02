@@ -3,6 +3,7 @@ import globals from 'globals'
 import react from 'eslint-plugin-react'
 import reactHooks from 'eslint-plugin-react-hooks'
 import reactRefresh from 'eslint-plugin-react-refresh'
+import tseslint from 'typescript-eslint'
 import { defineConfig, globalIgnores } from 'eslint/config'
 
 export default defineConfig([
@@ -33,6 +34,20 @@ export default defineConfig([
       'react/jsx-no-duplicate-props': 'error',
       // No more blanket exemption for capitalised names: unused imports are real.
       'no-unused-vars': ['error', { argsIgnorePattern: '^_' }],
+    },
+  },
+  {
+    // TypeScript sources (new code): type-aware parsing + recommended TS rules.
+    files: ['**/*.{ts,tsx}'],
+    plugins: { react },
+    extends: [tseslint.configs.recommended, reactHooks.configs['recommended-latest']],
+    languageOptions: { globals: globals.browser },
+    rules: {
+      'react/jsx-uses-vars': 'error',
+      'react/jsx-no-undef': 'off', // handled by the TypeScript compiler
+      'react/jsx-key': 'error',
+      'react/jsx-no-duplicate-props': 'error',
+      '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_' }],
     },
   },
   {
