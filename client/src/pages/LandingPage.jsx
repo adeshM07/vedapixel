@@ -1,17 +1,30 @@
 // pages/LandingPage.jsx
 
 import Footer from "./Footer";
-import ContactPage from "./ContactPage";
+// Global stylesheets are loaded eagerly (same order as before code-splitting): these
+// files share class names with the home page, so deferring them changes its layout.
+import "../CSS/Body.css";
+import "../CSS/Contact.css";
+import "react-phone-input-2/lib/style.css";
+import "../CSS/About.css";
+import "../CSS/ServiceInfoPage.css";
 import MainSection from "./MainSection";
-import AboutPage from "./AboutPage";
 import ScrollToTop from "./ScrollToTop";
-import Services from "./Services";
-import ServiceInfoPage from "./ServiceInfoPage";
-import Blogs from "./Blogs";
-import Faq from "./Faq";
-import NotFound from "./NotFound";
+import { lazy, Suspense } from "react";
 import { Routes, Route } from "react-router-dom";
 import AnalyticsTracker from "../components/common/AnalyticsTracker";
+
+// Home stays eager (first paint); every other route is split into its own chunk.
+const ContactPage = lazy(() => import("./ContactPage"));
+const AboutPage = lazy(() => import("./AboutPage"));
+const Services = lazy(() => import("./Services"));
+const ServiceInfoPage = lazy(() => import("./ServiceInfoPage"));
+const Blogs = lazy(() => import("./Blogs"));
+const Faq = lazy(() => import("./Faq"));
+const NotFound = lazy(() => import("./NotFound"));
+
+// Reserve space while a route chunk loads so the footer does not jump.
+const RouteFallback = () => <div className="min-h-[100vh]" aria-hidden="true" />;
 
 const LandingPage = () => {
   return (
@@ -24,6 +37,7 @@ const LandingPage = () => {
 
         <div className="w-full pt-[32px] h-fit">
           <AnalyticsTracker />
+          <Suspense fallback={<RouteFallback />}>
           <Routes>
             <Route path="/" element={<MainSection />} />
             <Route path="/contactus" element={<ContactPage />} />
@@ -34,6 +48,7 @@ const LandingPage = () => {
             <Route path="/blogs" element={<Blogs />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
+          </Suspense>
         </div>
 
         <Footer />
