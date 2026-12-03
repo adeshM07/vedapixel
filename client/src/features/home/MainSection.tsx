@@ -5,12 +5,24 @@ import Industries from "./Industries";
 import MarqueeRow from "./MarqueeRow";
 import { marqueeRowD } from "../../content/marquee";
 import { Container } from "../../components/ui/Container";
+import { useViewport } from "../../hooks/useViewport";
+import MobileIndustries from "./mobile/MobileIndustries";
+import MobileEngagement from "./mobile/MobileEngagement";
 
 const MainSection = () => {
+  const isMobile = useViewport((w) => w < 768);
+
   return (
     <>
-      <div className="flex flex-col gap-4 w-full">
+      <div className={`flex flex-col gap-4 w-full ${isMobile ? "max-md:gap-0 font-poppins" : ""}`}>
         <Body></Body>
+        {isMobile ? (
+          <>
+            <MobileIndustries />
+            <MobileEngagement />
+          </>
+        ) : (
+          <>
         <Industries></Industries>
         <Container className="w-full  mt-[70px]    md:mt-[70px] lg:mt-[100px] 2xl:mt-[140px] [@media(min-width:2000px)]:mt-[150px]">
           <motion.div
@@ -32,6 +44,8 @@ const MainSection = () => {
             <MarqueeRow items={marqueeRowD} variant="plain" duration={75} />
           </motion.div>
         </Container>
+          </>
+        )}
         <Contact></Contact>
       </div>
     </>

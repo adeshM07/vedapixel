@@ -20,58 +20,12 @@ const boxStyle = (active: boolean, index: number) => ({
 
 type Props = {
   sectionRef: RefObject<HTMLElement>;
-  isMobile: boolean;
 };
 
-const ProcessSection = ({ sectionRef, isMobile }: Props) => {
-  const activeStep = useNearestStep(sectionRef, ".process-step", isMobile);
+const ProcessSection = ({ sectionRef }: Props) => {
+  const activeStep = useNearestStep(sectionRef, ".process-step", null);
 
-  return isMobile ? (
-        <section
-          id="process"
-          ref={sectionRef}
-          className="w-full flex justify-center py-10 px-4 flex-col "
-        >
-          <div className="w-full flex flex-col gap-10 mx-auto overflow-x-hidden">
-            <motion.p
-              animate={{
-                opacity: 1,
-                y: 0,
-                scale: 1,
-              }}
-              className="relative my-[60px] text-center text-[clamp(1.3rem,4vw,2rem)] font-semibold
-  bg-gradient-to-r from-[#C7B9F6] via-[#A699D9] to-[#6A6185]
-  bg-clip-text text-transparent inline-block"
-            >
-              Our Process
-              <motion.span
-                className="absolute  left-1/2 -translate-x-1/2 bottom-[-5px] h-[2px] w-[35%]
-   bg-gradient-to-r from-[#C7B9F6] via-[#A699D9] to-[#6A6185] rounded-full"
-                initial={{ scaleX: 0, opacity: 0 }}
-                whileInView={{ scaleX: 1, opacity: 1 }}
-                transition={{ duration: 0.6, ease: "easeOut", delay: 0.1 }}
-                viewport={{ once: false, amount: 0.4 }}
-              />
-            </motion.p>
-            {steps.map((step, index) => (
-              <motion.div
-                key={step.id}
-                className={`process-step flex flex-col gap-2 border border-[#2b2b2b] p-4 rounded-xl bg-[#101820]/40 backdrop-blur-md transition-all duration-500 `}
-              >
-                <p
-                  className="process-title text-[1.4rem] font-semibold"
-                  style={titleStyle(index === activeStep)}
-                >
-                  {step.id}. {step.title}
-                </p>
-                <p className="text-[#F8F9FA] text-[0.95rem] leading-relaxed">
-                  {step.desc}
-                </p>
-              </motion.div>
-            ))}
-          </div>
-        </section>
-      ) : (
+  return (
         <section
           id="process"
           ref={sectionRef}
@@ -144,7 +98,7 @@ const ProcessSection = ({ sectionRef, isMobile }: Props) => {
             ))}
           </div>
         </section>
-      );
+  );
 };
 
 export default ProcessSection;

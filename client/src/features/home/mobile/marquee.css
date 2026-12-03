@@ -1,0 +1,30 @@
+/* Self-moving rows on the mobile home page. */
+.m-marquee-track {
+  animation: m-marquee linear infinite;
+}
+
+/* Pause while a finger (or pointer) is on the row, or a chip has keyboard focus. */
+.m-marquee:hover .m-marquee-track,
+.m-marquee:active .m-marquee-track,
+.m-marquee:focus-within .m-marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes m-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Reduced motion: no movement, the row can be swiped instead. */
+@media (prefers-reduced-motion: reduce) {
+  .m-marquee {
+    overflow-x: auto;
+  }
+  .m-marquee-track {
+    animation: none;
+  }
+}

@@ -37,7 +37,8 @@ const LandingPage = () => {
         {/* ✅ Scroll reset only for internal pages */}
         <ScrollToTop />
 
-        <div className="w-full pt-[32px] h-fit">
+        {/* The mobile home hero starts right at the top, under the header. */}
+        <div className={`w-full pt-[32px] h-fit ${pathname === "/" ? "max-md:pt-0" : ""}`}>
           <AnalyticsTracker />
           <ErrorBoundary resetKey={pathname}>
           <Suspense fallback={<RouteFallback />}>
@@ -56,7 +57,8 @@ const LandingPage = () => {
           </ErrorBoundary>
         </div>
 
-        <Footer />
+        {/* The mobile home design runs straight into the footer. */}
+        <Footer className={pathname === "/" ? "max-md:mt-0!" : ""} />
       </div>
     </>
   );

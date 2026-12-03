@@ -7,6 +7,8 @@ import { useFormSubmit } from "../../hooks/useFormSubmit";
 import { useViewport } from "../../hooks/useViewport";
 import { PAGE_GUTTER } from "../../components/ui/Container";
 import { SubmitButton } from "../../components/ui/SubmitButton";
+import MobileContactForm from "./mobile/MobileContactForm";
+
 
 const EMPTY = {
   name: "",
@@ -34,6 +36,19 @@ const Contact = () => {
   const windowWidth = useViewport((w) => w);
 
   const isFilled = isContactFormFilled(formData);
+
+  // Same form state and submit flow, phone layout.
+  if (windowWidth < 768) {
+    return (
+      <MobileContactForm
+        values={formData}
+        onChange={handleChange}
+        onPhoneChange={(value) => setField("contact", value)}
+        onSubmit={handleSubmit}
+      />
+    );
+  }
+
 
 
   return (

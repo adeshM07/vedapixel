@@ -392,3 +392,32 @@ export const marqueeRowD = [
   "Quick Onboarding",
   "Code Ownership",
 ];
+
+// Phone home page: four self-moving rows that together hold every service.
+const service = (title: string, link: string) => ({ title, link });
+export const mobileServiceRows = [
+  [
+    service("Web Design", "web"),
+    service("Web Development", "web"),
+    service("Mobile Applications", "mobile"),
+    service("Game Development", "game"),
+  ],
+  [
+    service("AR/VR", "arvr"),
+    service("ERP Solutions", "erp"),
+    service("Chatbot Development", "chatbot"),
+    service("Artificial Intelligence", "ai"),
+  ],
+  [
+    service("Cloud Computing", "cloud"),
+    service("CRM Development", "crm"),
+    service("Machine Learning", "ai"),
+    service("DevOps Services", "cloud"),
+  ],
+  [
+    service("Maintenance & Support", "maintenance"),
+    service("Blockchain Development", "blockchain"),
+    service("IoT Development", "iot"),
+    service("Web Development", "web"),
+  ],
+];

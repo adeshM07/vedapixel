@@ -3,16 +3,12 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Link } from "react-router-dom";
 import { heroWords } from "../../../content/home";
 import { useRotatingWord } from "../../../hooks/useRotatingWord";
-import { useSmoothVisibility } from "../../../hooks/useSmoothVisibility";
-import SectionTitle from "./SectionTitle";
 
 type Props = {
   sectionRef: RefObject<HTMLElement>;
-  isMobile: boolean;
 };
 
-const AimSection = ({ sectionRef, isMobile }: Props) => {
-  const [titleRef, titleVisible] = useSmoothVisibility(120, 600);
+const AimSection = ({ sectionRef }: Props) => {
   const currentWord = useRotatingWord(heroWords, 1400);
 
   return (
@@ -21,11 +17,6 @@ const AimSection = ({ sectionRef, isMobile }: Props) => {
       ref={sectionRef}
       className="flex flex-col  gap-[16px] mt-[7vw]"
     >
-      {isMobile && (
-        <SectionTitle ref={titleRef} visible={titleVisible}>
-          Our Aim
-        </SectionTitle>
-      )}
       <p className="text-white font-garotaSans font-normal   [@media(min-width:300px)_and_(max-width:410px)]:text-[19px]  text-[24px]   md:text-[28px] lg:text-[2.2rem] xl:text-[2.7rem] 2xl:text-[3rem] leading-tight">
         Building Scalable Digital Products That
         <br className="hidden sm:block" /> Solve real Business Problems

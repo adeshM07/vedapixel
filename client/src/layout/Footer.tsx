@@ -15,7 +15,7 @@ import {
 } from "lucide-react";
 import { PAGE_GUTTER } from "../components/ui/Container";
 
-const Footer = () => {
+const Footer = ({ className = "" }: { className?: string }) => {
   const [email, setEmail] = useState("");
   const [isMobile] = useState(() =>
     typeof window !== "undefined" ? window.innerWidth < 768 : false,
@@ -46,7 +46,7 @@ const Footer = () => {
   return (
     <>
       <motion.footer
-        className={`w-full ${PAGE_GUTTER} py-10 mt-20 sm:mt-32 bg-transparent`}
+        className={`w-full ${PAGE_GUTTER} py-10 mt-20 sm:mt-32 bg-transparent ${className}`}
         variants={container}
         initial="hidden"
         whileInView="show"

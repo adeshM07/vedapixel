@@ -19,12 +19,12 @@ beforeAll(() => {
 
 const show = (ui: ReactElement) => render(<MemoryRouter>{ui}</MemoryRouter>);
 
-it.each([true, false])("every home section renders its content (mobile: %s)", (isMobile) => {
+it("every desktop home section renders its content", () => {
   const { container } = show(
     <>
-      <AimSection sectionRef={createRef<HTMLElement>()} isMobile={isMobile} />
-      <ServicesSection sectionRef={createRef<HTMLElement>()} isMobile={isMobile} />
-      <ProcessSection sectionRef={createRef<HTMLElement>()} isMobile={isMobile} />
+      <AimSection sectionRef={createRef<HTMLElement>()} />
+      <ServicesSection sectionRef={createRef<HTMLElement>()} />
+      <ProcessSection sectionRef={createRef<HTMLElement>()} />
     </>
   );
   expect(container.querySelector("#about")).toBeTruthy();
@@ -41,7 +41,7 @@ it("side navigation reports the chosen section", () => {
 
 it("highlights exactly one process step", () => {
   const ref = createRef<HTMLElement>();
-  const { container } = show(<ProcessSection sectionRef={ref} isMobile={false} />);
+  const { container } = show(<ProcessSection sectionRef={ref} />);
   const titles = [...container.querySelectorAll<HTMLElement>("h3.process-title")];
   const highlighted = titles.filter((t) => t.style.color === "rgb(187, 171, 235)");
   expect(highlighted).toHaveLength(1);

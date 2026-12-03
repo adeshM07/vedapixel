@@ -9,7 +9,6 @@ import susmita from "../../assets/adesh.png";
 import shruti from "../../assets/adesh.png";
 import { Link } from "react-router-dom";
 import SectionWrapper from "../../components/common/SectionWrapper";
-import { useSmoothVisibility } from "../../hooks/useSmoothVisibility";
 import { useViewport } from "../../hooks/useViewport";
 import { useActiveSection } from "../../hooks/useActiveSection";
 import { useSideNavVisibility } from "../../hooks/useSideNavVisibility";
@@ -18,6 +17,10 @@ import AimSection from "./sections/AimSection";
 import ServicesSection from "./sections/ServicesSection";
 import ProcessSection from "./sections/ProcessSection";
 import { Container } from "../../components/ui/Container";
+import MobileHero from "./mobile/MobileHero";
+import MobileServices from "./mobile/MobileServices";
+import MobileProcess from "./mobile/MobileProcess";
+import MobileHello from "./mobile/MobileHello";
 
 const Body = () => {
   const [showTeamPopup, setShowTeamPopup] = useState(false);
@@ -35,7 +38,6 @@ const Body = () => {
     []
   );
 
-  const [teamTitleRef, teamVisible] = useSmoothVisibility(120, 600);
   const activeSection = useActiveSection(sections, "about");
   const showSideNav = useSideNavVisibility(bodyRef);
   const scrollToSection = (id: string) =>
@@ -141,50 +143,33 @@ const Body = () => {
       </AnimatePresence>
 
       {/* ✅ Main Body */}
+      {isMobile ? (
+        <div ref={bodyRef} className="body-content w-full font-poppins">
+          <MobileHero sectionRef={aboutRef} />
+          <MobileServices sectionRef={servicesRef} />
+          <MobileProcess sectionRef={processRef} />
+          <MobileHello sectionRef={teamRef} />
+        </div>
+      ) : (
       <Container ref={bodyRef} className="body-content relative min-h-screen flex flex-col  transition-all duration-700 ease-out w-full pt-[6vw]">
         {/* Sidebar Nav */}
         <AnimatePresence>
-          {!isMobile && showSideNav && (
+          {showSideNav && (
             <SideNav activeSection={activeSection} onSelect={scrollToSection} top={navTop} />
           )}
         </AnimatePresence>
 
         {/* ✅ Content */}
         <div className="flex   flex-col gap-[3rem] w-full place-items-end">
-          <AimSection sectionRef={aboutRef} isMobile={isMobile} />
-          <ServicesSection sectionRef={servicesRef} isMobile={isMobile} />
-          <ProcessSection sectionRef={processRef} isMobile={isMobile} />
+          <AimSection sectionRef={aboutRef} />
+          <ServicesSection sectionRef={servicesRef} />
+          <ProcessSection sectionRef={processRef} />
           {/* --- Our Team --- */}
           <section
             id="team"
             ref={teamRef}
             className="flex  flex-col gap-[12px] mt-[2vw] [@media(min-width:300px)_and_(max-width:470px)]:w-full"
           >
-            {isMobile && (
-              <motion.p
-                ref={teamTitleRef}
-                animate={{
-                  opacity: teamVisible ? 1 : 0,
-                  y: teamVisible ? 0 : 25,
-                  scale: teamVisible ? 1 : 0.97,
-                }}
-                transition={{ duration: 0.5, ease: "easeOut" }}
-                className="relative my-[30px] text-center text-[clamp(1.3rem,4vw,2rem)] font-semibold
-                  bg-gradient-to-r from-[#C7B9F6] via-[#A699D9] to-[#6A6185]
-                  bg-clip-text text-transparent inline-block"
-              >
-                Ready to Begin
-                <motion.span
-                  className="absolute left-1/2 -translate-x-1/2 bottom-[-5px] h-[2px] w-[35%]
-                 bg-gradient-to-r from-[#C7B9F6] via-[#A699D9] to-[#6A6185] rounded-full"
-                  initial={{ scaleX: 0, opacity: 0 }}
-                  whileInView={{ scaleX: 1, opacity: 1 }}
-                  transition={{ duration: 0.6, ease: "easeOut", delay: 0.1 }}
-                  viewport={{ once: false, amount: 0.4 }}
-                />
-              </motion.p>
-            )}
-
             {/* <div className="relative mb-[30px] w-full  md:w-[50vw]  mx-auto">
               <p className="begin-title text-[9vw] md:text-[clamp(1.8rem,4vw,4rem)] font-extrabold bg-gradient-to-b from-[#C7B9F6] to-[#6A6185] bg-clip-text text-transparent leading-[1] absolute top-0 left-0 z-20">
                 Hello!
@@ -282,6 +267,7 @@ const Body = () => {
           </section>
         </div>
       </Container>
+      )}
     </>
   );
 };
