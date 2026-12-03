@@ -6,6 +6,22 @@ Baseline measured on branch `dev` (client/): 44 JS/JSX files, 12 TS/TSX files, 6
 
 ---
 
+## Progress
+
+| Item | Status |
+|---|---|
+| 2.1 Mobile hero clip | Partly done: 19.4 MB to 5.6 MB (1.5 MB target not met) |
+| 2.2 Forms (tier A) | Toasts and double-submit guard done; honeypot, rate limit and inline messages open |
+| 2.3 Semantics | One h1 per page, main and desktop nav done; footer, skip link, focus styles open |
+| 2.5 Hero hardening | Single signal, paused glows, tests done |
+| 2.6 Responsive | Shared `useViewport` hook done (Footer still reads width once); breakpoint scale and visual regression open |
+| 2.8 Large files | Contact forms extracted (ContactPage 875 to about 415 lines); Body open |
+| 2.10 Dependencies | Unused `react-intersection-observer` removed; knip and audit gates open |
+| 2.14 Observability | ErrorBoundary done; web vitals open |
+| 2.4, 2.7, 2.9, 2.11-2.13 | Not started |
+
+---
+
 ## 0. Ground rules (apply to every item below)
 
 | Rule | Meaning |
