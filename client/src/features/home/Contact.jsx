@@ -3,8 +3,9 @@ import { isContactFormFilled, missingContactFields } from "../../lib/formValidat
 import "../../CSS/Body.css";
 import PhoneInput from "react-phone-input-2";
 import "react-phone-input-2/lib/style.css";
-import { useState, useEffect, useRef } from "react";
+import { useState, useRef } from "react";
 import toast from "react-hot-toast";
+import { useViewport } from "../../hooks/useViewport";
 
 const Contact = () => {
   const [formData, setFormData] = useState({
@@ -51,13 +52,7 @@ const Contact = () => {
     }
   };
 
-  const [windowWidth, setWindowWidth] = useState(window.innerWidth);
-
-  useEffect(() => {
-    const handleResize = () => setWindowWidth(window.innerWidth);
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
-  }, []);
+  const windowWidth = useViewport((w) => w);
 
   const isFilled = isContactFormFilled(formData);
 

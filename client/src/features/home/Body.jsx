@@ -18,15 +18,14 @@ import { useSmoothVisibility } from "../../hooks/useSmoothVisibility";
 import { useRotatingWord } from "../../hooks/useRotatingWord";
 import { useActiveProcessStep } from "../../hooks/useActiveProcessStep";
 import { useProcessStepHighlight } from "../../hooks/useProcessStepHighlight";
+import { useViewport } from "../../hooks/useViewport";
 
 const Body = () => {
   const [showBody, setShowBody] = useState(false);
   const [activeSection, setActiveSection] = useState("about");
   const [, setNavOpacity] = useState(1);
   const [showTeamPopup, setShowTeamPopup] = useState(false);
-  const [isMobile, setIsMobile] = useState(() =>
-    typeof window !== "undefined" ? window.innerWidth < 768 : false,
-  );
+  const isMobile = useViewport((w) => w < 768);
   const [isDisabled, setIsDisabled] = useState(false);
 
   const aboutRef = useRef(null);
@@ -126,29 +125,8 @@ const Body = () => {
     return () => observer.disconnect();
   }, []);
 
-  // ✅ Handle resize
-  useEffect(() => {
-    const handleResize = () => setIsMobile(window.innerWidth < 768);
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
-  }, []);
-
   // ✅ Sidebar positioning
-  const [navPosition, setNavPosition] = useState({
-    left: window.innerWidth >= 1024 ? "10vw" : "32px",
-    top: window.innerWidth >= 1024 ? "180px" : "280px",
-  });
-
-  useEffect(() => {
-    const handleResize = () => {
-      setNavPosition({
-        left: window.innerWidth >= 1024 ? "10vw" : "32px",
-        top: window.innerWidth >= 1024 ? "180px" : "280px",
-      });
-    };
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
-  }, []);
+  const navTop = useViewport((w) => (w >= 1024 ? "180px" : "280px"));
 
   // ✅ Nav item animation
   const navItem = (id, label) => {
@@ -319,8 +297,7 @@ const Body = () => {
               className="text-white flex     flex-col  gap-[15px] [@media(min-width:2000px)]:gap-[32px] 2xl:gap-[15px]"
               style={{
                 position: "fixed",
-                // left: navPosition.left,
-                top: navPosition.top,
+                top: navTop,
                 zIndex: 50,
               }}
               initial={{ opacity: 0, y: 30 }}

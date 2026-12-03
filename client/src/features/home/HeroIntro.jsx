@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import HeroBackground from "./HeroBackground";
+import { useViewport } from "../../hooks/useViewport";
 
 /**
  * React re-creation of the Framer-exported intro (`public/framerFace.html`).
@@ -26,22 +27,10 @@ const DESKTOP_MIN = 1024;
 const GIF_DURATION_MS = 9000;
 const AFTER_VIDEO_PAUSE_MS = 1000;
 
-const useIsDesktop = () => {
-  const [desktop, setDesktop] = useState(
-    () => typeof window !== "undefined" && window.innerWidth >= DESKTOP_MIN
-  );
-  useEffect(() => {
-    const onResize = () => setDesktop(window.innerWidth >= DESKTOP_MIN);
-    window.addEventListener("resize", onResize);
-    return () => window.removeEventListener("resize", onResize);
-  }, []);
-  return desktop;
-};
-
 const fill = { position: "absolute", top: 0, left: 0, width: "100%", height: "100%" };
 
 const HeroIntro = ({ onEnd }) => {
-  const desktop = useIsDesktop();
+  const desktop = useViewport((w) => w >= DESKTOP_MIN);
   const videoRef = useRef(null);
   const endRef = useRef(onEnd);
   endRef.current = onEnd;

@@ -9,10 +9,11 @@ import "../CSS/Body.css";
 import up from "../assets/upwards.png";
 import down from "../assets/downwards.png";
 import { ChevronUp, ChevronDown } from "lucide-react";
+import { useViewport } from "../hooks/useViewport";
 
 const ServiceInfoPage = () => {
   const [activeIndex, setActiveIndex] = useState(null);
-  const [isMobile, setIsMobile] = useState(false);
+  const isMobile = useViewport((w) => w < 1024);
   const [showFAQ, setShowFAQ] = useState(false);
   const controls = useAnimation();
 
@@ -26,13 +27,6 @@ const ServiceInfoPage = () => {
       },
     });
   }, [controls]);
-
-  useEffect(() => {
-    const checkScreenSize = () => setIsMobile(window.innerWidth < 1024);
-    checkScreenSize();
-    window.addEventListener("resize", checkScreenSize);
-    return () => window.removeEventListener("resize", checkScreenSize);
-  }, []);
 
   const handleToggle = (index) => {
     if (isMobile) {

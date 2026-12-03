@@ -4,6 +4,7 @@ import { Link, useLocation } from "react-router-dom";
 import { useRef } from "react";
 import { motion, AnimatePresence, useAnimation } from "framer-motion";
 import "../CSS/Menu.css";
+import { useViewport } from "../hooks/useViewport";
 
 
 const Menu = () => {
@@ -11,9 +12,7 @@ const Menu = () => {
 
   const controls = useAnimation();
   const [navPopup, setNavPopup] = useState(false);
-  const [isMobile, setIsMobile] = useState(
-    typeof window !== "undefined" ? window.innerWidth < 768 : false
-  );
+  const isMobile = useViewport((w) => w < 768);
 
   const location = useLocation();
 
@@ -66,9 +65,7 @@ const Menu = () => {
   // ✅ Optional: auto-close navPopup when resizing above mobile width
   useEffect(() => {
     const handleResize = () => {
-      const isNowMobile = window.innerWidth < 768;
-      setIsMobile(isNowMobile);
-      if (!isNowMobile) setNavPopup(false);
+      if (window.innerWidth >= 768) setNavPopup(false);
     };
     window.addEventListener("resize", handleResize);
     return () => window.removeEventListener("resize", handleResize);

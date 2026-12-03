@@ -1,21 +1,12 @@
-import { useEffect, useState } from "react";
 import "../../CSS/Face.css";
 import { motion, useTransform } from "framer-motion";
 import HeroIntro from "./HeroIntro";
+import { useViewport } from "../../hooks/useViewport";
 
 const Face = ({ scrollProgress }) => {
-  const [deviceType, setDeviceType] = useState("desktop");
-
-  useEffect(() => {
-    const handleResize = () => {
-      if (window.innerWidth < 768) setDeviceType("mobile");
-      else if (window.innerWidth < 1024) setDeviceType("tablet");
-      else setDeviceType("desktop");
-    };
-    handleResize();
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
-  }, []);
+  const deviceType = useViewport((w) =>
+    w < 768 ? "mobile" : w < 1024 ? "tablet" : "desktop"
+  );
 
   let fadeRange;
   if (deviceType === "mobile") fadeRange = [0.0, 0.1];

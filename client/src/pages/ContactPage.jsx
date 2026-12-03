@@ -16,20 +16,13 @@ import "react-phone-input-2/lib/style.css";
 import toast from "react-hot-toast";
 import { motion, AnimatePresence } from "framer-motion";
 import { Helmet } from "react-helmet-async";
+import { useViewport } from "../hooks/useViewport";
 
 const ContactPage = () => {
-  const [windowWidth, setWindowWidth] = useState(window.innerWidth);
-
-  useEffect(() => {
-    const handleResize = () => setWindowWidth(window.innerWidth);
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
-  }, []);
+  const windowWidth = useViewport((w) => w);
   const [showNav, setShowNav] = useState(false);
   const [activeSection, setActiveSection] = useState("banner");
-  const [isMobile, setIsMobile] = useState(
-    typeof window !== "undefined" ? window.innerWidth < 768 : false,
-  );
+  const isMobile = useViewport((w) => w < 768);
   const [collabForm, setCollabForm] = useState({
     name: "",
     company: "",
@@ -89,17 +82,6 @@ const ContactPage = () => {
   const [careerTitleVisible, setCareerTitleVisible] = useState(false);
 
   const [bannerVisible, setBannerVisible] = useState(true);
-
-  // ✅ Keep isMobile updated
-  useEffect(() => {
-    const handleResize = () => setIsMobile(window.innerWidth < 768);
-    window.addEventListener("resize", handleResize);
-    window.addEventListener("orientationchange", handleResize);
-    return () => {
-      window.removeEventListener("resize", handleResize);
-      window.removeEventListener("orientationchange", handleResize);
-    };
-  }, []);
 
   // ✅ Smooth nav visibility logic
   // ✅ Smooth nav visibility logic — FINAL VERSION (stays visible slightly into Career)
@@ -328,7 +310,6 @@ const ContactPage = () => {
       sendingCareerRef.current = false;
     }
   };
-
 
   return (
     <>
