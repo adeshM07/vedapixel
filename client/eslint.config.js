@@ -51,11 +51,11 @@ export default defineConfig([
     },
   },
   {
-    // The team section in features/home/Body.jsx is intentionally left untouched for now
+    // The team section in features/home/Body.tsx is intentionally left untouched for now
     // (unused avatar imports / disabled-state setter). Exempt exactly those names.
-    files: ['src/features/home/Body.jsx'],
+    files: ['src/features/home/Body.tsx'],
     rules: {
-      'no-unused-vars': [
+      '@typescript-eslint/no-unused-vars': [
         'error',
         { argsIgnorePattern: '^_', varsIgnorePattern: '^(adesh|susmita|shruti|setIsDisabled)$' },
       ],

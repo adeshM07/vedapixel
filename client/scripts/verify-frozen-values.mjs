@@ -46,7 +46,7 @@ if (!html.includes(GA_ID)) { failed++; console.error("index.html no longer conta
 /** @param {string} d @returns {string[]} */
 const walk = (d) => readdirSync(d).flatMap((n) => { const p = join(d, n); return statSync(p).isDirectory() ? walk(p) : [p]; });
 const srcDir = new URL("../src", import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1");
-for (const f of walk(srcDir).filter((f) => /\.(jsx?|css)$/.test(f) && !f.endsWith("site.js"))) {
+for (const f of walk(srcDir).filter((f) => /\.([jt]sx?|css)$/.test(f) && !f.endsWith("site.js"))) {
   const t = readFileSync(f, "utf8").split("\n");
   t.forEach((line, i) => {
     if (/script\.google\.com\/macros/.test(line) && !/^\s*\/\//.test(line)) { failed++; console.error("Endpoint literal outside config:", f + ":" + (i + 1)); }
