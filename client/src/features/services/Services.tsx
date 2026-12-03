@@ -63,7 +63,7 @@ const Services = () => {
       {isPhone ? (
         <MobileServicesPage />
       ) : (
-      <Container className=" flex flex-col gap-5 mt-30 md:mt-45 lg:mt-[192px]">
+      <Container className=" flex flex-col gap-5 mt-30">
         <h1 className="font-garotaSans font-normal   w-full  text-4xl md:text-[3rem] lg:text-[3rem]  text-white">
           Our Services
         </h1>

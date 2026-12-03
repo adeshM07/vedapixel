@@ -58,7 +58,7 @@ const AboutPage = () => {
       <SectionWrapper>
         <div
           id="about"
-          className="  flex mt-[192px] flex-col gap-20 relative overflow-hidden"
+          className="  flex mt-30 flex-col gap-20 relative overflow-hidden"
         >
           {/* --- Top Text Section --- */}
           <div className="w-full  h-[auto] md:h-[40vh] lg:h-auto flex flex-col   gap-[20px] ">
