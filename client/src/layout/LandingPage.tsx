@@ -34,12 +34,12 @@ const LandingPage = () => {
 
   return (
     <>
-      <div>
+      <div className="flex min-h-screen flex-col">
 
         {/* ✅ Scroll reset only for internal pages */}
         <ScrollToTop />
 
-        <div className={`w-full pt-[32px] h-fit ${phoneDesign ? "max-md:pt-0" : ""}`}>
+        <div className={`w-full grow pt-[32px] ${phoneDesign ? "max-md:pt-0" : ""}`}>
           <AnalyticsTracker />
           <ErrorBoundary resetKey={pathname}>
           <Suspense fallback={<RouteFallback />}>

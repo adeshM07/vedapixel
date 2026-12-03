@@ -47,7 +47,7 @@ const ContactSideNav = ({ activeSection }: { activeSection: string }) => {
 
   return (
     <motion.nav
-      className="text-white w-[15vw]  flex flex-col gap-[10px]"
+      className="text-white w-[min(15vw,240px)]  flex flex-col gap-[10px]"
       style={{
         position: "fixed",
         top: "180px",

@@ -246,7 +246,7 @@ const Contact = () => {
                 border border-[#989BA1] 
                 p-[clamp(8px,1vw,12px)] 
                 text-[#818181] 
-                h-[clamp(100px,5vh,160px)]
+                h-[100px]
                 resize-none
               `}
               placeholder="Project Idea *"
@@ -259,9 +259,9 @@ const Contact = () => {
             <SubmitButton
               filled={isFilled}
               onClick={handleSubmit}
-              className={`w-[clamp(200px,60vw,300px)] h-[clamp(40px,5vh,60px)]
-     md:w-[40vw] text-white 2xl:w-[24vw] md:h-[clamp(40px,4vh,60px)]
-     lg:h-[clamp(50px,5vh,60px)] 2xl:h-[clamp(40px,8vh,60px)]
+              className={`w-[clamp(200px,60vw,300px)] h-[clamp(40px,5vh,54px)]
+     md:w-[40vw] text-white 2xl:w-[min(24vw,384px)] md:h-[clamp(40px,4vh,60px)]
+     lg:h-[clamp(50px,5vh,54px)] 2xl:h-[clamp(40px,8vh,60px)]
      mx-auto mt-[clamp(10px,2vw,20px)]
      text-[clamp(0.9rem,1.5vw,1.3rem)] md:text-[clamp(0.9rem,2.8vw,1.3rem)] 
      2xl:text-[1.5rem] popins rounded-[8px] font-poppins font-normal`}

@@ -171,7 +171,7 @@ const ServiceInfoPage = () => {
                 className="flex flex-row items-center md:items-center gap-3 md:gap-1 "
               >
                 {/* Step number */}
-                <p className="text-[#C8C1C1] w-[8vw] sm:w-[6vw] md:w-[3vw]  text-[20px] md:text-[30px] lg:text-[40px] xl:text-[30px]">
+                <p className="text-[#C8C1C1] w-[8vw] sm:w-[6vw] md:w-[min(3vw,48px)]  text-[20px] md:text-[30px] lg:text-[40px] xl:text-[30px]">
                   {index + 1}.
                 </p>
 

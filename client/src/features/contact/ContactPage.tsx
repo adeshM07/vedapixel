@@ -70,7 +70,7 @@ const ContactPage = () => {
           </div>
 
           {/* Sections */}
-          <div className="flex flex-col gap-50 pl-0 sm:pl-[25vw] lg:pl-[30vw] 2xl:gap-[200px]  items-center sm:items-start">
+          <div className="flex flex-col gap-50 pl-0 sm:pl-[25vw] lg:pl-[min(30vw,480px)] 2xl:gap-[200px]  items-center sm:items-start">
             {/* === COLLABORATE SECTION === */}
             <section
               id="collaborate"

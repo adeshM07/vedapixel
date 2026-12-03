@@ -180,7 +180,7 @@ rounded-[clamp(4px,1vw,10px)] [@media(min-width:1280px)_and_(max-width:1281px)]:
           onChange={handleCollabChange}
           className={`border border-[#989BA1] text-[#818181] bg-transparent 
 p-[clamp(8px,1vw,12px)] rounded-[clamp(6px,1vw,10px)]
-w-[full] h-[clamp(100px,5vh,160px)] resize-none`}
+w-[full] h-[100px] resize-none`}
           placeholder="Project Idea *"
         ></textarea>
       </form>
@@ -189,8 +189,8 @@ w-[full] h-[clamp(100px,5vh,160px)] resize-none`}
         filled={collabFilled}
         onClick={submitCollabForm}
         className={`border border-[#B1A2DF] rounded-[8px] text-white font-medium 
-w-[clamp(200px,60vw,300px)] h-[clamp(40px,5vh,60px)] 
-md:h-[clamp(40px,3vh,60px)] 2xl:h-[clamp(40px,5vh,60px)] 
+w-[clamp(200px,60vw,300px)] h-[clamp(40px,5vh,54px)] 
+md:h-[clamp(40px,3vh,54px)] 2xl:h-[clamp(40px,5vh,54px)] 
 md:w-[clamp(200px,30vw,300px)] 2xl:w-[clamp(500px,60vw,300px)]
 mx-auto mt-[clamp(10px,2vw,20px)] 
 hover:bg-[#B1A2DF]/10 transition 

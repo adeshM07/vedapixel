@@ -65,7 +65,7 @@ const Footer = ({ className = "" }: { className?: string }) => {
               <img
                 src={logo}
                 alt="VedaPixel Logo"
-                className="w-[60px] md:w-[50px] sm:w-[80px] 2xl:w-[5vw]"
+                className="w-[60px] md:w-[50px] sm:w-[80px] 2xl:w-[min(5vw,80px)]"
               />
             </Link>
             {/* this too  */}
@@ -199,14 +199,14 @@ const Footer = ({ className = "" }: { className?: string }) => {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="Your Email Id"
-                    className="text-[#818181] w-[70vw] sm:w-[250px] md:w-[140px] lg:w-[170px] xl:w-[18vw]
+                    className="text-[#818181] w-[70vw] sm:w-[250px] md:w-[140px] lg:w-[170px] xl:w-[min(18vw,288px)]
                                h-[36px] sm:h-[38px] md:h-[30px] lg:h-[35px] xl:h-[42px] text-[clamp(0.8rem,2vw,1rem)]
                                rounded-[10px] border border-[#F2F2F7] px-3 focus:outline-none"
                   />
                   <motion.img
                     src={email.trim() ? sent : icon}
                     alt="send"
-                    className="w-[30px] sm:w-[35px] md:w-[3vw] lg:w-[2vw] 2xl:w-[2vw] rotate-45 cursor-pointer"
+                    className="w-[30px] sm:w-[35px] md:w-[3vw] lg:w-[min(2vw,32px)] 2xl:w-[min(2vw,32px)] rotate-45 cursor-pointer"
                     whileHover={{ scale: 1.2, rotate: 0 }}
                     transition={{ duration: 0.3 }}
                   />

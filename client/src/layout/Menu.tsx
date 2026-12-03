@@ -47,7 +47,7 @@ const Menu = () => {
         <div
           className={`${PAGE_GUTTER} min-[1600px]:px-[calc((100vw-1600px)/2+10rem)]! menu-sticky py-10  place-items-center sticky top-0 z-10 
         flex justify-between items-center 
-         h-[9vh]
+         h-[min(9vh,97px)]
         w-full backdrop-blur-[6px]`}
         >
           {/* --- Logo + Company Name --- */}
