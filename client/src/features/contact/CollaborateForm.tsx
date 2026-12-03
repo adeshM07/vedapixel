@@ -4,6 +4,7 @@ import PhoneInput from "react-phone-input-2";
 import { submitCollaborate } from "../../services/forms";
 import { isContactFormFilled, missingContactFields } from "../../lib/formValidation";
 import { SubmitButton } from "../../components/ui/SubmitButton";
+import ProjectForm from "../../components/mobile/ProjectForm";
 
 const EMPTY = {
   name: "",
@@ -29,6 +30,20 @@ const CollaborateForm = () => {
     missingToastOptions: { duration: 3000 },
   });
   const collabFilled = isContactFormFilled(collabForm);
+
+  if (windowWidth < 768) {
+    return (
+      <ProjectForm
+        idPrefix="collab"
+        submitLabel="Submit"
+        values={collabForm}
+        onChange={handleCollabChange}
+        onPhoneChange={(value) => setField("contact", value)}
+        onSubmit={submitCollabForm}
+      />
+    );
+  }
+
 
   return (
     <>

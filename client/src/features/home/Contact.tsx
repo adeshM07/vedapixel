@@ -7,7 +7,7 @@ import { useFormSubmit } from "../../hooks/useFormSubmit";
 import { useViewport } from "../../hooks/useViewport";
 import { PAGE_GUTTER } from "../../components/ui/Container";
 import { SubmitButton } from "../../components/ui/SubmitButton";
-import MobileContactForm from "./mobile/MobileContactForm";
+import ProjectForm from "../../components/mobile/ProjectForm";
 
 
 const EMPTY = {
@@ -40,12 +40,17 @@ const Contact = () => {
   // Same form state and submit flow, phone layout.
   if (windowWidth < 768) {
     return (
-      <MobileContactForm
-        values={formData}
-        onChange={handleChange}
-        onPhoneChange={(value) => setField("contact", value)}
-        onSubmit={handleSubmit}
-      />
+      // 32px here + the footer's 40px = the 72px between sections.
+      <section className="px-5 pb-8">
+        <ProjectForm
+          idPrefix="home"
+          submitLabel="Get in Touch"
+          values={formData}
+          onChange={handleChange}
+          onPhoneChange={(value) => setField("contact", value)}
+          onSubmit={handleSubmit}
+        />
+      </section>
     );
   }
 

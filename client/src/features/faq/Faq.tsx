@@ -5,9 +5,12 @@ import down from "../../assets/downwards.png";
 import up from "../../assets/upwards.png";
 import { faqs } from "../../content/faqs";
 import { Container } from "../../components/ui/Container";
+import { useViewport } from "../../hooks/useViewport";
+import MobileFaq from "./MobileFaq";
 
 const Faq = () => {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
+  const isPhone = useViewport((w) => w < 768);
 
   return (
     <>
@@ -18,6 +21,9 @@ const Faq = () => {
           content="Find answers to common questions about Vedapixel’s services, pricing, timelines and development process."
         />
       </Helmet>
+      {isPhone ? (
+        <MobileFaq />
+      ) : (
       <Container className="flex  justify-center mt-[60px] w-full h-fit">
         <div className="w-[90vw] md:w-[90vw] lg::w-[73vw] flex mt-[60px] flex-col gap-[1.3rem]">
           <h1 className="text-[3rem] service-title text-[#BBABEB]">FAQs</h1>
@@ -66,6 +72,7 @@ const Faq = () => {
           </div>
         </div>
       </Container>
+      )}
     </>
   );
 };

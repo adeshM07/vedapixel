@@ -4,7 +4,7 @@ import { useLocation } from "react-router-dom";
 // The observer remembers each section's last ratio on the element itself.
 type Observed = HTMLElement & { _lastRatio?: number };
 
-/** Scroll behaviour of the contact page: side nav, active section, banner and mobile titles. */
+/** Scroll behaviour of the contact page: side nav, active section and banner (larger screens). */
 export function useContactSections(isMobile: boolean) {
   const [showNav, setShowNav] = useState(false);
   const [activeSection, setActiveSection] = useState("banner");
@@ -33,12 +33,6 @@ export function useContactSections(isMobile: boolean) {
   const bannerRef = useRef<HTMLDivElement>(null);
   const collaborateRef = useRef<HTMLDivElement>(null);
   const careerRef = useRef<HTMLDivElement>(null);
-
-  // Refs for mobile headings
-  const collabTitleRef = useRef<HTMLParagraphElement>(null);
-  const careerTitleRef = useRef<HTMLParagraphElement>(null);
-  const [collabTitleVisible, setCollabTitleVisible] = useState(false);
-  const [careerTitleVisible, setCareerTitleVisible] = useState(false);
 
   const [bannerVisible, setBannerVisible] = useState(true);
 
@@ -134,48 +128,12 @@ export function useContactSections(isMobile: boolean) {
     return () => obs.disconnect();
   }, []);
 
-  // ✅ Mobile heading visibility observer
-  useEffect(() => {
-    if (!isMobile) {
-      setCollabTitleVisible(false);
-      setCareerTitleVisible(false);
-      return;
-    }
-
-    const titleEls = [
-      { ref: collabTitleRef, setVisible: setCollabTitleVisible },
-      { ref: careerTitleRef, setVisible: setCareerTitleVisible },
-    ];
-
-    const obs = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.target === collabTitleRef.current)
-            setCollabTitleVisible(entry.intersectionRatio > 0.2);
-          if (entry.target === careerTitleRef.current)
-            setCareerTitleVisible(entry.intersectionRatio > 0.2);
-        });
-      },
-      { threshold: [0, 0.15, 0.25, 0.5] },
-    );
-
-    titleEls.forEach((t) => {
-      if (t.ref.current) obs.observe(t.ref.current);
-    });
-
-    return () => obs.disconnect();
-  }, [isMobile]);
-
   return {
     bannerRef,
     collaborateRef,
     careerRef,
-    collabTitleRef,
-    careerTitleRef,
     showNav,
     activeSection,
     bannerVisible,
-    collabTitleVisible,
-    careerTitleVisible,
   };
 }

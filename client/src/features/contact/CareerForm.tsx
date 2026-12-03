@@ -6,6 +6,7 @@ import { submitCareer } from "../../services/forms";
 import { isCareerFormFilled, missingCareerFields } from "../../lib/formValidation";
 import upIcon from "../../assets/up-loading.png";
 import { SubmitButton } from "../../components/ui/SubmitButton";
+import MobileCareerForm from "./mobile/MobileCareerForm";
 
 const EMPTY: CareerValues = {
   name: "",
@@ -30,6 +31,19 @@ const CareerForm = () => {
     errorMessage: "Error submitting career form!",
   });
   const careerFilled = isCareerFormFilled(careerForm);
+
+  if (windowWidth < 768) {
+    return (
+      <MobileCareerForm
+        values={careerForm}
+        onChange={handleCareerChange}
+        onPhoneChange={(value) => setField("contact", value)}
+        onResume={(file) => setField("resume", file)}
+        onSubmit={submitCareerForm}
+      />
+    );
+  }
+
 
   return (
     <>

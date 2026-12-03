@@ -3,8 +3,10 @@ import { ChevronDown, ChevronUp } from "lucide-react";
 
 type Item = { question: string; answer: string };
 
+type Props = { items: readonly Item[]; headingLevel?: "h2" | "h3" };
+
 /** Question list where one answer is open at a time; starts with the first. */
-const Accordion = ({ items }: { items: readonly Item[] }) => {
+const Accordion = ({ items, headingLevel: Question = "h3" }: Props) => {
   const [open, setOpen] = useState<number | null>(0);
   const id = useId();
 
@@ -14,7 +16,7 @@ const Accordion = ({ items }: { items: readonly Item[] }) => {
         const expanded = open === i;
         return (
           <div key={question} className="border-b border-fg/16 last:border-b-0">
-            <h3>
+            <Question>
               <button
                 type="button"
                 id={`${id}-q${i}`}
@@ -30,7 +32,7 @@ const Accordion = ({ items }: { items: readonly Item[] }) => {
                   <ChevronDown size={20} strokeWidth={1.8} className="shrink-0 text-fg-subtle" aria-hidden="true" />
                 )}
               </button>
-            </h3>
+            </Question>
             <p
               id={`${id}-a${i}`}
               role="region"

@@ -10,6 +10,7 @@ import CareerForm from "./CareerForm";
 import ContactSideNav from "./ContactSideNav";
 import { useContactSections } from "./useContactSections";
 import { Container } from "../../components/ui/Container";
+import MobileContactPage from "./mobile/MobileContactPage";
 
 const ContactPage = () => {
   const isMobile = useViewport((w) => w < 768);
@@ -17,13 +18,9 @@ const ContactPage = () => {
     bannerRef,
     collaborateRef,
     careerRef,
-    collabTitleRef,
-    careerTitleRef,
     showNav,
     activeSection,
     bannerVisible,
-    collabTitleVisible,
-    careerTitleVisible,
   } = useContactSections(isMobile);
 
   return (
@@ -36,12 +33,15 @@ const ContactPage = () => {
         />
       </Helmet>
       <h1 className="sr-only">Contact Us</h1>
+      {isMobile ? (
+        <MobileContactPage />
+      ) : (
 
       <Container
         className="contact-page-content  relative h-fit w-full pb-[40px] flex"
       >
         <AnimatePresence>
-          {showNav && !isMobile && (
+          {showNav && (
             <ContactSideNav activeSection={activeSection} />
           )}
         </AnimatePresence>
@@ -77,30 +77,6 @@ const ContactPage = () => {
               ref={collaborateRef}
               className="flex flex-col w-full items-center"
             >
-              {isMobile && (
-                <motion.p
-                  ref={collabTitleRef}
-                  className="relative my-[18px] text-center text-[clamp(1.2rem,4vw,1.8rem)] font-semibold
-                             bg-gradient-to-r from-[#C7B9F6] via-[#A699D9] to-[#6A6185]
-                             bg-clip-text text-transparent inline-block"
-                  initial={{ opacity: 0, y: 18 }}
-                  animate={
-                    collabTitleVisible
-                      ? { opacity: 1, y: 0 }
-                      : { opacity: 0, y: 18 }
-                  }
-                  transition={{ duration: 0.45, ease: "easeOut" }}
-                >
-                  Collaborate
-                  <span
-                    className="block mt-2 h-[2px] w-[115%] mx-auto rounded-full"
-                    style={{
-                      background:
-                        "linear-gradient(90deg,#C7B9F6 0%, #A699D9 50%, #6A6185 100%)",
-                    }}
-                  />
-                </motion.p>
-              )}
 
               {/* Prevent layout shift */}
               <div className="relative flex justify-center items-start w-full">
@@ -145,30 +121,6 @@ const ContactPage = () => {
               ref={careerRef}
               className="flex  flex-col w-full items-center"
             >
-              {isMobile && (
-                <motion.p
-                  ref={careerTitleRef}
-                  className="relative my-[18px] text-center text-[clamp(1.2rem,4vw,1.8rem)] font-semibold
-                             bg-gradient-to-r from-[#C7B9F6] via-[#A699D9] to-[#6A6185]
-                             bg-clip-text text-transparent inline-block"
-                  initial={{ opacity: 0, y: 18 }}
-                  animate={
-                    careerTitleVisible
-                      ? { opacity: 1, y: 0 }
-                      : { opacity: 0, y: 18 }
-                  }
-                  transition={{ duration: 0.45, ease: "easeOut" }}
-                >
-                  Career
-                  <span
-                    className="block mt-2 h-[2px] w-[105%] mx-auto rounded-full"
-                    style={{
-                      background:
-                        "linear-gradient(90deg,#C7B9F6 0%, #A699D9 50%, #6A6185 100%)",
-                    }}
-                  />
-                </motion.p>
-              )}
 
               <div className="relative flex justify-center items-start w-full">
                 <motion.div
@@ -217,6 +169,7 @@ const ContactPage = () => {
           </div>
         </div>
       </Container>
+      )}
     </>
   );
 };
