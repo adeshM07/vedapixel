@@ -2,7 +2,8 @@ import Body from "../features/home/Body";
 import Contact from "../features/home/Contact";
 import { motion } from "framer-motion";
 import Industries from "../features/home/Industries";
-import ScrollNodes from "../features/home/ScrollNodes";
+import MarqueeRow from "../features/home/MarqueeRow";
+import { marqueeRowD } from "../content/marquee";
 
 const MainSection = () => {
   return (
@@ -27,7 +28,7 @@ const MainSection = () => {
             >
               Want to explore the possibilities?
             </p>
-            <ScrollNodes></ScrollNodes>
+            <MarqueeRow items={marqueeRowD} variant="plain" duration={75} />
           </motion.div>
         </div>
         <Contact></Contact>

@@ -2,10 +2,9 @@
 import { useEffect, useState, useRef } from "react";
 import "../../CSS/Body.css";
 import { motion, AnimatePresence } from "framer-motion";
-import InfiniteScrollNodes from "./InfiniteScrollNodes";
-import InfiniteScrollNodes2 from "./InfiniteScrollNodes2";
+import MarqueeRow from "./MarqueeRow";
+import { marqueeRowA, marqueeRowB, marqueeRowC } from "../../content/marquee";
 import { Helmet } from "react-helmet-async";
-import InfiniteScrollNodes3 from "./InfiniteScrollNodes3";
 import profileImg from "../../assets/profileImg.png";
 import adesh from "../../assets/adesh.png";
 import susmita from "../../assets/adesh.png";
@@ -427,11 +426,11 @@ const Body = () => {
               </motion.p>
             )}
             <div className="flex flex-col md:w-[60vw]  lg:w-[60vw]  gap-3  lg:gap-4">
-              <InfiniteScrollNodes direction="left" baseSpeed={85} />
-              <InfiniteScrollNodes direction="right" baseSpeed={95} />
-              <InfiniteScrollNodes2 direction="left" baseSpeed={85} />
-              <InfiniteScrollNodes2 direction="right" baseSpeed={95} />
-              <InfiniteScrollNodes3 direction="left" baseSpeed={95} />
+              <MarqueeRow items={marqueeRowA} variant="linkSlow" reversed direction="left" duration={85} />
+              <MarqueeRow items={marqueeRowA} variant="linkSlow" reversed direction="right" duration={95} />
+              <MarqueeRow items={marqueeRowB} direction="left" duration={85} />
+              <MarqueeRow items={marqueeRowB} direction="right" duration={95} />
+              <MarqueeRow items={marqueeRowC} direction="left" duration={95} />
             </div>
           </section>
 
