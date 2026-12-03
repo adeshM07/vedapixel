@@ -78,7 +78,3 @@ phone before merging.
 - Before opening a PR: `npm run lint` (no new errors), `npm run build`, `npm run verify:frozen`.
 - Formatting: `.editorconfig` and `.prettierrc` are provided; format only the files you touch.
 - Environment files (`.env*`) are git-ignored; do not commit secrets.
-
-## Known issues / roadmap
-
-See `CODE_REVIEW.md` (audit) and `IMPROVEMENT_PLAN.md` (phased renewal plan) in the repo root.
