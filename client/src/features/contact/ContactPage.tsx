@@ -105,6 +105,7 @@ const ContactPage = () => {
               {/* Prevent layout shift */}
               <div className="relative flex justify-center items-start w-full">
                 <motion.div
+                  data-card
                   className="w-full
                              border-2 border-white
                              p-[clamp(20px,3vw,40px)]
@@ -171,6 +172,7 @@ const ContactPage = () => {
 
               <div className="relative flex justify-center items-start w-full">
                 <motion.div
+                  data-card
                   className="w-full
                              border-2 border-white
                              p-[clamp(20px,3vw,40px)]

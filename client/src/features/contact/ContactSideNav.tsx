@@ -5,8 +5,16 @@ const ITEMS = [
   ["career", "Career"],
 ];
 
-const scrollToSection = (id: string) =>
-  document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+/** Centres the section's card on screen; a tall one starts just below the navigation bar instead. */
+const scrollToSection = (id: string) => {
+  const section = document.getElementById(id);
+  if (!section) return;
+  const target = section.querySelector("[data-card]") ?? section;
+  const { top, height } = target.getBoundingClientRect();
+  const navBottom = document.querySelector(".menu-sticky")?.getBoundingClientRect().bottom ?? 0;
+  const offset = Math.max(navBottom, (window.innerHeight - height) / 2);
+  window.scrollTo({ top: window.scrollY + top - offset, behavior: "smooth" });
+};
 
 const ContactSideNav = ({ activeSection }: { activeSection: string }) => {
   const renderItem = ([id, label]: string[]) => {
