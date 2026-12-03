@@ -5,7 +5,7 @@ import { marqueeRowD } from "../../../content/marquee";
 const POINTS = [...new Set(marqueeRowD)];
 
 const MobileEngagement = () => (
-  <section className="flex flex-col gap-5 px-5 pb-8">
+  <section className="flex flex-col gap-5 px-5">
     <h2 className="font-garotaSans text-[28px] font-bold leading-9 text-accent">Want to explore the possibilities?</h2>
     <ul className="grid grid-cols-2 gap-3">
       {POINTS.map((point) => (

@@ -14,7 +14,8 @@ const MainSection = () => {
 
   return (
     <>
-      <div className={`flex flex-col gap-4 w-full ${isMobile ? "max-md:gap-0 font-poppins" : ""}`}>
+      {/* Phones: this gap and the one in Body set the space between sections. */}
+      <div className={`flex flex-col w-full ${isMobile ? "gap-[72px] font-poppins" : "gap-4"}`}>
         <Body></Body>
         {isMobile ? (
           <>

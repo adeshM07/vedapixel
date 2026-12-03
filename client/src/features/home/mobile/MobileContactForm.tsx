@@ -30,7 +30,7 @@ const Field = ({ id, label, children }: { id: string; label: string; children: R
 );
 
 const MobileContactForm = ({ values, onChange, onPhoneChange, onSubmit }: Props) => (
-  <section className="px-5 pb-12">
+  <section className="px-5 pb-8">
     <div className={`${CARD} flex flex-col gap-3.5 rounded-2xl p-5`}>
       <h2 className="font-garotaSans text-xl font-normal leading-[26px] text-accent">
         Find Your Way Forward, we&apos;re here to support.

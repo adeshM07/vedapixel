@@ -2,7 +2,7 @@ import { industries } from "../../../content/industries";
 import { Heading } from "./parts";
 
 const MobileIndustries = () => (
-  <section className="flex flex-col gap-5 px-5 pb-12">
+  <section className="flex flex-col gap-5 px-5">
     <Heading>Industries we focus</Heading>
     <ul className="grid grid-cols-2 gap-3">
       {industries.map(({ img, name }) => (

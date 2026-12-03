@@ -8,7 +8,7 @@ const MobileProcess = ({ sectionRef }: { sectionRef: RefObject<HTMLElement> }) =
   const active = useNearestStep(sectionRef, ".process-step", true) ?? 0;
 
   return (
-    <section id="process" ref={sectionRef} className="flex flex-col gap-6 px-5 pb-6">
+    <section id="process" ref={sectionRef} className="flex flex-col gap-6 px-5">
       <Heading>Our Process</Heading>
       <ol className="flex flex-col">
         {steps.map((step, i) => (
@@ -26,7 +26,7 @@ const MobileProcess = ({ sectionRef }: { sectionRef: RefObject<HTMLElement> }) =
               </span>
               {i < steps.length - 1 && <span aria-hidden="true" className="w-0.5 flex-1 bg-accent-deep" />}
             </div>
-            <div className="flex flex-1 flex-col gap-1 pb-6 pt-1">
+            <div className={`flex flex-1 flex-col gap-1 pt-1 ${i < steps.length - 1 ? "pb-6" : ""}`}>
               <h3
                 className={`process-title font-garotaSans text-xl font-normal leading-[26px] transition-colors duration-300 ${
                   i === active ? "text-accent" : "text-fg"

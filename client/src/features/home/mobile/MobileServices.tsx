@@ -35,7 +35,7 @@ const Row = ({ items, reverse, duration }: { items: (typeof mobileServiceRows)[n
 );
 
 const MobileServices = ({ sectionRef }: { sectionRef: RefObject<HTMLElement> }) => (
-  <section id="services" ref={sectionRef} className="flex flex-col gap-2.5 py-12">
+  <section id="services" ref={sectionRef} className="flex flex-col gap-2.5">
     <div className="flex items-end justify-between px-5">
       <Heading>Our Services</Heading>
       <Link to="/services" className="flex min-h-11 items-center text-sm text-accent-strong underline">

@@ -65,7 +65,7 @@ const Body = () => {
         <link rel="canonical" href="https://vedapixel.com" />
       </Helmet> */}
       {/* Empty on purpose: it takes one flex gap, which sets the space above the content. */}
-      <SectionWrapper></SectionWrapper>
+      {!isMobile && <SectionWrapper></SectionWrapper>}
       <AnimatePresence>
         {showTeamPopup && (
           <motion.div
@@ -144,7 +144,7 @@ const Body = () => {
 
       {/* ✅ Main Body */}
       {isMobile ? (
-        <div ref={bodyRef} className="body-content w-full font-poppins">
+        <div ref={bodyRef} className="body-content flex w-full flex-col gap-[72px] font-poppins">
           <MobileHero sectionRef={aboutRef} />
           <MobileServices sectionRef={servicesRef} />
           <MobileProcess sectionRef={processRef} />
