@@ -158,7 +158,7 @@ const Body = () => {
         onClick={() =>
           document
             .getElementById(id)
-            ?.scrollIntoView({ behavior: "smooth", block: "start" })
+            ?.scrollIntoView({ behavior: "smooth", block: "center" })
         }
         className="font-poppins   relative cursor-pointer pl-3 lg:pl-1 md:text-[18px] lg:text-[24px] 2xl:text-[24px] flex items-center transition-all duration-300"
         animate={{
