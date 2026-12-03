@@ -1,9 +1,9 @@
-import banner from "../assets/blog1Banner.webp";
-import banner2 from "../assets/blog2Banner.webp";
-import banner3 from "../assets/blog3Banner.webp";
-import banner4 from "../assets/blog4Banner.webp";
-import banner5 from "../assets/blog5Banner.webp";
-import banner6 from "../assets/blog6Banner.webp";
+import banner from "../../assets/blog1Banner.webp";
+import banner2 from "../../assets/blog2Banner.webp";
+import banner3 from "../../assets/blog3Banner.webp";
+import banner4 from "../../assets/blog4Banner.webp";
+import banner5 from "../../assets/blog5Banner.webp";
+import banner6 from "../../assets/blog6Banner.webp";
 
 import { Search } from "lucide-react";
 

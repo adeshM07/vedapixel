@@ -1,9 +1,9 @@
-import Body from "../features/home/Body";
-import Contact from "../features/home/Contact";
+import Body from "./Body";
+import Contact from "./Contact";
 import { motion } from "framer-motion";
-import Industries from "../features/home/Industries";
-import MarqueeRow from "../features/home/MarqueeRow";
-import { marqueeRowD } from "../content/marquee";
+import Industries from "./Industries";
+import MarqueeRow from "./MarqueeRow";
+import { marqueeRowD } from "../../content/marquee";
 
 const MainSection = () => {
   return (

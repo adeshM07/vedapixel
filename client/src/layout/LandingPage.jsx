@@ -8,7 +8,7 @@ import "../CSS/Contact.css";
 import "react-phone-input-2/lib/style.css";
 import "../CSS/About.css";
 import "../CSS/ServiceInfoPage.css";
-import MainSection from "../pages/MainSection";
+import MainSection from "../features/home/MainSection";
 import ScrollToTop from "./ScrollToTop";
 import { lazy, Suspense } from "react";
 import { Routes, Route, useLocation } from "react-router-dom";
@@ -16,13 +16,13 @@ import ErrorBoundary from "../components/common/ErrorBoundary";
 import AnalyticsTracker from "../components/common/AnalyticsTracker";
 
 // Home stays eager (first paint); every other route is split into its own chunk.
-const ContactPage = lazy(() => import("../pages/ContactPage"));
-const AboutPage = lazy(() => import("../pages/AboutPage"));
-const Services = lazy(() => import("../pages/Services"));
-const ServiceInfoPage = lazy(() => import("../pages/ServiceInfoPage"));
-const Blogs = lazy(() => import("../pages/Blogs"));
-const Faq = lazy(() => import("../pages/Faq"));
-const NotFound = lazy(() => import("../pages/NotFound"));
+const ContactPage = lazy(() => import("../features/contact/ContactPage"));
+const AboutPage = lazy(() => import("../features/about/AboutPage"));
+const Services = lazy(() => import("../features/services/Services"));
+const ServiceInfoPage = lazy(() => import("../features/services/ServiceInfoPage"));
+const Blogs = lazy(() => import("../features/blogs/Blogs"));
+const Faq = lazy(() => import("../features/faq/Faq"));
+const NotFound = lazy(() => import("../features/not-found/NotFound"));
 
 // Reserve space while a route chunk loads so the footer does not jump.
 const RouteFallback = () => <div className="min-h-[100vh]" aria-hidden="true" />;

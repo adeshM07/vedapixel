@@ -1,15 +1,15 @@
 import { useEffect } from "react";
-import "../CSS/ServiceInfoPage.css";
+import "../../CSS/ServiceInfoPage.css";
 import { Link, Navigate, useParams } from "react-router-dom";
-import { serviceInfo } from "../content/serviceInfo";
+import { serviceInfo } from "../../content/serviceInfo";
 import { motion, useAnimation } from "framer-motion";
 import { useState } from "react";
 import { useLocation } from "react-router-dom";
-import "../CSS/Body.css";
-import up from "../assets/upwards.png";
-import down from "../assets/downwards.png";
+import "../../CSS/Body.css";
+import up from "../../assets/upwards.png";
+import down from "../../assets/downwards.png";
 import { ChevronUp, ChevronDown } from "lucide-react";
-import { useViewport } from "../hooks/useViewport";
+import { useViewport } from "../../hooks/useViewport";
 
 const ServiceInfoPage = () => {
   const [activeIndex, setActiveIndex] = useState(null);
