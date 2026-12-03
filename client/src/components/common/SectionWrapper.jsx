@@ -1,10 +1,5 @@
+import { PAGE_GUTTER } from "../ui/Container";
 
-const SectionWrapper = ({children}) => {
-  return (
-   <section className='px-4 md:px-15 lg:px-15 xl:px-30 2xl:px-40'>
-        {children}
-   </section>
-  )
-}
+const SectionWrapper = ({ children }) => <section className={PAGE_GUTTER}>{children}</section>;
 
-export default SectionWrapper
+export default SectionWrapper;

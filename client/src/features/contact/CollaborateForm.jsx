@@ -3,6 +3,7 @@ import { useViewport } from "../../hooks/useViewport";
 import PhoneInput from "react-phone-input-2";
 import { submitCollaborate } from "../../services/forms";
 import { isContactFormFilled, missingContactFields } from "../../lib/formValidation";
+import { SubmitButton } from "../../components/ui/SubmitButton";
 
 const EMPTY = {
   name: "",
@@ -169,12 +170,10 @@ w-[full] h-[clamp(100px,5vh,160px)] resize-none`}
         ></textarea>
       </form>
 
-      <button
-        type="button"
+      <SubmitButton
+        filled={collabFilled}
         onClick={submitCollabForm}
-        className={`${
-          collabFilled ? "active-btn" : "rotating-btn"
-        } border border-[#B1A2DF] rounded-[8px] text-white font-medium 
+        className={`border border-[#B1A2DF] rounded-[8px] text-white font-medium 
 w-[clamp(200px,60vw,300px)] h-[clamp(40px,5vh,60px)] 
 md:h-[clamp(40px,3vh,60px)] 2xl:h-[clamp(40px,5vh,60px)] 
 md:w-[clamp(200px,30vw,300px)] 2xl:w-[clamp(500px,60vw,300px)]
@@ -183,7 +182,7 @@ hover:bg-[#B1A2DF]/10 transition
 text-[clamp(0.9rem,1.5vw,1.3rem)]`}
       >
         Submit
-      </button>
+      </SubmitButton>
     </>
   );
 };

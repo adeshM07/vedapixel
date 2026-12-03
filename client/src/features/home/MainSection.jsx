@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import Industries from "./Industries";
 import MarqueeRow from "./MarqueeRow";
 import { marqueeRowD } from "../../content/marquee";
+import { Container } from "../../components/ui/Container";
 
 const MainSection = () => {
   return (
@@ -11,7 +12,7 @@ const MainSection = () => {
       <div className="flex flex-col gap-4 w-full">
         <Body></Body>
         <Industries></Industries>
-        <div className="w-full px-4 md:px-15 lg:px-15 xl:px-30 2xl:px-40  mt-[70px]    md:mt-[70px] lg:mt-[100px] 2xl:mt-[140px] [@media(min-width:2000px)]:mt-[150px]">
+        <Container className="w-full  mt-[70px]    md:mt-[70px] lg:mt-[100px] 2xl:mt-[140px] [@media(min-width:2000px)]:mt-[150px]">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -30,7 +31,7 @@ const MainSection = () => {
             </p>
             <MarqueeRow items={marqueeRowD} variant="plain" duration={75} />
           </motion.div>
-        </div>
+        </Container>
         <Contact></Contact>
       </div>
     </>

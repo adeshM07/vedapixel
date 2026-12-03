@@ -1,11 +1,12 @@
 import { motion } from "framer-motion";
 import "../../CSS/Industries.css";
 import { industries } from "../../content/industries";
+import { Container } from "../../components/ui/Container";
 
 const Industries = () => {
 
   return (
-    <div className="md:mt-45  w-full px-4 md:px-15 lg:px-15 xl:px-30 2xl:px-40">
+    <Container className="md:mt-45  w-full">
       <motion.div
         initial={{ opacity: 0 }}
         whileInView={{ opacity: 1 }}
@@ -53,7 +54,7 @@ const Industries = () => {
           </motion.div>
         ))}
       </motion.div>
-    </div>
+    </Container>
   );
 };
 

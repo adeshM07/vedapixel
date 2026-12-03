@@ -4,6 +4,7 @@ import { Helmet } from "react-helmet-async";
 import down from "../../assets/downwards.png";
 import up from "../../assets/upwards.png";
 import { faqs } from "../../content/faqs";
+import { Container } from "../../components/ui/Container";
 
 const Faq = () => {
   const [openIndex, setOpenIndex] = useState(null);
@@ -17,7 +18,7 @@ const Faq = () => {
           content="Find answers to common questions about Vedapixel’s services, pricing, timelines and development process."
         />
       </Helmet>
-      <div className="flex  justify-center mt-[192px] w-full h-fit px-4 md:px-15 lg:px-15 xl:px-30 2xl:px-40">
+      <Container className="flex  justify-center mt-[192px] w-full h-fit">
         <div className="w-[90vw] md:w-[90vw] lg::w-[73vw] flex mt-[60px] flex-col gap-[1.3rem]">
           <h1 className="text-[3rem] service-title text-[#BBABEB]">FAQs</h1>
           <div className="bg-[#0e141d]/50 backdrop-blur-lg border rounded-lg border-[#F8F9FA]">
@@ -64,7 +65,7 @@ const Faq = () => {
             ))}
           </div>
         </div>
-      </div>
+      </Container>
     </>
   );
 };

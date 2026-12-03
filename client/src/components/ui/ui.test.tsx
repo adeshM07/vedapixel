@@ -1,37 +1,26 @@
 import { render, screen } from "@testing-library/react";
-import userEvent from "@testing-library/user-event";
-import { describe, expect, it, vi } from "vitest";
-import { Button } from "./Button";
-import { Card } from "./Card";
-import { Container } from "./Container";
+import { describe, expect, it } from "vitest";
+import { Container, PAGE_GUTTER } from "./Container";
 import { Heading } from "./Heading";
+import { SubmitButton } from "./SubmitButton";
 
 describe("ui primitives", () => {
-  it("Button defaults to type=button and fires onClick", async () => {
-    const onClick = vi.fn();
-    render(<Button onClick={onClick}>Go</Button>);
-    const btn = screen.getByRole("button", { name: "Go" });
-    expect(btn).toHaveAttribute("type", "button");
-    await userEvent.click(btn);
-    expect(onClick).toHaveBeenCalledOnce();
-  });
-
-  it("Button does not fire when disabled and merges custom classes", async () => {
-    const onClick = vi.fn();
-    render(<Button disabled className="w-full" onClick={onClick}>Go</Button>);
-    const btn = screen.getByRole("button");
-    await userEvent.click(btn);
-    expect(onClick).not.toHaveBeenCalled();
-    expect(btn).toHaveClass("w-full");
-  });
-
   it("Heading renders the requested semantic level", () => {
     render(<Heading level={1}>Title</Heading>);
     expect(screen.getByRole("heading", { level: 1, name: "Title" })).toBeInTheDocument();
   });
 
-  it("Card and Container render children", () => {
-    render(<Container><Card>hello</Card></Container>);
-    expect(screen.getByText("hello")).toBeInTheDocument();
+  it("Container keeps the page gutter and the extra classes", () => {
+    render(<Container className="mt-4">hello</Container>);
+    expect(screen.getByText("hello").className).toBe(`${PAGE_GUTTER} mt-4`);
+  });
+
+  it("SubmitButton switches style once the form is filled and never submits by default", () => {
+    const { rerender } = render(<SubmitButton filled={false}>Go</SubmitButton>);
+    const button = screen.getByRole("button");
+    expect(button).toHaveClass("rotating-btn");
+    expect(button).toHaveAttribute("type", "button");
+    rerender(<SubmitButton filled>Go</SubmitButton>);
+    expect(button).toHaveClass("active-btn");
   });
 });

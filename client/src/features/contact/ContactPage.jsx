@@ -9,6 +9,7 @@ import CollaborateForm from "./CollaborateForm";
 import CareerForm from "./CareerForm";
 import ContactSideNav from "./ContactSideNav";
 import { useContactSections } from "./useContactSections";
+import { Container } from "../../components/ui/Container";
 
 const ContactPage = () => {
   const isMobile = useViewport((w) => w < 768);
@@ -36,8 +37,8 @@ const ContactPage = () => {
       </Helmet>
       <h1 className="sr-only">Contact Us</h1>
 
-      <div
-        className="contact-page-content  relative h-fit w-full pb-[40px] flex px-4 md:px-15 lg:px-15 xl:px-30 2xl:px-40"
+      <Container
+        className="contact-page-content  relative h-fit w-full pb-[40px] flex"
       >
         <AnimatePresence>
           {showNav && !isMobile && (
@@ -213,7 +214,7 @@ const ContactPage = () => {
             </section>
           </div>
         </div>
-      </div>
+      </Container>
     </>
   );
 };

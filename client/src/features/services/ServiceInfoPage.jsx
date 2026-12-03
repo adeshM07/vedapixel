@@ -10,6 +10,7 @@ import up from "../../assets/upwards.png";
 import down from "../../assets/downwards.png";
 import { ChevronUp, ChevronDown } from "lucide-react";
 import { useViewport } from "../../hooks/useViewport";
+import { Container } from "../../components/ui/Container";
 
 const ServiceInfoPage = () => {
   const [activeIndex, setActiveIndex] = useState(null);
@@ -48,7 +49,7 @@ const ServiceInfoPage = () => {
   return (
     <>
       {/* {service && ( */}
-      <div className=" w-full pt-[20px] flex flex-col place-items-center px-4 md:px-15 lg:px-15 xl:px-30 2xl:px-40">
+      <Container className=" w-full pt-[20px] flex flex-col place-items-center">
         <div className="w-full text-start   mt-[100px] flex flex-col gap-[1.2rem]">
           <h1 className="text-[2rem] md:text-[2.5rem] lg:text-[3rem]  text-[#F8F9FA] font-garotaSans font-normal ">
             {serviceInfo[service]?.title}
@@ -263,7 +264,7 @@ const ServiceInfoPage = () => {
             ))}
           </div>
         </div>
-      </div>
+      </Container>
       {/* )} */}
     </>
   );

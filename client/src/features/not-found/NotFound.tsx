@@ -6,7 +6,7 @@ import { Heading } from "@/components/ui/Heading";
 /** Shown for any URL that matches no route. */
 export default function NotFound() {
   return (
-    <Container className="mt-[192px] flex min-h-[40vh] flex-col items-start gap-5">
+    <Container className="mx-auto w-full mt-[192px] flex min-h-[40vh] flex-col items-start gap-5">
       <Helmet>
         <title>Page not found | VedaPixel</title>
         <meta name="robots" content="noindex" />

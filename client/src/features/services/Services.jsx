@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { services } from "../../content/services";
+import { Container } from "../../components/ui/Container";
 
 const Services = () => {
 
@@ -56,7 +57,7 @@ const Services = () => {
           content="Explore Vedapixel’s services including web development, mobile app development, SEO, branding and digital solutions tailored for business growth."
         />
       </Helmet>
-      <div className=" flex flex-col gap-5 mt-30 md:mt-45 lg:mt-[192px] px-4 md:px-15 lg:px-15 xl:px-30 2xl:px-40">
+      <Container className=" flex flex-col gap-5 mt-30 md:mt-45 lg:mt-[192px]">
         <h1 className="font-garotaSans font-normal   w-full  text-4xl md:text-[3rem] lg:text-[3rem]  text-white">
           Our Services
         </h1>
@@ -138,7 +139,7 @@ const Services = () => {
             </Link>
           </p>
         </div>
-      </div>
+      </Container>
     </>
   );
 };

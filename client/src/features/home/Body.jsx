@@ -8,7 +8,6 @@ import adesh from "../../assets/adesh.png";
 import susmita from "../../assets/adesh.png";
 import shruti from "../../assets/adesh.png";
 import { Link } from "react-router-dom";
-import SectionWrapper from "../../components/common/SectionWrapper";
 import { useSmoothVisibility } from "../../hooks/useSmoothVisibility";
 import { useViewport } from "../../hooks/useViewport";
 import { useActiveSection } from "../../hooks/useActiveSection";
@@ -17,6 +16,7 @@ import SideNav from "./sections/SideNav";
 import AimSection from "./sections/AimSection";
 import ServicesSection from "./sections/ServicesSection";
 import ProcessSection from "./sections/ProcessSection";
+import { Container } from "../../components/ui/Container";
 
 const Body = () => {
   const [showTeamPopup, setShowTeamPopup] = useState(false);
@@ -61,7 +61,6 @@ const Body = () => {
         />
         <link rel="canonical" href="https://vedapixel.com" />
       </Helmet> */}
-      <SectionWrapper></SectionWrapper>
       <AnimatePresence>
         {showTeamPopup && (
           <motion.div
@@ -139,7 +138,7 @@ const Body = () => {
       </AnimatePresence>
 
       {/* ✅ Main Body */}
-      <div ref={bodyRef} className="body-content px-4 md:px-15 lg:px-15 xl:px-30 2xl:px-40 relative min-h-screen flex flex-col  transition-all duration-700 ease-out w-full pt-[6vw]">
+      <Container ref={bodyRef} className="body-content relative min-h-screen flex flex-col  transition-all duration-700 ease-out w-full pt-[6vw]">
         {/* Sidebar Nav */}
         <AnimatePresence>
           {!isMobile && showSideNav && (
@@ -279,7 +278,7 @@ const Body = () => {
             </div>
           </section>
         </div>
-      </div>
+      </Container>
     </>
   );
 };

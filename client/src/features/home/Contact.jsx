@@ -5,6 +5,8 @@ import PhoneInput from "react-phone-input-2";
 import "react-phone-input-2/lib/style.css";
 import { useFormSubmit } from "../../hooks/useFormSubmit";
 import { useViewport } from "../../hooks/useViewport";
+import { PAGE_GUTTER } from "../../components/ui/Container";
+import { SubmitButton } from "../../components/ui/SubmitButton";
 
 const EMPTY = {
   name: "",
@@ -37,15 +39,15 @@ const Contact = () => {
   return (
     <>
       <div
-        className="
+        className={`
           w-full 
           flex flex-col-reverse   md:flex-row 
           justify-center items-center md:items-start
           mt-[10vh] md:mt-[11vh]
           [@media(min-width:2000px)]:mt-[100px]
           gap-[5vw] md:gap-0
-          px-4 md:px-15 lg:px-15 xl:px-30 2xl:px-40
-        "
+          ${PAGE_GUTTER}
+        `}
       >
         <div
           className="
@@ -235,12 +237,10 @@ const Contact = () => {
             ></textarea>
           </form>
           <div className="relative flex justify-center">
-            <button
-              type="button"
+            <SubmitButton
+              filled={isFilled}
               onClick={handleSubmit}
-              className={`${
-                isFilled ? "active-btn" : "rotating-btn"
-              } w-[clamp(200px,60vw,300px)] h-[clamp(40px,5vh,60px)]
+              className={`w-[clamp(200px,60vw,300px)] h-[clamp(40px,5vh,60px)]
      md:w-[40vw] text-white 2xl:w-[24vw] md:h-[clamp(40px,4vh,60px)]
      lg:h-[clamp(50px,5vh,60px)] 2xl:h-[clamp(40px,8vh,60px)]
      mx-auto mt-[clamp(10px,2vw,20px)]
@@ -248,7 +248,7 @@ const Contact = () => {
      2xl:text-[1.5rem] popins rounded-[8px] font-poppins font-normal`}
             >
               Get in Touch
-            </button>
+            </SubmitButton>
           </div>
         </div>
       </div>

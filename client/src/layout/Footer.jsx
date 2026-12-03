@@ -13,6 +13,7 @@ import {
   Instagram,
   Linkedin,
 } from "lucide-react";
+import { PAGE_GUTTER } from "../components/ui/Container";
 
 const Footer = () => {
   const [email, setEmail] = useState("");
@@ -45,7 +46,7 @@ const Footer = () => {
   return (
     <>
       <motion.footer
-        className="w-full px-4 md:px-15 lg:px-15 xl:px-30 2xl:px-40 py-10 mt-20 sm:mt-32 bg-transparent"
+        className={`w-full ${PAGE_GUTTER} py-10 mt-20 sm:mt-32 bg-transparent`}
         variants={container}
         initial="hidden"
         whileInView="show"
