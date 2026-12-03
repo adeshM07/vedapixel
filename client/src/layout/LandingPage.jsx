@@ -11,7 +11,8 @@ import "../CSS/ServiceInfoPage.css";
 import MainSection from "../pages/MainSection";
 import ScrollToTop from "./ScrollToTop";
 import { lazy, Suspense } from "react";
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route, useLocation } from "react-router-dom";
+import ErrorBoundary from "../components/common/ErrorBoundary";
 import AnalyticsTracker from "../components/common/AnalyticsTracker";
 
 // Home stays eager (first paint); every other route is split into its own chunk.
@@ -27,6 +28,8 @@ const NotFound = lazy(() => import("../pages/NotFound"));
 const RouteFallback = () => <div className="min-h-[100vh]" aria-hidden="true" />;
 
 const LandingPage = () => {
+  const { pathname } = useLocation();
+
   return (
     <>
       <div>
@@ -36,6 +39,7 @@ const LandingPage = () => {
 
         <div className="w-full pt-[32px] h-fit">
           <AnalyticsTracker />
+          <ErrorBoundary resetKey={pathname}>
           <Suspense fallback={<RouteFallback />}>
           <Routes>
             <Route path="/" element={<MainSection />} />
@@ -49,6 +53,7 @@ const LandingPage = () => {
             <Route path="*" element={<NotFound />} />
           </Routes>
           </Suspense>
+          </ErrorBoundary>
         </div>
 
         <Footer />
