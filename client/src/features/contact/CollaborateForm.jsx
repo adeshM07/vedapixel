@@ -1,5 +1,4 @@
-import { useRef, useState } from "react";
-import toast from "react-hot-toast";
+import { useFormSubmit } from "../../hooks/useFormSubmit";
 import { useViewport } from "../../hooks/useViewport";
 import PhoneInput from "react-phone-input-2";
 import { submitCollaborate } from "../../services/forms";
@@ -15,42 +14,20 @@ const EMPTY = {
 
 const CollaborateForm = () => {
   const windowWidth = useViewport((w) => w);
-  const [collabForm, setCollabForm] = useState(EMPTY);
+  const {
+    values: collabForm,
+    handleChange: handleCollabChange,
+    setField,
+    submit: submitCollabForm,
+  } = useFormSubmit({
+    initialValues: EMPTY,
+    getMissingFields: missingContactFields,
+    send: submitCollaborate,
+    successMessage: "Collaborate form submitted successfully!",
+    errorMessage: "Error submitting collaborate form!",
+    missingToastOptions: { duration: 3000 },
+  });
   const collabFilled = isContactFormFilled(collabForm);
-  // Blocks a second click while a request is still in flight.
-  const sendingCollabRef = useRef(false);
-
-  const handleCollabChange = (e) => {
-    setCollabForm({ ...collabForm, [e.target.name]: e.target.value });
-  };
-
-  // ===== SEND COLLABORATE FORM =====
-  const submitCollabForm = async () => {
-    if (sendingCollabRef.current) return;
-
-    const missingFields = missingContactFields(collabForm);
-
-    if (missingFields.length > 0) {
-      toast.error(`Please fill: ${missingFields.join(", ")}`, {
-        duration: 3000,
-      });
-      return;
-    }
-
-    sendingCollabRef.current = true;
-    try {
-      await submitCollaborate(collabForm);
-
-      toast.success("Collaborate form submitted successfully!");
-
-      setCollabForm(EMPTY);
-    } catch (error) {
-      console.error(error);
-      toast.error("Error submitting collaborate form!");
-    } finally {
-      sendingCollabRef.current = false;
-    }
-  };
 
   return (
     <>
@@ -112,10 +89,7 @@ rounded-[clamp(4px,1vw,10px)] [@media(min-width:1280px)_and_(max-width:1281px)]:
               country={"in"} // 🇮🇳 Default country
               value={collabForm.contact}
               onChange={(value) => {
-                setCollabForm({
-                  ...collabForm,
-                  contact: value,
-                });
+                setField("contact", value);
               }}
               inputProps={{
                 name: "contact",

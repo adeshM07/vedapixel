@@ -1,5 +1,4 @@
-import { useRef, useState } from "react";
-import toast from "react-hot-toast";
+import { useFormSubmit } from "../../hooks/useFormSubmit";
 import { useViewport } from "../../hooks/useViewport";
 import PhoneInput from "react-phone-input-2";
 import { submitCareer } from "../../services/forms";
@@ -16,41 +15,19 @@ const EMPTY = {
 
 const CareerForm = () => {
   const windowWidth = useViewport((w) => w);
-  const [careerForm, setCareerForm] = useState(EMPTY);
+  const {
+    values: careerForm,
+    handleChange: handleCareerChange,
+    setField,
+    submit: submitCareerForm,
+  } = useFormSubmit({
+    initialValues: EMPTY,
+    getMissingFields: missingCareerFields,
+    send: submitCareer,
+    successMessage: "Career form submitted successfully!",
+    errorMessage: "Error submitting career form!",
+  });
   const careerFilled = isCareerFormFilled(careerForm);
-  // Blocks a second click while a request is still in flight.
-  const sendingCareerRef = useRef(false);
-
-  const handleCareerChange = (e) => {
-    setCareerForm({ ...careerForm, [e.target.name]: e.target.value });
-  };
-
-  // ===== SEND CAREER FORM =====
-  const submitCareerForm = async (e) => {
-    e.preventDefault();
-    if (sendingCareerRef.current) return;
-
-    const missingFields = missingCareerFields(careerForm);
-
-    if (missingFields.length > 0) {
-      toast.error(`Please fill: ${missingFields.join(", ")}`);
-      return;
-    }
-
-    sendingCareerRef.current = true;
-    try {
-      await submitCareer(careerForm);
-
-      toast.success("Career form submitted successfully!");
-
-      setCareerForm(EMPTY);
-    } catch (error) {
-      console.error(error);
-      toast.error("Error submitting career form!");
-    } finally {
-      sendingCareerRef.current = false;
-    }
-  };
 
   return (
     <>
@@ -96,10 +73,7 @@ rounded-md md:rounded-[10px] w-[100%] sm:w-[47%]  md:w-[47%]
               country={"in"} // 🇮🇳 Default to India
               value={careerForm.contact}
               onChange={(value) => {
-                setCareerForm({
-                  ...careerForm,
-                  contact: value,
-                });
+                setField("contact", value);
               }}
               enableSearch={false}
               countryCodeEditable={false}
@@ -167,7 +141,7 @@ rounded-md md:rounded-[10px] w-[100%] sm:w-[47%]  md:w-[47%]
               onChange={(e) => {
                 const file = e.target.files[0];
                 if (!file) return;
-                setCareerForm({ ...careerForm, resume: file });
+                setField("resume", file);
               }}
             />
 

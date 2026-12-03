@@ -3,63 +3,36 @@ import { isContactFormFilled, missingContactFields } from "../../lib/formValidat
 import "../../CSS/Body.css";
 import PhoneInput from "react-phone-input-2";
 import "react-phone-input-2/lib/style.css";
-import { useState, useRef } from "react";
-import toast from "react-hot-toast";
+import { useFormSubmit } from "../../hooks/useFormSubmit";
 import { useViewport } from "../../hooks/useViewport";
 
+const EMPTY = {
+  name: "",
+  company: "",
+  email: "",
+  contact: "+91",
+  idea: "",
+};
+
 const Contact = () => {
-  const [formData, setFormData] = useState({
-    name: "",
-    company: "",
-    email: "",
-    contact: "+91",
-    idea: "",
+  const {
+    values: formData,
+    handleChange,
+    setField,
+    submit: handleSubmit,
+  } = useFormSubmit({
+    initialValues: EMPTY,
+    getMissingFields: missingContactFields,
+    send: submitHomeContact,
+    successMessage: "Form submitted successfully!",
+    errorMessage: "Something went wrong!",
+    missingToastOptions: { duration: 3000 },
   });
-
-  // Blocks a second click while a request is still in flight.
-  const sendingRef = useRef(false);
-
-  const handleSubmit = async () => {
-    if (sendingRef.current) return;
-
-    const missingFields = missingContactFields(formData);
-
-    if (missingFields.length > 0) {
-      toast.error(`Please fill: ${missingFields.join(", ")}`, {
-        duration: 3000,
-      });
-      return;
-    }
-
-    sendingRef.current = true;
-    try {
-      await submitHomeContact(formData);
-
-      toast.success("Form submitted successfully!");
-
-      setFormData({
-        name: "",
-        company: "",
-        email: "",
-        contact: "+91",
-        idea: "",
-      });
-    } catch (err) {
-      console.error(err);
-      toast.error("Something went wrong!");
-    } finally {
-      sendingRef.current = false;
-    }
-  };
 
   const windowWidth = useViewport((w) => w);
 
   const isFilled = isContactFormFilled(formData);
 
-  const handleChange = (e) => {
-    const { name, value } = e.target;
-    setFormData({ ...formData, [name]: value });
-  };
 
   return (
     <>
@@ -181,10 +154,7 @@ const Contact = () => {
                   country={"in"}
                   value={formData.contact}
                   onChange={(value) => {
-                    setFormData((prev) => ({
-                      ...prev,
-                      contact: value,
-                    }));
+                    setField("contact", value);
                   }}
                   countryCodeEditable={false}
                   enableSearch={false}
