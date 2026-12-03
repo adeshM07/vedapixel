@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import HeroBackground from "./HeroBackground";
 
 /**
  * React re-creation of the Framer-exported intro (`public/framerFace.html`).
@@ -60,6 +61,7 @@ const HeroIntro = ({ onEnd }) => {
 
   return (
     <div style={{ position: "relative", width: "100%", height: "100%", background: "#101820", overflow: "hidden" }}>
+      <HeroBackground />
       {desktop ? (
         <video
           ref={videoRef}
@@ -68,10 +70,10 @@ const HeroIntro = ({ onEnd }) => {
           muted
           playsInline
           aria-hidden="true"
-          style={{ ...fill, objectFit: "cover" }}
+          style={{ ...fill, objectFit: "cover", zIndex: 1 }}
         />
       ) : (
-        <img src="/gifMobile.gif" alt="" aria-hidden="true" style={{ ...fill, objectFit: "contain", pointerEvents: "none" }} />
+        <img src="/gifMobile.gif" alt="" aria-hidden="true" style={{ ...fill, objectFit: "contain", pointerEvents: "none", zIndex: 1 }} />
       )}
     </div>
   );

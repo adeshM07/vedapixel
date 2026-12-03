@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import "../../CSS/Face.css";
 import { motion, useTransform } from "framer-motion";
+import HeroIntro from "./HeroIntro";
 
 const Face = ({ scrollProgress }) => {
   const [deviceType, setDeviceType] = useState("desktop");
@@ -30,10 +31,8 @@ const Face = ({ scrollProgress }) => {
     >
       {/* ✅ Responsive Framer design embed */}
       <div className="relative  w-full h-full flex justify-center items-center">
-        <iframe
-          src="/framerFace.html"
-          title="Framer Face"
-          className="absolute border-none"
+        <div
+          className="absolute"
           style={{
             width: "100%",
             height: "100%",
@@ -45,7 +44,9 @@ const Face = ({ scrollProgress }) => {
                 ? "scale(1.2)"
                 : "scale(1)",
           }}
-        />
+        >
+          <HeroIntro />
+        </div>
       </div>
     </motion.div>
   );
