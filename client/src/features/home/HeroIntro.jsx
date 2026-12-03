@@ -11,17 +11,14 @@ import { useViewport } from "../../hooks/useViewport";
  *   - viewport <  1024px  -> /gifMobile.gif   (object-fit: contain)
  * Here the mobile clip is /heroMobile.webp: the same GIF re-encoded as an
  * animated WebP (keeps transparency, about 5.6 MB instead of 19.4 MB).
- * The original tells its parent the intro is over with
- * `{ type: "INTRO_VIDEO_ENDED" }`: 1s after the video ends, and also from a
- * 9s timer (the GIF length). Base.jsx listens for that message on `window`.
+ * The intro is over 1s after the video ends, or after 9s (the GIF length),
+ * whichever comes first.
  *
- * This component keeps the same breakpoint, timing and message, but needs no
- * iframe and no third-party Framer scripts. Face.jsx renders it. The message
- * is sent once per mount.
+ * This component keeps the same breakpoint and timing, but needs no iframe
+ * and no third-party Framer scripts.
  *
  * Props:
- *   onEnd  optional callback; when omitted the same window message as the
- *          original is posted, so Base.jsx works unchanged.
+ *   onEnd  called once per mount when the intro is over.
  */
 const DESKTOP_MIN = 1024;
 const GIF_DURATION_MS = 9000;
@@ -41,8 +38,7 @@ const HeroIntro = ({ onEnd }) => {
     const signal = () => {
       if (signalledRef.current) return;
       signalledRef.current = true;
-      if (endRef.current) endRef.current();
-      else window.postMessage({ type: "INTRO_VIDEO_ENDED" }, "*");
+      endRef.current?.();
     };
     const timers = [setTimeout(signal, GIF_DURATION_MS)];
     const video = videoRef.current;

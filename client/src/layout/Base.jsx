@@ -45,33 +45,28 @@ const Base = () => {
     }
   }, [location.pathname]);
 
-  useEffect(() => {
-    const handleMessage = (event) => {
-      if (event.data?.type === "INTRO_VIDEO_ENDED") {
-        // ❌ If user already scrolled → DO NOTHING
-        if (userScrolled) return;
+  // Called by the hero when the intro finishes.
+  const handleIntroEnd = () => {
+    // ❌ If user already scrolled → DO NOTHING
+    if (userScrolled) return;
 
-        const targetY = landingRef.current.offsetTop;
+    const targetY = landingRef.current.offsetTop;
 
-        animate(window.scrollY, targetY, {
-          duration: 2.3,
-          ease: [0.22, 1, 0.36, 1],
-          onUpdate: (v) => window.scrollTo(0, v),
-        });
+    animate(window.scrollY, targetY, {
+      duration: 2.3,
+      ease: [0.22, 1, 0.36, 1],
+      onUpdate: (v) => window.scrollTo(0, v),
+    });
 
-        setShowWhatsapp(true);
-      }
-    };
+    setShowWhatsapp(true);
+  };
 
-    window.addEventListener("message", handleMessage);
-    return () => window.removeEventListener("message", handleMessage);
-  }, [userScrolled]);
 
   return (
     <div className="bg-[#101820]  lg:w-full h-fit relative">
       {location.pathname === "/" && (
         <div className="sticky top-0 z-10 ">
-          <Face scrollProgress={scrollYProgress} />
+          <Face scrollProgress={scrollYProgress} onIntroEnd={handleIntroEnd} />
         </div>
       )}
 

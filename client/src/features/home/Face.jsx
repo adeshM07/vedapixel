@@ -3,7 +3,7 @@ import { motion, useTransform } from "framer-motion";
 import HeroIntro from "./HeroIntro";
 import { useViewport } from "../../hooks/useViewport";
 
-const Face = ({ scrollProgress }) => {
+const Face = ({ scrollProgress, onIntroEnd }) => {
   const deviceType = useViewport((w) =>
     w < 768 ? "mobile" : w < 1024 ? "tablet" : "desktop"
   );
@@ -37,7 +37,7 @@ const Face = ({ scrollProgress }) => {
                 : "scale(1)",
           }}
         >
-          <HeroIntro />
+          <HeroIntro onEnd={onIntroEnd} />
         </div>
       </div>
     </motion.div>
