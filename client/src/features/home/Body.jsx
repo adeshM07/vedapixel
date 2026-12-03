@@ -8,6 +8,7 @@ import adesh from "../../assets/adesh.png";
 import susmita from "../../assets/adesh.png";
 import shruti from "../../assets/adesh.png";
 import { Link } from "react-router-dom";
+import SectionWrapper from "../../components/common/SectionWrapper";
 import { useSmoothVisibility } from "../../hooks/useSmoothVisibility";
 import { useViewport } from "../../hooks/useViewport";
 import { useActiveSection } from "../../hooks/useActiveSection";
@@ -61,6 +62,8 @@ const Body = () => {
         />
         <link rel="canonical" href="https://vedapixel.com" />
       </Helmet> */}
+      {/* Empty on purpose: it takes one flex gap, which sets the space above the content. */}
+      <SectionWrapper></SectionWrapper>
       <AnimatePresence>
         {showTeamPopup && (
           <motion.div
