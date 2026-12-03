@@ -3,8 +3,11 @@ import { motion, type Variants } from "framer-motion";
 import aboutImg from "../../assets/aboutEntireSectionImg.webp";
 import SectionWrapper from "../../components/common/SectionWrapper";
 import { Helmet } from "react-helmet-async";
+import { useViewport } from "../../hooks/useViewport";
+import MobileAbout from "./MobileAbout";
 
 const AboutPage = () => {
+  const isPhone = useViewport((w) => w < 768);
 
 
 
@@ -49,6 +52,9 @@ const AboutPage = () => {
           content="Learn about Vedapixel, our mission, vision and expertise in delivering scalable web, app and digital solutions for modern businesses."
         />
       </Helmet>
+      {isPhone ? (
+        <MobileAbout />
+      ) : (
       <SectionWrapper>
         <div
           id="about"
@@ -98,6 +104,7 @@ const AboutPage = () => {
           {/* --- Background + Boxes Section --- */}
         </div>
       </SectionWrapper>
+      )}
     </>
   );
 };

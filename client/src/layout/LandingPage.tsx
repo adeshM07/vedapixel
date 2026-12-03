@@ -30,7 +30,7 @@ const RouteFallback = () => <div className="min-h-[100vh]" aria-hidden="true" />
 const LandingPage = () => {
   const { pathname } = useLocation();
   // Pages with a phone design of their own handle their top and bottom spacing there.
-  const phoneDesign = pathname === "/" || /^\/service/i.test(pathname);
+  const phoneDesign = /^\/($|service|about|contactus|faqs|blogs)/i.test(pathname);
 
   return (
     <>
