@@ -8,13 +8,15 @@ import HeroBackground from "./HeroBackground";
  * z-index 9999 above the Framer grid/blob layer, so only the clip is visible.
  *   - viewport >= 1024px  -> /landscape.webm  (muted, autoplay, no loop, ~8s)
  *   - viewport <  1024px  -> /gifMobile.gif   (object-fit: contain)
+ * Here the mobile clip is /heroMobile.webp: the same GIF re-encoded as an
+ * animated WebP (keeps transparency, about 5.6 MB instead of 19.4 MB).
  * The original tells its parent the intro is over with
  * `{ type: "INTRO_VIDEO_ENDED" }`: 1s after the video ends, and also from a
  * 9s timer (the GIF length). Base.jsx listens for that message on `window`.
  *
- * This component keeps the same media, breakpoint, timing and message, but
- * needs no iframe and no third-party Framer scripts. It is NOT wired in yet;
- * the original Face.jsx + framerFace.html remain the live hero.
+ * This component keeps the same breakpoint, timing and message, but needs no
+ * iframe and no third-party Framer scripts. Face.jsx renders it. The message
+ * is sent once per mount.
  *
  * Props:
  *   onEnd  optional callback; when omitted the same window message as the
@@ -43,9 +45,13 @@ const HeroIntro = ({ onEnd }) => {
   const videoRef = useRef(null);
   const endRef = useRef(onEnd);
   endRef.current = onEnd;
+  // Both the 9s timer and the video's `ended` can fire; signal only once.
+  const signalledRef = useRef(false);
 
   useEffect(() => {
     const signal = () => {
+      if (signalledRef.current) return;
+      signalledRef.current = true;
       if (endRef.current) endRef.current();
       else window.postMessage({ type: "INTRO_VIDEO_ENDED" }, "*");
     };
@@ -73,7 +79,7 @@ const HeroIntro = ({ onEnd }) => {
           style={{ ...fill, objectFit: "cover", zIndex: 1 }}
         />
       ) : (
-        <img src="/gifMobile.gif" alt="" aria-hidden="true" style={{ ...fill, objectFit: "contain", pointerEvents: "none", zIndex: 1 }} />
+        <img src="/heroMobile.webp" alt="" aria-hidden="true" style={{ ...fill, objectFit: "contain", pointerEvents: "none", zIndex: 1 }} />
       )}
     </div>
   );

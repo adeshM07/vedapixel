@@ -54,6 +54,13 @@ const Blobs = () => {
     let raf;
     let last = performance.now();
     const draw = (now) => {
+      raf = requestAnimationFrame(draw);
+      // The sticky hero is fully covered once the page has scrolled one screen;
+      // skip the (blurred, GPU-heavy) repaint until it is visible again.
+      if (window.scrollY >= window.innerHeight - 2) {
+        last = now;
+        return;
+      }
       const k = Math.min((now - last) / 16.667, 3);
       last = now;
       ctx.clearRect(0, 0, w, h);
@@ -71,7 +78,6 @@ const Blobs = () => {
         ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
         ctx.fill();
       }
-      raf = requestAnimationFrame(draw);
     };
     raf = requestAnimationFrame(draw);
     const onResize = () => {
