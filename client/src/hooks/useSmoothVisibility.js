@@ -14,6 +14,11 @@ export function useSmoothVisibility(min = 100, max = 500, buffer = 60) {
 
       ticking.current = true;
       requestAnimationFrame(() => {
+        // The element may have unmounted since the scroll event.
+        if (!ref.current) {
+          ticking.current = false;
+          return;
+        }
         const top = ref.current.getBoundingClientRect().top;
 
         // Add a small buffer to prevent flicker

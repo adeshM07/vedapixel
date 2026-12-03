@@ -1,9 +1,7 @@
-// pages/Body.jsx
-import { useEffect, useState, useRef } from "react";
+// Home page body: composes the sections. The team popup and team section live here.
+import { useState, useRef, useMemo } from "react";
 import "../../CSS/Body.css";
 import { motion, AnimatePresence } from "framer-motion";
-import MarqueeRow from "./MarqueeRow";
-import { marqueeRowA, marqueeRowB, marqueeRowC } from "../../content/marquee";
 import { Helmet } from "react-helmet-async";
 import profileImg from "../../assets/profileImg.png";
 import adesh from "../../assets/adesh.png";
@@ -11,182 +9,36 @@ import susmita from "../../assets/adesh.png";
 import shruti from "../../assets/adesh.png";
 import { Link } from "react-router-dom";
 import SectionWrapper from "../../components/common/SectionWrapper";
-import { steps } from "../../content/process";
-import { heroWords } from "../../content/home";
 import { useSmoothVisibility } from "../../hooks/useSmoothVisibility";
-import { useRotatingWord } from "../../hooks/useRotatingWord";
-import { useActiveProcessStep } from "../../hooks/useActiveProcessStep";
-import { useProcessStepHighlight } from "../../hooks/useProcessStepHighlight";
 import { useViewport } from "../../hooks/useViewport";
+import { useActiveSection } from "../../hooks/useActiveSection";
+import { useSideNavVisibility } from "../../hooks/useSideNavVisibility";
+import SideNav from "./sections/SideNav";
+import AimSection from "./sections/AimSection";
+import ServicesSection from "./sections/ServicesSection";
+import ProcessSection from "./sections/ProcessSection";
 
 const Body = () => {
-  const [showBody, setShowBody] = useState(false);
-  const [activeSection, setActiveSection] = useState("about");
-  const [, setNavOpacity] = useState(1);
   const [showTeamPopup, setShowTeamPopup] = useState(false);
-  const isMobile = useViewport((w) => w < 768);
   const [isDisabled, setIsDisabled] = useState(false);
+  const isMobile = useViewport((w) => w < 768);
+  const navTop = useViewport((w) => (w >= 1024 ? "180px" : "280px"));
 
+  const bodyRef = useRef(null);
   const aboutRef = useRef(null);
   const servicesRef = useRef(null);
   const processRef = useRef(null);
   const teamRef = useRef(null);
+  const sections = useMemo(
+    () => ({ about: aboutRef, services: servicesRef, process: processRef, team: teamRef }),
+    []
+  );
 
-  const [aimTitleRef, aimVisible] = useSmoothVisibility(120, 600);
-  const [servicesTitleRef, servicesVisible] = useSmoothVisibility(120, 600);
   const [teamTitleRef, teamVisible] = useSmoothVisibility(120, 600);
-
-  useEffect(() => {
-    const sections = [
-      { id: "about", ref: aboutRef },
-      { id: "services", ref: servicesRef },
-      { id: "process", ref: processRef },
-      { id: "team", ref: teamRef },
-    ];
-
-    const handleScroll = () => {
-      const viewportHeight = window.innerHeight;
-
-      let maxVisibleHeight = 0;
-      let currentSection = "about";
-
-      sections.forEach(({ id, ref }) => {
-        const element = ref.current;
-        if (!element) return;
-        const rect = element.getBoundingClientRect();
-
-        const visibleHeight =
-          Math.min(rect.bottom, viewportHeight) - Math.max(rect.top, 0);
-
-        if (
-          visibleHeight > maxVisibleHeight &&
-          visibleHeight > viewportHeight * 0.15
-        ) {
-          maxVisibleHeight = visibleHeight;
-          currentSection = id;
-        }
-      });
-
-      setActiveSection(currentSection);
-    };
-
-    window.addEventListener("scroll", handleScroll);
-    handleScroll(); // run once on load
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  // ✅ Show sidebar nav after section enters viewport
-  // ✅ Hybrid: reliable + context-aware nav visibility
-  useEffect(() => {
-    const bodySection = document.querySelector(".body-content");
-    if (!bodySection) return;
-
-    const handleObserverUpdate = (entries) => {
-      const entry = entries[0];
-      const width = window.innerWidth;
-      let visible = false;
-
-      // fix: ensure bounding rect is calculated correctly
-      const rect = entry.target.getBoundingClientRect();
-      const isInView = rect.top < window.innerHeight - 110 && rect.bottom > 450;
-
-      if (width >= 1024) {
-        // 💻 Laptop/Desktop → keep nav visible slightly longer (for "Our Process")
-        visible =
-          entry.isIntersecting && isInView && entry.intersectionRatio > 0.05;
-      } else if (width >= 768 && width < 1024) {
-        // 📱 Tablet → extend range too
-        visible =
-          entry.isIntersecting && isInView && entry.intersectionRatio > 0.1;
-      } else {
-        // 📲 Mobile → hidden anyway
-        visible = false;
-      }
-
-      setShowBody(visible);
-    };
-
-    // fix: use multiple thresholds + rootMargin to increase sensitivity
-    const observer = new IntersectionObserver(handleObserverUpdate, {
-      root: null,
-      rootMargin: "0px 0px -10% 0px", // extend detection a little before it leaves view
-      threshold: Array.from({ length: 21 }, (_, i) => i * 0.05),
-    });
-
-    observer.observe(bodySection);
-
-    // immediate check on mount (helps GitHub/SSR environments)
-    const rect = bodySection.getBoundingClientRect();
-    if (rect.top < window.innerHeight && rect.bottom > 0) {
-      setShowBody(true);
-    }
-
-    return () => observer.disconnect();
-  }, []);
-
-  // ✅ Sidebar positioning
-  const navTop = useViewport((w) => (w >= 1024 ? "180px" : "280px"));
-
-  // ✅ Nav item animation
-  const navItem = (id, label) => {
-    const isActive = activeSection === id;
-    return (
-      <motion.p
-        onClick={() =>
-          document
-            .getElementById(id)
-            ?.scrollIntoView({ behavior: "smooth", block: "center" })
-        }
-        className="font-poppins   relative cursor-pointer pl-3 lg:pl-1 md:text-[18px] lg:text-[24px] 2xl:text-[24px] flex items-center transition-all duration-300"
-        animate={{
-          color: isActive ? "#b19cd9" : "#d1d5db",
-          x: isActive ? 4 : 0,
-        }}
-        transition={{ duration: 0.4, ease: "easeInOut" }}
-      >
-        <motion.span
-          className="absolute border-2 -left-1 top-1/2 -translate-y-1/2 bg-[#b19cd9] rounded-full"
-          initial={{ height: 0, opacity: 0 }}
-          animate={{
-            height: isActive ? "100%" : 0,
-            width: isActive ? "3px" : 0,
-            opacity: isActive ? 1 : 0,
-          }}
-          transition={{ duration: 0.4, ease: "easeInOut" }}
-        />
-        {label}
-      </motion.p>
-    );
-  };
-
-  const currentWord = useRotatingWord(heroWords, 1400);
-  const activeStep = useActiveProcessStep(isMobile);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      const teamSection = teamRef.current;
-      if (!teamSection) return;
-
-      const rect = teamSection.getBoundingClientRect();
-
-      // 👇 Keep nav fully visible until Team section's top < 100px
-      if (rect.top > 100) {
-        setNavOpacity(1); // fully visible
-      } else if (rect.top > 0) {
-        // start fading gradually between 100px → 0px
-        const progress = rect.top / 100; // normalize 1 → 0
-        setNavOpacity(Math.max(0, Math.min(1, progress)));
-      } else {
-        setNavOpacity(0); // completely hidden after top passes 0
-      }
-    };
-
-    window.addEventListener("scroll", handleScroll);
-    handleScroll();
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  useProcessStepHighlight();
+  const activeSection = useActiveSection(sections, "about");
+  const showSideNav = useSideNavVisibility(bodyRef);
+  const scrollToSection = (id) =>
+    sections[id].current?.scrollIntoView({ behavior: "smooth", block: "center" });
 
   return (
     <>
@@ -287,373 +139,19 @@ const Body = () => {
       </AnimatePresence>
 
       {/* ✅ Main Body */}
-      <div className="body-content px-4 md:px-15 lg:px-15 xl:px-30 2xl:px-40 relative min-h-screen flex flex-col  transition-all duration-700 ease-out w-full pt-[6vw]">
+      <div ref={bodyRef} className="body-content px-4 md:px-15 lg:px-15 xl:px-30 2xl:px-40 relative min-h-screen flex flex-col  transition-all duration-700 ease-out w-full pt-[6vw]">
         {/* Sidebar Nav */}
-
         <AnimatePresence>
-          {!isMobile && showBody && (
-            <motion.nav
-              className="text-white flex     flex-col  gap-[15px] [@media(min-width:2000px)]:gap-[32px] 2xl:gap-[15px]"
-              style={{
-                position: "fixed",
-                top: navTop,
-                zIndex: 50,
-              }}
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -30 }}
-              transition={{ duration: 0.6, ease: "easeInOut" }}
-            >
-              {navItem("about", "Our Aim")}
-              {navItem("services", "Our Services")}
-              {navItem("process", "Our Process")} {/* ✅ Added this line */}
-              {navItem("team", "Ready to Begin?")}
-            </motion.nav>
+          {!isMobile && showSideNav && (
+            <SideNav activeSection={activeSection} onSelect={scrollToSection} top={navTop} />
           )}
         </AnimatePresence>
 
         {/* ✅ Content */}
         <div className="flex   flex-col gap-[3rem] w-full place-items-end">
-          {/* --- Our Aim --- */}
-          <section
-            id="about"
-            ref={aboutRef}
-            className="flex flex-col  gap-[16px] mt-[7vw]"
-          >
-            {isMobile && (
-              <motion.p
-                ref={aimTitleRef}
-                animate={{
-                  opacity: aimVisible ? 1 : 0,
-                  y: aimVisible ? 0 : 25,
-                  scale: aimVisible ? 1 : 0.97,
-                }}
-                transition={{ duration: 0.5, ease: "easeOut" }}
-                className="relative my-[30px] text-center text-[clamp(1.3rem,4vw,2rem)] font-semibold
-                  bg-gradient-to-r from-[#C7B9F6] via-[#A699D9] to-[#6A6185]
-                  bg-clip-text text-transparent inline-block"
-              >
-                Our Aim
-                <motion.span
-                  className="absolute left-1/2 -translate-x-1/2 bottom-[-5px] h-[2px] w-[25%]
-                 bg-gradient-to-r from-[#C7B9F6] via-[#A699D9] to-[#6A6185] rounded-full"
-                  initial={{ scaleX: 0, opacity: 0 }}
-                  whileInView={{ scaleX: 1, opacity: 1 }}
-                  transition={{ duration: 0.6, ease: "easeOut", delay: 0.1 }}
-                  viewport={{ once: false, amount: 0.4 }}
-                />
-              </motion.p>
-            )}
-            <p className="text-white font-garotaSans font-normal   [@media(min-width:300px)_and_(max-width:410px)]:text-[19px]  text-[24px]   md:text-[28px] lg:text-[2.2rem] xl:text-[2.7rem] 2xl:text-[3rem] leading-tight">
-              Building Scalable Digital Products That
-              <br className="hidden sm:block" /> Solve real Business Problems
-              systems that <br className="hidden sm:block" />
-              <span
-                id="tag"
-                className=" relative  inline-block align-baseline text-[#b19cd9]  overflow-hidden"
-                style={{
-                  display: "inline-flex",
-                  verticalAlign: "baseline",
-                  height: "1.3em",
-                }}
-              >
-                <AnimatePresence mode="wait">
-                  <motion.span
-                    key={currentWord}
-                    initial={{ y: "100%", opacity: 0 }}
-                    animate={{ y: "-0%", opacity: 1 }}
-                    exit={{ y: "-100%", opacity: 0 }}
-                    transition={{ duration: 0.3, ease: "easeIn" }}
-                    className="inline-block"
-                    style={{
-                      whiteSpace: "nowrap",
-                    }}
-                  >
-                    {currentWord}
-                  </motion.span>
-                </AnimatePresence>
-              </span>
-            </p>
-            <p className="about-card-desc [@media(min-width:300px)_and_(max-width:410px)]:text-[10px] text-[#C8C1C1] text-[15px] md:text-[16px] lg:text-[0.9rem]  2xl:text-[1.5rem]">
-              Vedapixel Tech Solutions is a product-focused technology
-              <br className="hidden sm:block" />
-              studio delivering web platforms, mobile apps , and intelligent
-              systems for
-              <br className="hidden sm:block" />
-              startups and enterprises
-            </p>
-            <div className="relative inline-block">
-              <Link to="/contactus">
-                <button
-                  className="rotating-btn relative text-[#b19cd9] font-garota text-[0.7rem] md:text-[1.5rem] rounded-md px-3 py-2 md:px-6 md:py-3 overflow-hidden hover:from-[#6A6185] hover:to-[#B19CD9]
-             hover:text-white hover:shadow-[0_0_15px_rgba(177,156,217,0.4)]
-             hover:-translate-y-1"
-                >
-                  Start Project
-                </button>
-              </Link>
-            </div>
-          </section>
-
-          {/* --- Our Services --- */}
-          <section
-            id="services"
-            ref={servicesRef}
-            className="flex flex-col gap-[12px] mt-[7vw] [@media(min-width:300px)_and_(max-width:767px)]:w-full "
-          >
-            {isMobile && (
-              <motion.p
-                ref={servicesTitleRef}
-                animate={{
-                  opacity: servicesVisible ? 1 : 0,
-                  y: servicesVisible ? 0 : 25,
-                  scale: servicesVisible ? 1 : 0.97,
-                }}
-                transition={{ duration: 0.5, ease: "easeOut" }}
-                className=" relative  my-[30px] text-center text-[clamp(1.3rem,4vw,2rem)] font-semibold
-                  bg-gradient-to-r from-[#C7B9F6] via-[#A699D9] to-[#6A6185]
-                  bg-clip-text text-transparent inline-block"
-              >
-                Our Services
-                <motion.span
-                  className="absolute left-1/2 -translate-x-1/2 bottom-[-5px] h-[2px] w-[25%]
-                 bg-gradient-to-r from-[#C7B9F6] via-[#A699D9] to-[#6A6185] rounded-full"
-                  initial={{ scaleX: 0, opacity: 0 }}
-                  whileInView={{ scaleX: 1, opacity: 1 }}
-                  transition={{ duration: 0.6, ease: "easeOut", delay: 0.1 }}
-                  viewport={{ once: false, amount: 0.4 }}
-                />
-              </motion.p>
-            )}
-            <div className="flex flex-col md:w-[60vw]  lg:w-[60vw]  gap-3  lg:gap-4">
-              <MarqueeRow items={marqueeRowA} variant="linkSlow" reversed direction="left" duration={85} />
-              <MarqueeRow items={marqueeRowA} variant="linkSlow" reversed direction="right" duration={95} />
-              <MarqueeRow items={marqueeRowB} direction="left" duration={85} />
-              <MarqueeRow items={marqueeRowB} direction="right" duration={95} />
-              <MarqueeRow items={marqueeRowC} direction="left" duration={95} />
-            </div>
-          </section>
-
-          {/* our Process */}
-
-          {/* <section
-            id="process"
-            ref={processRef}
-            className="w-full text-white py-10 sm:py-16 px-3 sm:px-6 flex flex-col items-center lg:mt-[7vw] overflow-hidden"
-          >
-            {isMobile && (
-              <motion.p
-                animate={{
-                  opacity: 1,
-                  y: 0,
-                  scale: 1,
-                }}
-                initial={{ opacity: 0, y: 25, scale: 0.97 }}
-                transition={{ duration: 0.5, ease: "easeOut" }}
-                className="relative my-[60px] text-center text-[clamp(1.3rem,4vw,2rem)] font-semibold
-      bg-gradient-to-r from-[#C7B9F6] via-[#A699D9] to-[#6A6185]
-      bg-clip-text text-transparent inline-block"
-              >
-                Our Process
-                <motion.span
-                  className="absolute  left-1/2 -translate-x-1/2 bottom-[-5px] h-[2px] w-[105%]
-       bg-gradient-to-r from-[#C7B9F6] via-[#A699D9] to-[#6A6185] rounded-full"
-                  initial={{ scaleX: 0, opacity: 0 }}
-                  whileInView={{ scaleX: 1, opacity: 1 }}
-                  transition={{ duration: 0.6, ease: "easeOut", delay: 0.1 }}
-                  viewport={{ once: false, amount: 0.4 }}
-                />
-              </motion.p>
-            )}
-
-            <div className="relative w-full max-w-5xl">
-              <div className="absolute left-1/2 transform -translate-x-1/2 bg-[#6A6185] w-[2px] h-full"></div>
-
-              {steps.map((step, index) => (
-                <motion.div
-                  key={step.id}
-                  initial={{ opacity: 0, y: 80 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6, delay: index * 0.1 }}
-                  viewport={{ once: true }}
-                  className={`process-step relative flex flex-col md:flex-row items-center mb-10  md:mb-20 ${index % 2 === 0 ? "md:justify-start" : "md:justify-end"
-                    }`}
-                >
-                  <div
-                    className={`  relative flex w-full md:w-1/2 items-center justify-center ${index % 2 === 0
-                      ? "md:justify-end md:pr-4 lg:pr-10 text-right"
-                      : "md:justify-start md:pl-4 lg:pl-10 text-left"
-                      }`}
-                  >
-                    <motion.div
-                      className={`  absolute top-1/2 -translate-y-1/2 text-[#C8C1C1] font-semibold 
-            text-[1.6rem] sm:text-[2rem] md:text-[2.4rem]
-            ${index % 2 === 0
-                          ? "left-[calc(50%-24px)] md:left-auto md:right-[calc(100%+10px)]  border-r-[#BBABEB] "
-                          : "right-[calc(50%-24px)] md:right-auto md:left-[calc(100%+10px)]  border-l-[#BBABEB]"
-                        }`}
-                      initial={{ opacity: 0, y: 20 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      transition={{ duration: 0.5, ease: "easeOut" }}
-                    >
-                      {step.id}.
-                    </motion.div>
-
-                     <div
-                      className={` rounded-2xl p-3 sm:p-4 md:p-6 w-[70%] sm:w-[60%] md:w-full transition-all duration-500
-            ${index % 2 === 0
-                          ? "ml-[55%] text-left md:ml-0 md:text-right"
-                          : "mr-[55%] text-right md:mr-0 md:text-left"
-                        }`}
-                    >
-                      <motion.h3
-                        className="process-title text-[#C8C1C1]
-              text-[1rem] sm:text-[1.3rem] md:text-[1.5rem] lg:text-[1.7rem]
-              2xl:text-[1.9rem] font-semibold leading-snug break-words"
-                        initial={{ opacity: 0, y: 20 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.6, ease: 'easeOut' }}
-                      >
-                        {step.title}
-                      </motion.h3>
-
-                      
-                      <motion.p
-                        className="hidden md:block text-gray-200 text-[1rem] md:text-[1.1rem]
-              2xl:text-[1.2rem] leading-relaxed transition-colors duration-300"
-                        initial={{ opacity: 0, y: 10 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.7, ease: 'easeOut', delay: 0.1 }}
-                      >
-                        {step.desc}
-                      </motion.p>
-                    </div>
-                  </div>
-                </motion.div>
-              ))}
-            </div>
-          </section> */}
-
-          {isMobile ? (
-            <section
-              id="process"
-              ref={processRef}
-              className="w-full flex justify-center py-10 px-4 flex-col "
-            >
-              <div className="w-full flex flex-col gap-10 mx-auto overflow-x-hidden">
-                <motion.p
-                  animate={{
-                    opacity: 1,
-                    y: 0,
-                    scale: 1,
-                  }}
-                  className="relative my-[60px] text-center text-[clamp(1.3rem,4vw,2rem)] font-semibold
-      bg-gradient-to-r from-[#C7B9F6] via-[#A699D9] to-[#6A6185]
-      bg-clip-text text-transparent inline-block"
-                >
-                  Our Process
-                  <motion.span
-                    className="absolute  left-1/2 -translate-x-1/2 bottom-[-5px] h-[2px] w-[35%]
-       bg-gradient-to-r from-[#C7B9F6] via-[#A699D9] to-[#6A6185] rounded-full"
-                    initial={{ scaleX: 0, opacity: 0 }}
-                    whileInView={{ scaleX: 1, opacity: 1 }}
-                    transition={{ duration: 0.6, ease: "easeOut", delay: 0.1 }}
-                    viewport={{ once: false, amount: 0.4 }}
-                  />
-                </motion.p>
-                {steps.map((step, index) => (
-                  <motion.div
-                    key={step.id}
-                    className={`process-step flex flex-col gap-2 border border-[#2b2b2b] p-4 rounded-xl bg-[#101820]/40 backdrop-blur-md transition-all duration-500 `}
-                  >
-                    <p
-                      className={`process-title text-[1.4rem] font-semibold transition-all duration-500 ${
-                        index === activeStep
-                          ? "text-[#B1A2DF]"
-                          : "text-[#C8C1C1]"
-                      }`}
-                    >
-                      {step.id}. {step.title}
-                    </p>
-                    <p className="text-[#F8F9FA] text-[0.95rem] leading-relaxed">
-                      {step.desc}
-                    </p>
-                  </motion.div>
-                ))}
-              </div>
-            </section>
-          ) : (
-            <section
-              id="process"
-              ref={processRef}
-              className="w-full    text-white py-10 sm:py-16  flex flex-col items-end lg:mt-[7vw] overflow-hidden"
-            >
-              <div className="relative   w-2/3">
-                {/* center vertical line */}
-                <div className="absolute left-1/2  transform -translate-x-1/2 bg-[#6A6185] w-[1.5px] sm:w-[2px] h-full"></div>
-
-                {steps.map((step, index) => (
-                  <motion.div
-                    key={step.id}
-                    initial={{ opacity: 0, y: 80 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.6, delay: index * 0.1 }}
-                    viewport={{ once: true }}
-                    className={`process-step  relative  flex flex-col md:flex-row items-center    ${
-                      index % 2 === 0 ? "md:justify-start" : "md:justify-end"
-                    }`}
-                  >
-                    <div
-                      className={`flex border-2 border-white w-full md:w-1/2 ${
-                        index % 2 === 0
-                          ? "md:justify-end md:pr-3 sm:md:pr-4 lg:pr-12 text-right"
-                          : "md:justify-start md:pl-3 sm:md:pl-4 lg:pl-12 text-left"
-                      }`}
-                    >
-                      <div className=" rounded-2xl p-3 sm:p-4 md:p-6 w-full md:w-[100%] transition-all duration-500">
-                        <motion.h3
-                          className="process-title tracking-[1px] text-nowrap font-garotaSans [@media(min-width:2000px)]:text-[3rem]   text-[#C8C1C1] text-[1.1rem] sm:text-[1.3rem] md:text-[1.5rem] lg:text-[1.7rem] xl:text-[2rem] font-normal mb-2"
-                          initial={{ opacity: 0, y: 20 }}
-                          whileInView={{ opacity: 1, y: 0 }}
-                          transition={{ duration: 0.6, ease: "easeOut" }}
-                          viewport={{ once: false, amount: 0.4 }}
-                        >
-                          {step.title}
-                        </motion.h3>
-
-                        {/* Description hidden on mobile */}
-                        <motion.p
-                          className="hidden [@media(min-width:2000px)]:text-[1.8rem] font-garotaSans font-normal md:block text-gray-200 text-[1rem] md:text-[1.1rem] lg:text-[1.3rem]
-                           leading-tight transition-colors duration-300"
-                          initial={{ opacity: 0, y: 10 }}
-                          whileInView={{ opacity: 1, y: 0 }}
-                          transition={{
-                            duration: 0.7,
-                            ease: "easeOut",
-                            delay: 0.1,
-                          }}
-                          viewport={{ once: false, amount: 0.4 }}
-                        >
-                          {step.desc}
-                        </motion.p>
-                      </div>
-                    </div>
-
-                    {/* Step number */}
-                    <div
-                      className={`absolute about-card-desc transform -translate-y-[110%] w-8 sm:w-9 md:w-10 h-8 sm:h-9 md:h-10 flex items-center justify-center rounded-full text-[#C8C1C1] text-[2rem] sm:text-[2.5rem] md:text-[3rem] ${
-                        index % 2 === 0
-                          ? "md:left-[calc(50%+8px)]"
-                          : "md:right-[calc(50%+8px)]"
-                      }`}
-                    >
-                      {step.id}.
-                    </div>
-                  </motion.div>
-                ))}
-              </div>
-            </section>
-          )}
+          <AimSection sectionRef={aboutRef} isMobile={isMobile} />
+          <ServicesSection sectionRef={servicesRef} isMobile={isMobile} />
+          <ProcessSection sectionRef={processRef} isMobile={isMobile} />
           {/* --- Our Team --- */}
           <section
             id="team"
