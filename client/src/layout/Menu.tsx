@@ -1,18 +1,15 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import logo from "../assets/vedaPixelLogo.png";
 import { Link, useLocation } from "react-router-dom";
-import { useRef } from "react";
-import { motion, AnimatePresence, useAnimation } from "framer-motion";
+import { motion, useAnimation } from "framer-motion";
 import "../CSS/Menu.css";
 import { useViewport } from "../hooks/useViewport";
 import { PAGE_GUTTER } from "../components/ui/Container";
+import MobileHeader from "./MobileHeader";
 
 
 const Menu = () => {
-  const popupRef = useRef<HTMLDivElement>(null);
-
   const controls = useAnimation();
-  const [navPopup, setNavPopup] = useState(false);
   const isMobile = useViewport((w) => w < 768);
 
   const location = useLocation();
@@ -43,34 +40,7 @@ const Menu = () => {
     return () => window.removeEventListener("scroll", handleScroll);
   }, [controls]);
 
-  useEffect(() => {
-    const handleClickOutside = (e: Event) => {
-      if (
-        navPopup &&
-        popupRef.current &&
-        !popupRef.current.contains(e.target as Node)
-      ) {
-        setNavPopup(false);
-      }
-    };
-
-    document.addEventListener("mousedown", handleClickOutside);
-    document.addEventListener("touchstart", handleClickOutside);
-
-    return () => {
-      document.removeEventListener("mousedown", handleClickOutside);
-      document.removeEventListener("touchstart", handleClickOutside);
-    };
-  }, [navPopup]);
-
-  // ✅ Optional: auto-close navPopup when resizing above mobile width
-  useEffect(() => {
-    const handleResize = () => {
-      if (window.innerWidth >= 768) setNavPopup(false);
-    };
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
-  }, []);
+  if (isMobile) return <MobileHeader />;
 
   return (
     <>
@@ -99,40 +69,6 @@ const Menu = () => {
           </Link>
 
           {/* --- Navigation Links --- */}
-          {isMobile ? (
-            <div>
-              {navPopup ? (
-                <i
-                  className="fa-solid fa-xmark text-2xl mt-5 text-white cursor-pointer"
-                  onClick={() => setNavPopup(!navPopup)}
-                ></i>
-              ) : (
-                <div className="flex gap-4 mt-5 place-items-center">
-                  <Link to="/contactus">
-                    <motion.p
-                      className="contact-button 
-                    text-[15px]
-                  px-[clamp(6px,3vw,10px)] 
-                  py-[clamp(4px,2vw,6px)]
-                  sm:text-[clamp(11px,2vw,15px)] sm:px-[clamp(8px,2vw,12px)] sm:py-[clamp(5px,1.5vw,7px)]
-                  md:text-[clamp(13px,1.3vw,20px)] md:px-[clamp(10px,2vw,18px)] md:py-[clamp(6px,1vw,10px)]
-                  lg:text-[clamp(14px,1.2vw,22px)] lg:px-[clamp(12px,2vw,20px)] lg:py-[clamp(6px,1vw,10px)]
-                  rounded-md cursor-pointer 
-                  font-semibold tracking-wide 
-                  
-                  flex items-center justify-center"
-                    >
-                      Contact&nbsp;Us
-                    </motion.p>
-                  </Link>
-                  <i
-                    className="fa-solid fa-bars text-2xl  text-white cursor-pointer"
-                    onClick={() => setNavPopup(!navPopup)}
-                  ></i>
-                </div>
-              )}
-            </div>
-          ) : (
             <nav aria-label="Primary"
               className="nav-links 
             flex flex-wrap place-items-end justify-end 
@@ -192,59 +128,6 @@ const Menu = () => {
                 </motion.p>
               </Link>
             </nav>
-          )}
-
-          {/* --- Animated Mobile Menu Popup --- */}
-          <AnimatePresence>
-            {navPopup && (
-              <motion.div
-                ref={popupRef}
-                key="menu-popup"
-                initial={{ opacity: 0, scale: 0.9, y: -10 }}
-                animate={{
-                  opacity: 1,
-                  scale: 1,
-                  y: 0,
-                  transition: { duration: 0.45, ease: "easeOut" },
-                }}
-                exit={{
-                  opacity: 0,
-                  scale: 0.95,
-                  y: -10,
-                  transition: { duration: 0.35, ease: "easeInOut" },
-                }}
-                className="menuBar absolute right-4 w-[65%] top-24 h-[35vh] 
-                         flex flex-col text-[24px] 
-                         px-6 py-5 text-white gap-5 rounded-xl
-                         border border-white/20 shadow-lg
-                         backdrop-blur-[20px] bg-[rgba(30,30,40,0.45)]
-                         bg-gradient-to-br from-[rgba(40,40,60,0.55)] to-[rgba(20,20,30,0.25)]
-                         overflow-hidden"
-              >
-                <Link to="/" onClick={() => setNavPopup(!navPopup)}>
-                  <p className="hover:text-[#C7B9F6] cursor-pointer transition">
-                    Home
-                  </p>
-                </Link>
-                <Link to="/about" onClick={() => setNavPopup(!navPopup)}>
-                  <p className="hover:text-[#C7B9F6] cursor-pointer transition">
-                    About us
-                  </p>
-                </Link>
-                <Link to="/contactus" onClick={() => setNavPopup(!navPopup)}>
-                  <p className="hover:text-[#C7B9F6] cursor-pointer transition">
-                    Contact us
-                  </p>
-                </Link>
-                <Link to="/services" onClick={() => setNavPopup(!navPopup)}>
-                  <p className="hover:text-[#C7B9F6] cursor-pointer transition">
-                    Services
-                  </p>
-                </Link>
-
-              </motion.div>
-            )}
-          </AnimatePresence>
         </div>
     </>
   );
