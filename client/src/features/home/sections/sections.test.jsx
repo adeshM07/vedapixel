@@ -38,3 +38,11 @@ it("side navigation reports the chosen section", () => {
   screen.getByText("Our Process").click();
   expect(chosen).toEqual(["process"]);
 });
+
+it("highlights exactly one process step", () => {
+  const ref = createRef();
+  const { container } = show(<ProcessSection sectionRef={ref} isMobile={false} />);
+  const titles = [...container.querySelectorAll("h3.process-title")];
+  const highlighted = titles.filter((t) => t.style.color === "rgb(187, 171, 235)");
+  expect(highlighted).toHaveLength(1);
+});

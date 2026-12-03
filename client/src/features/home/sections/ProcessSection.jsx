@@ -1,11 +1,24 @@
 import { motion } from "framer-motion";
 import { steps } from "../../../content/process";
-import { useActiveProcessStep } from "../../../hooks/useActiveProcessStep";
-import { useProcessStepHighlight } from "../../../hooks/useProcessStepHighlight";
+import { useNearestStep } from "../../../hooks/useNearestStep";
+
+const ACTIVE = "#BBABEB";
+const IDLE_TITLE = "#C8C1C1";
+const IDLE_BORDER = "#101820"; // page colour, so the border is invisible
+
+const titleStyle = (active) => ({ color: active ? ACTIVE : IDLE_TITLE, transition: "color 0.4s ease" });
+
+// The active step colours the border on the side facing away from the centre line.
+const boxStyle = (active, index) => ({
+  borderTopColor: IDLE_BORDER,
+  borderBottomColor: IDLE_BORDER,
+  borderLeftColor: active && index % 2 === 1 ? ACTIVE : IDLE_BORDER,
+  borderRightColor: active && index % 2 === 0 ? ACTIVE : IDLE_BORDER,
+  transition: "border-color 0.4s ease",
+});
 
 const ProcessSection = ({ sectionRef, isMobile }) => {
-  const activeStep = useActiveProcessStep(isMobile);
-  useProcessStepHighlight();
+  const activeStep = useNearestStep(sectionRef, ".process-step", isMobile);
 
   return isMobile ? (
         <section
@@ -40,11 +53,8 @@ const ProcessSection = ({ sectionRef, isMobile }) => {
                 className={`process-step flex flex-col gap-2 border border-[#2b2b2b] p-4 rounded-xl bg-[#101820]/40 backdrop-blur-md transition-all duration-500 `}
               >
                 <p
-                  className={`process-title text-[1.4rem] font-semibold transition-all duration-500 ${
-                    index === activeStep
-                      ? "text-[#B1A2DF]"
-                      : "text-[#C8C1C1]"
-                  }`}
+                  className="process-title text-[1.4rem] font-semibold"
+                  style={titleStyle(index === activeStep)}
                 >
                   {step.id}. {step.title}
                 </p>
@@ -77,6 +87,7 @@ const ProcessSection = ({ sectionRef, isMobile }) => {
                 }`}
               >
                 <div
+                  style={boxStyle(index === activeStep, index)}
                   className={`flex border-2 border-white w-full md:w-1/2 ${
                     index % 2 === 0
                       ? "md:justify-end md:pr-3 sm:md:pr-4 lg:pr-12 text-right"
@@ -85,6 +96,7 @@ const ProcessSection = ({ sectionRef, isMobile }) => {
                 >
                   <div className=" rounded-2xl p-3 sm:p-4 md:p-6 w-full md:w-[100%] transition-all duration-500">
                     <motion.h3
+                      style={titleStyle(index === activeStep)}
                       className="process-title tracking-[1px] text-nowrap font-garotaSans [@media(min-width:2000px)]:text-[3rem]   text-[#C8C1C1] text-[1.1rem] sm:text-[1.3rem] md:text-[1.5rem] lg:text-[1.7rem] xl:text-[2rem] font-normal mb-2"
                       initial={{ opacity: 0, y: 20 }}
                       whileInView={{ opacity: 1, y: 0 }}
