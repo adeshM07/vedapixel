@@ -29,6 +29,8 @@ const RouteFallback = () => <div className="min-h-[100vh]" aria-hidden="true" />
 
 const LandingPage = () => {
   const { pathname } = useLocation();
+  // Pages with a phone design of their own handle their top and bottom spacing there.
+  const phoneDesign = pathname === "/" || /^\/service/i.test(pathname);
 
   return (
     <>
@@ -37,8 +39,7 @@ const LandingPage = () => {
         {/* ✅ Scroll reset only for internal pages */}
         <ScrollToTop />
 
-        {/* The mobile home hero starts right at the top, under the header. */}
-        <div className={`w-full pt-[32px] h-fit ${pathname === "/" ? "max-md:pt-0" : ""}`}>
+        <div className={`w-full pt-[32px] h-fit ${phoneDesign ? "max-md:pt-0" : ""}`}>
           <AnalyticsTracker />
           <ErrorBoundary resetKey={pathname}>
           <Suspense fallback={<RouteFallback />}>
@@ -57,8 +58,7 @@ const LandingPage = () => {
           </ErrorBoundary>
         </div>
 
-        {/* The mobile home design runs straight into the footer. */}
-        <Footer className={pathname === "/" ? "max-md:mt-0!" : ""} />
+        <Footer className={phoneDesign ? "max-md:mt-0!" : ""} />
       </div>
     </>
   );

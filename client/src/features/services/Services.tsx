@@ -3,8 +3,11 @@ import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { services } from "../../content/services";
 import { Container } from "../../components/ui/Container";
+import { useViewport } from "../../hooks/useViewport";
+import MobileServicesPage from "./mobile/MobileServicesPage";
 
 const Services = () => {
+  const isPhone = useViewport((w) => w < 768);
 
   const container: Variants = {
     hidden: {},
@@ -57,6 +60,9 @@ const Services = () => {
           content="Explore Vedapixel’s services including web development, mobile app development, SEO, branding and digital solutions tailored for business growth."
         />
       </Helmet>
+      {isPhone ? (
+        <MobileServicesPage />
+      ) : (
       <Container className=" flex flex-col gap-5 mt-30 md:mt-45 lg:mt-[192px]">
         <h1 className="font-garotaSans font-normal   w-full  text-4xl md:text-[3rem] lg:text-[3rem]  text-white">
           Our Services
@@ -140,6 +146,7 @@ const Services = () => {
           </p>
         </div>
       </Container>
+      )}
     </>
   );
 };

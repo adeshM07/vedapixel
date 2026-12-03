@@ -1,37 +1,20 @@
 import type { RefObject } from "react";
 import { Link } from "react-router-dom";
+import { Marquee } from "../../../components/mobile/Marquee";
+import { Heading } from "../../../components/mobile/parts";
 import { mobileServiceRows } from "../../../content/marquee";
-import { Heading } from "./parts";
-import "./marquee.css";
 
 // Seconds per loop, alternating so neighbouring rows never move in step.
 const DURATIONS = [42, 50, 38, 48];
 
-const CHIP =
-  "mr-2.5 flex h-[50px] shrink-0 items-center justify-center whitespace-nowrap rounded-lg border border-fg/16 bg-surface px-[18px] text-sm text-fg";
-
-const Row = ({ items, reverse, duration }: { items: (typeof mobileServiceRows)[number]; reverse: boolean; duration: number }) => (
-  <div className="m-marquee overflow-hidden">
-    <div
-      className="m-marquee-track flex w-max"
-      style={{ animationDuration: `${duration}s`, animationDirection: reverse ? "reverse" : "normal" }}
-    >
-      {/* Four copies: the loop shifts by two, which stays wider than any phone. Only the first is real. */}
-      {[0, 1, 2, 3].map((copy) =>
-        items.map(({ title, link }) => (
-          <Link
-            key={`${copy}-${title}`}
-            to={`/services/${link}`}
-            className={CHIP}
-            aria-hidden={copy > 0 || undefined}
-            tabIndex={copy > 0 ? -1 : undefined}
-          >
-            {title}
-          </Link>
-        ))
-      )}
-    </div>
-  </div>
+const chip = ({ title, link }: (typeof mobileServiceRows)[number][number], copy: boolean) => (
+  <Link
+    to={`/services/${link}`}
+    tabIndex={copy ? -1 : undefined}
+    className="mr-2.5 flex h-[50px] items-center justify-center whitespace-nowrap rounded-lg border border-fg/16 bg-surface px-[18px] text-sm text-fg"
+  >
+    {title}
+  </Link>
 );
 
 const MobileServices = ({ sectionRef }: { sectionRef: RefObject<HTMLElement> }) => (
@@ -43,7 +26,7 @@ const MobileServices = ({ sectionRef }: { sectionRef: RefObject<HTMLElement> }) 
       </Link>
     </div>
     {mobileServiceRows.map((items, i) => (
-      <Row key={i} items={items} reverse={i % 2 === 1} duration={DURATIONS[i]} />
+      <Marquee key={i} items={items} reverse={i % 2 === 1} duration={DURATIONS[i]} renderItem={chip} />
     ))}
   </section>
 );

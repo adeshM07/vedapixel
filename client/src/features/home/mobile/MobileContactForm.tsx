@@ -2,7 +2,7 @@ import type { ChangeEvent, FormEvent } from "react";
 import PhoneInput from "react-phone-input-2";
 import "react-phone-input-2/lib/style.css";
 import type { ContactValues } from "../../../types/forms";
-import { BUTTON_PRIMARY, CARD } from "./styles";
+import { BUTTON_PRIMARY, CARD } from "../../../components/mobile/styles";
 
 type Props = {
   values: ContactValues;

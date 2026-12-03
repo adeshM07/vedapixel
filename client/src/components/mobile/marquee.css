@@ -1,4 +1,4 @@
-/* Self-moving rows on the mobile home page. */
+/* Self-moving rows on phones (see Marquee.tsx). */
 .m-marquee-track {
   animation: m-marquee linear infinite;
 }

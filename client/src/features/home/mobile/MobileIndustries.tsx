@@ -1,5 +1,5 @@
 import { industries } from "../../../content/industries";
-import { Heading } from "./parts";
+import { Heading } from "../../../components/mobile/parts";
 
 const MobileIndustries = () => (
   <section className="flex flex-col gap-5 px-5">

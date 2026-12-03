@@ -1,4 +1,4 @@
-// Class strings shared by the mobile home sections.
+// Class strings shared by the phone layouts.
 const BUTTON = "flex h-13 w-full shrink-0 items-center justify-center gap-2 rounded-lg text-base cursor-pointer";
 
 export const BUTTON_PRIMARY = `${BUTTON} bg-linear-to-r from-accent-strong to-lavender-600 font-semibold text-ink-900`;

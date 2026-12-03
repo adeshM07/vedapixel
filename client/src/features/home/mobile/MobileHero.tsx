@@ -2,7 +2,7 @@ import type { RefObject } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { heroWords } from "../../../content/home";
 import { useRotatingWord } from "../../../hooks/useRotatingWord";
-import { Heading, OutlineLink, PrimaryLink } from "./parts";
+import { Heading, OutlineLink, PrimaryLink } from "../../../components/mobile/parts";
 
 const MobileHero = ({ sectionRef }: { sectionRef: RefObject<HTMLElement> }) => {
   const word = useRotatingWord(heroWords, 1400);

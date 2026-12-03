@@ -1,6 +1,6 @@
 import type { RefObject } from "react";
-import { OutlineLink } from "./parts";
-import { CARD } from "./styles";
+import { OutlineLink } from "../../../components/mobile/parts";
+import { CARD } from "../../../components/mobile/styles";
 
 const MobileHello = ({ sectionRef }: { sectionRef: RefObject<HTMLElement> }) => (
   <section id="team" ref={sectionRef} className="px-5">

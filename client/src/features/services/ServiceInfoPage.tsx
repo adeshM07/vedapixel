@@ -11,10 +11,12 @@ import down from "../../assets/downwards.png";
 import { ChevronUp, ChevronDown } from "lucide-react";
 import { useViewport } from "../../hooks/useViewport";
 import { Container } from "../../components/ui/Container";
+import MobileServiceDetail from "./mobile/MobileServiceDetail";
 
 const ServiceInfoPage = () => {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const isMobile = useViewport((w) => w < 1024);
+  const isPhone = useViewport((w) => w < 768);
   const [showFAQ, setShowFAQ] = useState(false);
   const controls = useAnimation();
 
@@ -27,7 +29,7 @@ const ServiceInfoPage = () => {
         repeat: Infinity,
       },
     });
-  }, [controls]);
+  }, [controls, isPhone]);
 
   const handleToggle = (index: number) => {
     if (isMobile) {
@@ -46,6 +48,8 @@ const ServiceInfoPage = () => {
     return <Navigate to="/services" replace />;
   }
   const key = service as keyof typeof serviceInfo;
+
+  if (isPhone) return <MobileServiceDetail key={key} service={serviceInfo[key]} />;
 
   return (
     <>
