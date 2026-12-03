@@ -25,7 +25,7 @@ const MainSection = () => {
         ) : (
           <>
         <Industries></Industries>
-        <Container className="w-full  mt-[70px]    md:mt-[70px] lg:mt-[100px] 2xl:mt-[140px] [@media(min-width:2000px)]:mt-[150px]">
+        <Container className="w-full  mt-[70px]    md:mt-[70px] lg:mt-[100px] 2xl:mt-[140px]">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}

@@ -29,7 +29,7 @@ const ProcessSection = ({ sectionRef }: Props) => {
         <section
           id="process"
           ref={sectionRef}
-          className="w-full    text-white py-10 sm:py-16  flex flex-col items-end lg:mt-[7vw] overflow-hidden"
+          className="w-full    text-white py-10 sm:py-16  flex flex-col items-end lg:mt-[min(7vw,112px)] overflow-hidden"
         >
           <div className="relative   w-2/3">
             {/* center vertical line */}
@@ -57,7 +57,7 @@ const ProcessSection = ({ sectionRef }: Props) => {
                   <div className=" rounded-2xl p-3 sm:p-4 md:p-6 w-full md:w-[100%] transition-all duration-500">
                     <motion.h3
                       style={titleStyle(index === activeStep)}
-                      className="process-title tracking-[1px] text-nowrap font-garotaSans [@media(min-width:2000px)]:text-[3rem]   text-[#C8C1C1] text-[1.1rem] sm:text-[1.3rem] md:text-[1.5rem] lg:text-[1.7rem] xl:text-[2rem] font-normal mb-2"
+                      className="process-title tracking-[1px] text-nowrap font-garotaSans   text-[#C8C1C1] text-[1.1rem] sm:text-[1.3rem] md:text-[1.5rem] lg:text-[1.7rem] xl:text-[2rem] font-normal mb-2"
                       initial={{ opacity: 0, y: 20 }}
                       whileInView={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.6, ease: "easeOut" }}
@@ -68,7 +68,7 @@ const ProcessSection = ({ sectionRef }: Props) => {
 
                     {/* Description hidden on mobile */}
                     <motion.p
-                      className="hidden [@media(min-width:2000px)]:text-[1.8rem] font-garotaSans font-normal md:block text-gray-200 text-[1rem] md:text-[1.1rem] lg:text-[1.3rem]
+                      className="hidden font-garotaSans font-normal md:block text-gray-200 text-[1rem] md:text-[1.1rem] lg:text-[1.3rem]
                        leading-tight transition-colors duration-300"
                       initial={{ opacity: 0, y: 10 }}
                       whileInView={{ opacity: 1, y: 0 }}

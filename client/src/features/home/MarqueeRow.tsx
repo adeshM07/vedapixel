@@ -28,8 +28,6 @@ const NODE_STYLES = {
     border border-white rounded-[10px]
     [@media(min-width:300px)_and_(max-width:410px)]:rounded-[8px]
     [@media(min-width:300px)_and_(max-width:410px))]:h-[40px]
-    [@media(min-width:2000px)]:text-[1.5rem]
-    [@media(min-width:2000px)]:w-[20vw]
     px-2 sm:px-3 md:px-4
     h-[6vh] sm:h-[6vh] md:h-[60px] lg:h-[68px]
     w-[40vw] sm:w-[60vw] md:w-[220px] lg:w-[287px]

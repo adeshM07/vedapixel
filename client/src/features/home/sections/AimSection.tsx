@@ -15,7 +15,7 @@ const AimSection = ({ sectionRef }: Props) => {
     <section
       id="about"
       ref={sectionRef}
-      className="flex flex-col  gap-[16px] mt-[7vw]"
+      className="flex flex-col  gap-[16px] mt-[min(7vw,112px)]"
     >
       <p className="text-white font-garotaSans font-normal   [@media(min-width:300px)_and_(max-width:410px)]:text-[19px]  text-[24px]   md:text-[28px] lg:text-[2.2rem] xl:text-[2.7rem] 2xl:text-[3rem] leading-tight">
         Building Scalable Digital Products That

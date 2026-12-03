@@ -151,7 +151,7 @@ const Body = () => {
           <MobileHello sectionRef={teamRef} />
         </div>
       ) : (
-      <Container ref={bodyRef} className="body-content relative min-h-screen flex flex-col  transition-all duration-700 ease-out w-full pt-[6vw]">
+      <Container ref={bodyRef} className="body-content relative min-h-screen flex flex-col  transition-all duration-700 ease-out w-full pt-[min(6vw,96px)]">
         {/* Sidebar Nav */}
         <AnimatePresence>
           {showSideNav && (
@@ -168,7 +168,7 @@ const Body = () => {
           <section
             id="team"
             ref={teamRef}
-            className="flex  flex-col gap-[12px] mt-[2vw] [@media(min-width:300px)_and_(max-width:470px)]:w-full"
+            className="flex  flex-col gap-[12px] mt-[min(2vw,32px)] [@media(min-width:300px)_and_(max-width:470px)]:w-full"
           >
             {/* <div className="relative mb-[30px] w-full  md:w-[50vw]  mx-auto">
               <p className="begin-title text-[9vw] md:text-[clamp(1.8rem,4vw,4rem)] font-extrabold bg-gradient-to-b from-[#C7B9F6] to-[#6A6185] bg-clip-text text-transparent leading-[1] absolute top-0 left-0 z-20">
