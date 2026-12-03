@@ -3,7 +3,7 @@ import { isContactFormFilled, missingContactFields } from "../../lib/formValidat
 import "../../CSS/Body.css";
 import PhoneInput from "react-phone-input-2";
 import "react-phone-input-2/lib/style.css";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import toast from "react-hot-toast";
 
 const Contact = () => {
@@ -15,7 +15,12 @@ const Contact = () => {
     idea: "",
   });
 
+  // Blocks a second click while a request is still in flight.
+  const sendingRef = useRef(false);
+
   const handleSubmit = async () => {
+    if (sendingRef.current) return;
+
     const missingFields = missingContactFields(formData);
 
     if (missingFields.length > 0) {
@@ -25,10 +30,11 @@ const Contact = () => {
       return;
     }
 
+    sendingRef.current = true;
     try {
       await submitHomeContact(formData);
 
-      alert("Form submitted successfully!");
+      toast.success("Form submitted successfully!");
 
       setFormData({
         name: "",
@@ -39,7 +45,9 @@ const Contact = () => {
       });
     } catch (err) {
       console.error(err);
-      alert("Something went wrong!");
+      toast.error("Something went wrong!");
+    } finally {
+      sendingRef.current = false;
     }
   };
 

@@ -56,9 +56,9 @@ const ServiceInfoPage = () => {
       {/* {service && ( */}
       <div className=" w-full pt-[20px] flex flex-col place-items-center px-4 md:px-15 lg:px-15 xl:px-30 2xl:px-40">
         <div className="w-full text-start   mt-[100px] flex flex-col gap-[1.2rem]">
-          <p className="text-[2rem] md:text-[2.5rem] lg:text-[3rem]  text-[#F8F9FA] font-garotaSans font-normal ">
+          <h1 className="text-[2rem] md:text-[2.5rem] lg:text-[3rem]  text-[#F8F9FA] font-garotaSans font-normal ">
             {serviceInfo[service]?.title}
-          </p>
+          </h1>
           <p className="text-[1rem] md:text-[1.5rem] text-[#C8C1C1] font-poppins font-normal">
             {serviceInfo[service]?.intro}
           </p>

@@ -29,6 +29,7 @@ const Face = ({ scrollProgress }) => {
       className="relative   w-full h-screen overflow-hidden bg-[#101820] flex justify-center items-center"
       style={{ opacity }}
     >
+      <h1 className="sr-only">VedaPixel: Innovation in every Pixel</h1>
       {/* ✅ Responsive Framer design embed */}
       <div className="relative  w-full h-full flex justify-center items-center">
         <div

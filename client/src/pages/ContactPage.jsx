@@ -258,8 +258,14 @@ const ContactPage = () => {
     );
   };
 
+  // Block a second click while a request is still in flight.
+  const sendingCollabRef = useRef(false);
+  const sendingCareerRef = useRef(false);
+
   // ===== SEND COLLABORATE FORM =====
   const submitCollabForm = async () => {
+    if (sendingCollabRef.current) return;
+
     const missingFields = missingContactFields(collabForm);
 
     if (missingFields.length > 0) {
@@ -269,10 +275,11 @@ const ContactPage = () => {
       return;
     }
 
+    sendingCollabRef.current = true;
     try {
       await submitCollaborate(collabForm);
 
-      alert("Collaborate form submitted successfully!");
+      toast.success("Collaborate form submitted successfully!");
 
       setCollabForm({
         name: "",
@@ -283,13 +290,16 @@ const ContactPage = () => {
       });
     } catch (error) {
       console.error(error);
-      alert("Error submitting collaborate form!");
+      toast.error("Error submitting collaborate form!");
+    } finally {
+      sendingCollabRef.current = false;
     }
   };
 
   // ===== SEND CAREER FORM =====
   const submitCareerForm = async (e) => {
     e.preventDefault();
+    if (sendingCareerRef.current) return;
 
     const missingFields = missingCareerFields(careerForm);
 
@@ -298,6 +308,7 @@ const ContactPage = () => {
       return;
     }
 
+    sendingCareerRef.current = true;
     try {
       await submitCareer(careerForm);
 
@@ -313,6 +324,8 @@ const ContactPage = () => {
     } catch (error) {
       console.error(error);
       toast.error("Error submitting career form!");
+    } finally {
+      sendingCareerRef.current = false;
     }
   };
 
@@ -326,6 +339,7 @@ const ContactPage = () => {
           content="Get in touch with Vedapixel to discuss your web development, app development or digital solution requirements."
         />
       </Helmet>
+      <h1 className="sr-only">Contact Us</h1>
 
       <div
         ref={pageRef}

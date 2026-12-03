@@ -10,6 +10,7 @@ import { Search } from "lucide-react";
 const Blogs = () => {
   return (
     <div className="mt-30 md:mt-45 lg:mt-[192px] px-4 md:px-15 lg:px-15 xl:px-30 2xl:px-40  w-full flex flex-col gap-20">
+      <h1 className="sr-only">Blogs</h1>
       <div className="w-full flex justify-end">
         <div className=" h-10 w-100 rounded-xl  flex justify-between items-center px-2">
           <Search size={24} color="white" />
@@ -40,10 +41,10 @@ const Blogs = () => {
 
           <p className="text-sm text-center text-gray-400">19 Jan 2026</p>
 
-          <h1 className="font-semibold text-xl leading-snug ">
+          <h2 className="font-semibold text-xl leading-snug ">
             Why Every Business in 2026 Needs a Professional Website (Not Just
             Instagram)
-          </h1>
+          </h2>
 
           <p className="text-gray-300 line-clamp-2">
             In 2026, relying only on Instagram is risky. Discover why a
@@ -74,9 +75,9 @@ const Blogs = () => {
 
           <p className="text-sm text-center text-gray-400">19 Jan 2026</p>
 
-          <h1 className="font-semibold text-xl leading-snug ">
+          <h2 className="font-semibold text-xl leading-snug ">
             How Often Should a Business Post on Social Media?
-          </h1>
+          </h2>
 
           <p className="text-gray-300 line-clamp-2">
             How often should a business post on social media? Discover the
@@ -108,10 +109,10 @@ const Blogs = () => {
 
           <p className="text-sm text-center text-gray-400">19 Jan 2026</p>
 
-          <h1 className="font-semibold text-xl leading-snug ">
+          <h2 className="font-semibold text-xl leading-snug ">
             How VedaPixel Delivers 24/7 Reliable Maintenance & Support That
             Keeps Your Business Running Smoothly
-          </h1>
+          </h2>
 
           <p className="text-gray-300 line-clamp-2">
             Discover how VedaPixel delivers 24/7 reliable maintenance and
@@ -143,9 +144,9 @@ const Blogs = () => {
 
           <p className="text-sm text-center text-gray-400">19 Jan 2026</p>
 
-          <h1 className="font-semibold text-xl leading-snug ">
+          <h2 className="font-semibold text-xl leading-snug ">
             Why Startups Must Invest in Branding from Day One
-          </h1>
+          </h2>
 
           <p className="text-gray-300 line-clamp-2">
             Why startups must invest in branding from day one to build trust,
@@ -176,9 +177,9 @@ const Blogs = () => {
 
           <p className="text-sm text-center text-gray-400">19 Jan 2026</p>
 
-          <h1 className="font-semibold text-xl leading-snug ">
+          <h2 className="font-semibold text-xl leading-snug ">
             How VedaPixel Helps Businesses Grow Online Step-by-Step
-          </h1>
+          </h2>
 
           <p className="text-gray-300 line-clamp-2">
             Discover how VedaPixel helps businesses grow online step by step
@@ -209,9 +210,9 @@ const Blogs = () => {
 
           <p className="text-sm text-center text-gray-400">19 Jan 2026</p>
 
-          <h1 className="font-semibold text-xl leading-snug ">
+          <h2 className="font-semibold text-xl leading-snug ">
             How Bangalore Startups Can Scale Faster with a Strong Website
-          </h1>
+          </h2>
 
           <p className="text-gray-300 line-clamp-2">
             How Bangalore startups can scale faster with a strong website that

@@ -19,7 +19,7 @@ const Faq = () => {
       </Helmet>
       <div className="flex  justify-center mt-[192px] w-full h-fit px-4 md:px-15 lg:px-15 xl:px-30 2xl:px-40">
         <div className="w-[90vw] md:w-[90vw] lg::w-[73vw] flex mt-[60px] flex-col gap-[1.3rem]">
-          <p className="text-[3rem] service-title text-[#BBABEB]">FAQs</p>
+          <h1 className="text-[3rem] service-title text-[#BBABEB]">FAQs</h1>
           <div className="bg-[#0e141d]/50 backdrop-blur-lg border rounded-lg border-[#F8F9FA]">
             {faqs.map((faq, index) => (
               <div key={index} className="border-b  border-[#2a2f37]">

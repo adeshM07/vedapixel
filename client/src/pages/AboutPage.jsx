@@ -56,7 +56,7 @@ const AboutPage = () => {
         >
           {/* --- Top Text Section --- */}
           <div className="w-full  h-[auto] md:h-[40vh] lg:h-auto flex flex-col   gap-[20px] ">
-            <motion.p
+            <motion.h1
               className="font-garotaSans font-normal  text-[2rem] md:text-[3rem] text-white "
               variants={headingVariant}
               initial="hidden"
@@ -64,7 +64,7 @@ const AboutPage = () => {
               viewport={{ once: true, amount: 0.4 }}
             >
               Our Company
-            </motion.p>
+            </motion.h1>
 
             <motion.p
               className="font-poppins font-normal text-[1rem] md:text-[1.5rem] text-[#C8C1C1] text-left"

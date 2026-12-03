@@ -57,9 +57,9 @@ const Services = () => {
         />
       </Helmet>
       <div className=" flex flex-col gap-5 mt-30 md:mt-45 lg:mt-[192px] px-4 md:px-15 lg:px-15 xl:px-30 2xl:px-40">
-        <p className="font-garotaSans font-normal   w-full  text-4xl md:text-[3rem] lg:text-[3rem]  text-white">
+        <h1 className="font-garotaSans font-normal   w-full  text-4xl md:text-[3rem] lg:text-[3rem]  text-white">
           Our Services
-        </p>
+        </h1>
         <p className="text-[24px] font-poppins font-normal text-[#C8C1C1]">
           Vedapixel Tech Solutions Pvt. Ltd. builds powerful digital solutions
           that help businesses work smarter and grow faster. From mobile and web

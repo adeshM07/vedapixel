@@ -135,7 +135,7 @@ const Menu = () => {
               )}
             </div>
           ) : (
-            <div
+            <nav aria-label="Primary"
               className="nav-links 
             flex flex-wrap place-items-end justify-end 
             gap-[clamp(10px,3vw,3rem)] 
@@ -193,7 +193,7 @@ const Menu = () => {
                   Contact&nbsp;Us
                 </motion.p>
               </Link>
-            </div>
+            </nav>
           )}
 
           {/* --- Animated Mobile Menu Popup --- */}
