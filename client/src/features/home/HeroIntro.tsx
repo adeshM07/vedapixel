@@ -4,13 +4,13 @@ import { useViewport } from "../../hooks/useViewport";
 import "./HeroIntro.css";
 
 /**
- * React re-creation of the Framer-exported intro (`public/framerFace.html`).
+ * React re-creation of the intro first built as a Framer export.
  *
  * What the original actually shows: a full-screen intro clip stacked at
  * z-index 9999 above the Framer grid/blob layer, so only the clip is visible.
  *   - viewport >= 1024px  -> /landscape.webm  (muted, autoplay, no loop, ~8s)
  *     kept within 1600x900 on larger screens (HeroIntro.css)
- *   - viewport <  1024px  -> /gifMobile.gif   (object-fit: contain)
+ *   - viewport <  1024px  -> /heroMobile.webp (object-fit: contain)
  * Here the mobile clip is /heroMobile.webp: the same GIF re-encoded as an
  * animated WebP (keeps transparency, about 5.6 MB instead of 19.4 MB).
  * The intro is over 1s after the video ends, or after 9s (the GIF length),
