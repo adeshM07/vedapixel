@@ -1,0 +1,278 @@
+import { submitHomeContact } from "../../services/forms";
+import { isContactFormFilled, missingContactFields } from "../../lib/formValidation";
+import "../../CSS/Body.css";
+import PhoneInput from "react-phone-input-2";
+import "react-phone-input-2/lib/style.css";
+import { useFormSubmit } from "../../hooks/useFormSubmit";
+import { useViewport } from "../../hooks/useViewport";
+import { PAGE_GUTTER } from "../../components/ui/Container";
+import { SubmitButton } from "../../components/ui/SubmitButton";
+import ProjectForm from "../../components/mobile/ProjectForm";
+
+
+const EMPTY = {
+  name: "",
+  company: "",
+  email: "",
+  contact: "+91",
+  idea: "",
+};
+
+const Contact = () => {
+  const {
+    values: formData,
+    handleChange,
+    setField,
+    submit: handleSubmit,
+  } = useFormSubmit({
+    initialValues: EMPTY,
+    getMissingFields: missingContactFields,
+    send: submitHomeContact,
+    successMessage: "Form submitted successfully!",
+    errorMessage: "Something went wrong!",
+    missingToastOptions: { duration: 3000 },
+  });
+
+  const windowWidth = useViewport((w) => w);
+
+  const isFilled = isContactFormFilled(formData);
+
+  // Same form state and submit flow, phone layout.
+  if (windowWidth < 768) {
+    return (
+      // 32px here + the footer's 40px = the 72px between sections.
+      <section className="px-5 pb-8">
+        <ProjectForm
+          idPrefix="home"
+          submitLabel="Get in Touch"
+          values={formData}
+          onChange={handleChange}
+          onPhoneChange={(value) => setField("contact", value)}
+          onSubmit={handleSubmit}
+        />
+      </section>
+    );
+  }
+
+
+
+  return (
+    <>
+      <div
+        className={`
+          w-full 
+          flex flex-col-reverse   md:flex-row 
+          justify-center items-center md:items-start
+          mt-[10vh] md:mt-[11vh] xl:mt-[min(11vh,99px)]
+          gap-[5vw] md:gap-0
+          ${PAGE_GUTTER}
+        `}
+      >
+        <div
+          className="
+            w-full border-2 border-white 
+            p-[clamp(20px,3vw,40px)]
+            2xl:px-[36px] 2xl:py-[43px]
+            rounded-[1.3rem]
+            flex flex-col 
+            gap-[clamp(14px,2vw,22px)]
+            h-auto
+          "
+          style={{
+            background:
+              "linear-gradient(139.47deg, rgba(50, 58, 68) -45.69%, rgba(16, 24, 32) 54.7%)",
+            backdropFilter: "blur(10px) saturate(180%)",
+            WebkitBackdropFilter: "blur(10px) saturate(180%)",
+            border: "2px solid rgba(255, 255, 255, 0.15)",
+            boxShadow: "0 8px 32px 0 rgba(0, 0, 0, 0.37)",
+          }}
+        >
+          <p
+            className="
+              contact-box-title 
+              text-[#C8C1C1] 
+              text-[clamp(0.9rem,2vw,1.5rem)] 
+              text-left md:text-left
+              2xl:text-[1.4rem]
+              popins
+            "
+          >
+            Find Your Way Forward, we're here to support.
+          </p>
+
+          <form
+            onSubmit={(e) => e.preventDefault()}
+            className="
+              w-full 
+              flex flex-col 
+              gap-[clamp(18px,3vw,28px)]
+              h-auto
+            "
+          >
+            {/* ✅ Flex-wrap inputs (same layout) */}
+            <div
+              className="
+                flex flex-col sm:flex-row flex-wrap 
+                justify-between  
+                2xl:gap-x-[1.4rem]
+                xl:gap-x-[1.2rem]
+                gap-y-[1rem]
+              "
+            >
+              <input
+                type="text"
+                placeholder="Name *"
+                name="name"
+                value={formData.name}
+                onChange={handleChange}
+                className={`
+                  border border-[#989BA1]
+                  text-[#818181]
+                  bg-transparent
+                  p-[clamp(6px,1vw,10px)]
+                  rounded-[clamp(4px,1vw,10px)]
+                  [@media(min-width:1280px)_and_(max-width:1281px)]:w-[48%]
+                  [@media(min-width:1280px)_and_(max-width:1281px)]:h-[50px]
+                  w-[100%] sm:w-[49%]  md:w-[49%] lg:w-[49%] xl:w-[49%] 2xl:w-[49%]
+                  h-[40px]
+                  md:h-[45px]
+                  lg:h-[47px]
+                  xl:h-[50px]
+                  2xl:h-[42px]
+                `}
+              />
+              <input
+                type="text"
+                name="company"
+                placeholder="Company Name"
+                value={formData.company}
+                onChange={handleChange}
+                className="
+                  border border-[#989BA1]
+                  text-[#818181]
+                  bg-transparent
+                  p-[clamp(6px,1vw,10px)]
+                  rounded-[clamp(4px,1vw,10px)]
+                   [@media(min-width:1280px)_and_(max-width:1281px)]:w-[48%]
+                  [@media(min-width:1280px)_and_(max-width:1281px)]:h-[50px]
+                  w-[100%] sm:w-[49%] md:w-[49%] xl:w-[49%] 2xl:w-[49%]
+                  h-[40px]
+                  md:h-[45px]
+                  lg:h-[47px]
+                  xl:h-[50px]
+                 2xl:h-[42px]
+                "
+              />
+              <div
+                className={`
+                  w-full sm:w-[49%] md:w-[49%] lg:w-[49%] xl:w-[49%] 2xl:w-[49%]   [@media(min-width:1280px)_and_(max-width:1281px)]:w-[48%]
+                  [@media(min-width:1280px)_and_(max-width:1281px)]:h-[50px] h-[40px] md:h-[45px] lg:h-[47px] xl:h-[50px] 2xl:h-[42px]
+                  rounded-sm md:rounded-[10px] border border-[#989BA1]
+                 
+                `}
+              >
+                <PhoneInput
+                  country={"in"}
+                  value={formData.contact}
+                  onChange={(value) => {
+                    setField("contact", value);
+                  }}
+                  countryCodeEditable={false}
+                  enableSearch={false}
+                  inputProps={{
+                    name: "contact",
+                  }}
+                  containerStyle={{
+                    width: "100%",
+                  }}
+                  inputStyle={{
+                    width: "100%",
+                    background: "transparent",
+                    border: "none",
+                    borderRadius: windowWidth <= 500 ? "0px" : "10px",
+                    color: "#818181",
+                    height:
+                      windowWidth <= 400
+                        ? "39px"
+                        : windowWidth < 640
+                        ? "39px"
+                        : windowWidth <= 1024
+                        ? "39px"
+                        : windowWidth <= 1280
+                        ? "47px"
+                        : windowWidth <= 1560
+                        ? "41px"
+                        : "42px",
+                    paddingLeft: "50px",
+                  }}
+                  buttonStyle={{
+                    border: "none",
+                    background: "transparent",
+                    borderRight: "1px solid #989BA1",
+                  }}
+                />
+              </div>
+
+              <input
+                type="email"
+                name="email"
+                placeholder="Email Id *"
+                value={formData.email}
+                onChange={handleChange}
+                className={`
+                  border border-[#989BA1]
+                  text-[#818181]
+                  bg-transparent
+                  p-[clamp(6px,1vw,10px)]
+                  rounded-[clamp(4px,1vw,10px)]
+                     [@media(min-width:1280px)_and_(max-width:1281px)]:w-[48%]
+                  [@media(min-width:1280px)_and_(max-width:1281px)]:h-[50px]
+                  w-[100%] sm:w-[49%] md:w-[49%] xl:w-[49%]  2xl:w-[49%]
+                  h-[40px]
+                  md:h-[45px]
+                  lg:h-[47px]
+                  xl:h-[50px]
+                  2xl:h-[42px]
+                `}
+              />
+            </div>
+
+            {/* ✅ Textarea (auto responsive) */}
+            <textarea
+              className={`
+                  w-full 
+                rounded-[clamp(6px,1vw,10px)] 
+                bg-transparent 
+                border border-[#989BA1] 
+                p-[clamp(8px,1vw,12px)] 
+                text-[#818181] 
+                h-[100px]
+                resize-none
+              `}
+              placeholder="Project Idea *"
+              name="idea"
+              value={formData.idea}
+              onChange={handleChange}
+            ></textarea>
+          </form>
+          <div className="relative flex justify-center">
+            <SubmitButton
+              filled={isFilled}
+              onClick={handleSubmit}
+              className={`w-[clamp(200px,60vw,300px)] h-[clamp(40px,5vh,54px)]
+     md:w-[40vw] text-white 2xl:w-[min(24vw,384px)] md:h-[clamp(40px,4vh,60px)]
+     lg:h-[clamp(50px,5vh,54px)] 2xl:h-[clamp(40px,8vh,60px)]
+     mx-auto mt-[clamp(10px,2vw,20px)]
+     text-[clamp(0.9rem,1.5vw,1.3rem)] md:text-[clamp(0.9rem,2.8vw,1.3rem)] 
+     2xl:text-[1.5rem] popins rounded-[8px] font-poppins font-normal`}
+            >
+              Get in Touch
+            </SubmitButton>
+          </div>
+        </div>
+      </div>
+    </>
+  );
+};
+
+export default Contact;

@@ -1,4 +1,8 @@
 @import "tailwindcss";
+@import "./styles/tokens.css";
+/* Test files contain sample class strings; never generate CSS from them. */
+@source not "./**/*.test.{js,jsx,ts,tsx}";
+@source not "./test";
 
 /* Remove mobile focus glow / border */
 input,
@@ -32,7 +36,7 @@ textarea:focus-visible {
 
 @font-face {
   font-family: 'Garota Sans';
-  src: url('../fonts/garota_sans/GarotaSans-Regular-FFP.ttf') format('truetype');
+  src: url('./fonts/garota_sans/GarotaSans-Regular-FFP.ttf') format('truetype');
   
   font-style: normal;
 }

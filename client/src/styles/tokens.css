@@ -1,0 +1,82 @@
+/*
+ * Design tokens for VedaPixel.
+ *
+ * RULES
+ *  - Primitives (--color-lavender-*, --color-ink-*, ) are the
+ *    brand palette taken from the existing site. Do not use them directly in
+ *    feature code; use the semantic roles below.
+ *  - Names deliberately avoid Tailwind's built-in theme namespaces
+ *    (--radius-sm/md/lg, --shadow-sm/md/lg, --text-*, --breakpoint-*, --spacing,
+ *    --font-*), because redefining those would silently change every existing
+ *    rounded-md / shadow-lg / text-xl on the live site.
+ *  - Tailwind only emits theme variables that are actually used, so adding a
+ *    token here has no effect on the shipped CSS until a component uses it.
+ *  - Contrast of the text roles against --color-bg is enforced by
+ *    src/styles/tokens.test.ts (WCAG AA, 4.5:1).
+ *
+ * BREAKPOINTS in effect today are Tailwind's defaults (the old tailwind.config.js
+ * was never loaded): sm 40rem, md 48rem, lg 64rem, xl 80rem, 2xl 96rem.
+ */
+
+@theme {
+  /* ---- Primitives: brand lavender ---- */
+  --color-lavender-300: #c7b9f6;
+  --color-lavender-400: #bbabeb;
+  --color-lavender-500: #b19cd9;
+  --color-lavender-600: #a699d9;
+  --color-lavender-800: #6a6185;
+
+  /* ---- Primitives: ink (backgrounds) ---- */
+  --color-ink-900: #101820;
+  --color-ink-850: #192029;
+  --color-ink-950: #0e141d;
+
+  /* ---- Primitives: neutrals (text) ---- */
+  --color-mist-50: #f8f9fa;
+  --color-mist-100: #e4e3e3;
+  --color-mist-300: #c8c1c1;
+  --color-mist-400: #989ba1;
+  --color-mist-500: #818181;
+
+  /* ---- Semantic roles ---- */
+  --color-bg: var(--color-ink-900);
+  --color-surface: var(--color-ink-950);
+  --color-surface-raised: var(--color-ink-850);
+
+  --color-fg: var(--color-mist-50);
+  --color-fg-muted: var(--color-mist-300);
+  --color-fg-subtle: var(--color-mist-400);
+
+  --color-accent: var(--color-lavender-400);
+  --color-accent-strong: var(--color-lavender-300);
+  /* Decorative only (gradient end stops, borders). 3.1:1 on --color-bg: NOT for body text. */
+  --color-accent-deep: var(--color-lavender-800);
+
+  --color-line: var(--color-mist-400);
+  --color-focus: var(--color-lavender-300);
+
+  /* ---- Radius (new names, no collision with rounded-sm/md/lg) ---- */
+  --radius-control: 0.5rem;
+  --radius-card: 1rem;
+  --radius-pill: 999px;
+
+  /* ---- Elevation ---- */
+  --shadow-glow: 0 0 15px rgb(177 156 217 / 0.4);
+  --shadow-raised: 0 8px 25px rgb(0 0 0 / 0.35);
+
+  /* ---- Layering scale (use instead of ad-hoc z-10/z-999/z-9999) ---- */
+  --z-base: 0;
+  --z-raised: 10;
+  --z-sticky: 20;
+  --z-header: 30;
+  --z-overlay: 40;
+  --z-modal: 50;
+  --z-toast: 60;
+
+  /* ---- Motion ---- */
+  --motion-duration-fast: 200ms;
+  --motion-duration-base: 400ms;
+  --motion-duration-slow: 600ms;
+  --motion-ease-standard: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --motion-ease-emphasized: cubic-bezier(0.22, 1, 0.36, 1);
+}

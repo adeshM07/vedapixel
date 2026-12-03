@@ -1,0 +1,23 @@
+/* The intro clip stays inside the site's 1600px frame (900px tall) and centred.
+   The animated background behind it still fills the whole screen. */
+.hero-clip {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  max-width: 1600px;
+  max-height: 900px;
+  margin: auto;
+  object-fit: cover;
+}
+
+/* Only when the screen is larger than the frame: fade the clip's edges so the
+   flying cubes do not stop at a hard line. */
+@media (min-width: 1601px), (min-height: 901px) {
+  .hero-clip {
+    mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent),
+      linear-gradient(to bottom, transparent, #000 6%, #000 94%, transparent);
+    mask-composite: intersect;
+  }
+}

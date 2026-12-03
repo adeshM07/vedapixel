@@ -1,0 +1,154 @@
+import { motion, type Variants } from "framer-motion";
+import { Link } from "react-router-dom";
+import { Helmet } from "react-helmet-async";
+import { services } from "../../content/services";
+import { Container } from "../../components/ui/Container";
+import { useViewport } from "../../hooks/useViewport";
+import MobileServicesPage from "./mobile/MobileServicesPage";
+
+const Services = () => {
+  const isPhone = useViewport((w) => w < 768);
+
+  const container: Variants = {
+    hidden: {},
+    visible: {
+      transition: {
+        staggerChildren: 0.1, // smooth stagger
+        when: "beforeChildren",
+      },
+    },
+  };
+
+  const img: Variants = {
+    hidden: { opacity: 0, scale: 0.92 },
+    visible: (i: number) => ({
+      opacity: 1,
+      scale: 1,
+      transition: {
+        duration: 0.45,
+        ease: "easeOut",
+        delay: i * 0.06,
+      },
+    }),
+  };
+
+  // Child variant uses a soft spring for natural motion
+  const card: Variants = {
+    hidden: { opacity: 0, y: 20, scale: 0.995 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      scale: 1,
+      transition: {
+        type: "spring",
+        stiffness: 90, // softer than snappy
+        damping: 16, // smooth settling
+        mass: 0.9,
+      },
+    },
+  };
+
+
+  return (
+    <>
+      <Helmet>
+        <title>
+          Vedapixel Services – Web Development, App Development & SEO
+        </title>
+        <meta
+          name="description"
+          content="Explore Vedapixel’s services including web development, mobile app development, SEO, branding and digital solutions tailored for business growth."
+        />
+      </Helmet>
+      {isPhone ? (
+        <MobileServicesPage />
+      ) : (
+      <Container className=" flex flex-col gap-5 mt-30">
+        <h1 className="font-garotaSans font-normal   w-full  text-4xl md:text-[3rem] lg:text-[3rem]  text-white">
+          Our Services
+        </h1>
+        <p className="text-[24px] font-poppins font-normal text-[#C8C1C1]">
+          Vedapixel Tech Solutions Pvt. Ltd. builds powerful digital solutions
+          that help businesses work smarter and grow faster. From mobile and web
+          applications to advanced technologies like AI, cloud, and automation,
+          we design and develop reliable systems that are easy to use, scalable,
+          and built for real business needs.
+        </p>
+
+        <motion.div
+          layout
+          className="services-box w-full  pt-[20px] md:mt-0 flex flex-wrap justify-between gap-y-10"
+          variants={container}
+          initial="hidden"
+          animate="visible"
+          style={{ willChange: "transform, opacity" }}
+        >
+          {services.map((service, index) => (
+            <motion.div
+              layout
+              key={index}
+              className="w-full  sm:w-[80%]  md:w-[40vw] xl:lg:w-[25vw] xl:h-[230px] 2xl:w-[360px] 2xl:h-[230px]"
+            >
+              <Link
+                to={`/services/${service.link}`}
+                className="block h-full"
+              >
+                <motion.div
+                  layout
+                  className="
+            h-full
+            border border-white
+            flex flex-col gap-3
+            rounded-xl p-6
+            transition-all duration-300
+          "
+                  variants={card}
+                  custom={index}
+                  whileHover={{
+                    scale: 1.03,
+                    background:
+                      "linear-gradient(139.47deg, rgba(50, 58, 68, 0.8) -45.69%, rgba(16, 24, 32, 0.9) 54.7%)",
+                    border: "2px solid rgba(255, 255, 255, 0.15)",
+                    boxShadow: "0 8px 32px rgba(0, 0, 0, 0.35)",
+                  }}
+                  transition={{ duration: 0.25, ease: "easeOut" }}
+                >
+                  <motion.img
+                    src={service.img}
+                    alt={service.title}
+                    className="w-[60px] h-[60px] md:w-[70px] md:h-[70px] lg:w-[50px] lg:h-[50px] object-contain"
+                    variants={img}
+                    custom={index}
+                    loading="lazy"
+                  />
+
+                  <p className="font-garotaSans font-normal text-xl md:text-[1.75rem] lg:text-[1.5rem] 2xl:text-[1.7rem] text-white leading-tight">
+                    {service.title}
+                  </p>
+
+                  <p className="font-poppins font-normal text-sm md:text-[1rem] lg:text-[1rem] text-[#C8C1C1] leading-relaxed">
+                    {service.desc}
+                  </p>
+                </motion.div>
+              </Link>
+            </motion.div>
+          ))}
+        </motion.div>
+
+        <div className="mt-[40px]  mx-auto flex w-full">
+          <p className="text-[#F8F9FA]  w-full text-[1.2rem] sm:text-[1.4rem] md:text-[1.6rem] lg:text-[2.2rem] xl:text-[2.6rem] 2xl:text-[3rem]  font-garotaSans font-normal">
+            Have any questions?
+            <Link to="/faqs">
+              <span className=" mx-3 underline decoration-[#BBABEB] text-[#BBABEB] text-[1rem] sm:text-[1.2rem] md:text-[1.4rem] lg:text-[1.6rem] xl:text-[1.8rem] font-garotaSans font-normal">
+                FAQs
+              </span>
+            </Link>
+          </p>
+        </div>
+      </Container>
+      )}
+    </>
+  );
+};
+
+export default Services;
