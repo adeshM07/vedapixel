@@ -18,7 +18,7 @@ const Faq = () => {
           content="Find answers to common questions about Vedapixel’s services, pricing, timelines and development process."
         />
       </Helmet>
-      <Container className="flex  justify-center mt-[192px] w-full h-fit">
+      <Container className="flex  justify-center mt-[60px] w-full h-fit">
         <div className="w-[90vw] md:w-[90vw] lg::w-[73vw] flex mt-[60px] flex-col gap-[1.3rem]">
           <h1 className="text-[3rem] service-title text-[#BBABEB]">FAQs</h1>
           <div className="bg-[#0e141d]/50 backdrop-blur-lg border rounded-lg border-[#F8F9FA]">
