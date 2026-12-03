@@ -44,29 +44,21 @@ Effort: S = under a day, M = 2-4 days, L = 1-2 weeks.
 
 ## 2. Solutions by problem
 
-### 2.1 Mobile hero GIF (20 MB) → proper video pipeline
+### 2.1 Mobile hero GIF (19.4 MB)
 
-**Problem.** `gifMobile.gif` (20 MB) loads on every viewport below 1024px. GIF is the worst possible format: 256 colours, no inter-frame compression.
+**Status: first step done.** The GIF is now re-encoded as animated WebP (`public/heroMobile.webp`, 5.6 MB, 1440x1024, quality 50, transparency kept, plays once, 8.04 s).
 
-**Solution.**
-1. Convert once, commit the outputs, and keep the source out of `public/`:
-   ```bash
-   # H.264 for universal playback (target 0.6-1.5 MB)
-   ffmpeg -i gifMobile.gif -movflags +faststart -pix_fmt yuv420p \
-     -vf "scale=trunc(iw/2)*2:trunc(ih/2)*2" -c:v libx264 -crf 28 -preset slow -an hero-mobile.mp4
-   # VP9 (smaller on Chrome/Firefox/Android)
-   ffmpeg -i gifMobile.gif -c:v libvpx-vp9 -crf 38 -b:v 0 -an hero-mobile.webm
-   # Poster frame for instant first paint
-   ffmpeg -i gifMobile.gif -vframes 1 -c:v libwebp -quality 80 hero-mobile-poster.webp
-   ```
-2. In `HeroIntro.jsx` replace the `<img>` with `<video autoPlay muted playsInline preload="auto" poster=...>` and two `<source>` elements (webm, then mp4).
-3. Keep the same 9 s fallback timer so the scroll signal does not depend on `ended`.
-4. Respect `prefers-reduced-motion`: show only the poster frame and fire the signal immediately.
-5. Add `Cache-Control: public, max-age=31536000, immutable` for `/media/*` in `vercel.json` (filenames are content-hashed or versioned).
+**Correction to the earlier draft of this section.** It proposed MP4/WebM video. The clip is **transparent** (the grid and glows show through it), so an H.264 MP4 would hide the background, and Safari does not play VP9 alpha. Animated WebP keeps alpha in all modern browsers.
 
-**Alpha caveat (verify before shipping).** The desktop clip `landscape.webm` is a VP9 clip *with alpha* (the React grid/glow background shows through it). Safari does not play VP9 alpha. Provide an HEVC-with-alpha `.mov`/`.mp4` source for Safari, or test on real Safari and fall back to the poster plus CSS background. Do not assume it works.
+**Still open: the 1.5 MB target is not met.** Thousands of moving cubes compress poorly. Options, each needing owner approval because they change how it looks or need tooling:
+1. Halve the frame rate (about half the size, less smooth).
+2. Re-export a lighter clip from the design source (fewer particles, shorter).
+3. HEVC-alpha for Safari plus VP9-alpha for others (needs ffmpeg and real-device testing).
+4. Show a static final frame on slow connections or reduced-motion.
 
-**Acceptance.** Mobile hero media ≤ 1.5 MB; mobile LCP < 2.5 s on throttled "Slow 4G"; pixel diff of the final frame vs. the GIF's final frame within tolerance.
+The same Safari alpha question applies to the desktop clip `landscape.webm`: **verify on a real Mac or iPad.**
+
+`gifMobile.gif` stays in `public/` only because the retired `framerFace.html` references it; delete both together (decision 8).
 
 ### 2.2 Forms: one submission pipeline, real feedback
 
