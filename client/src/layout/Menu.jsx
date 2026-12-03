@@ -77,7 +77,7 @@ const Menu = () => {
   return (
     <>
         <div
-          className="px-4 md:px-15 lg:px-15 xl:px-30 2xl:px-40 menu-sticky  py-10  place-items-center sticky top-0 z-10 
+          className="px-4 md:px-15 lg:px-15 xl:px-30 2xl:px-40 min-[1600px]:px-[calc((100vw-1600px)/2+10rem)]! menu-sticky py-10  place-items-center sticky top-0 z-10 
         flex justify-between items-center 
          h-[9vh]
         w-full backdrop-blur-[6px]"

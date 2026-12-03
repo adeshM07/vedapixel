@@ -90,7 +90,9 @@ const Base = () => {
         )}
       </AnimatePresence>
 
-      <div ref={landingRef} className="relative z-20 w-full">
+      {/* Content stops growing at 1600px (like amazon.com); the dark page
+          background continues on both sides. */}
+      <div ref={landingRef} className="relative z-20 w-full max-w-[1600px] mx-auto">
         <LandingPage />
       </div>
       {showWhatsapp && <WhatsAppFloat></WhatsAppFloat>}
